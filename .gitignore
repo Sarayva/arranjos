@@ -1,0 +1,10 @@
+# Dados com nomes reais: nunca vão para o GitHub
+dados-iniciais.json
+backup-arranjos-*.json
+backup/
+imagens/
+
+# Ferramentas e anotações locais
+visualizacao-local/
+PROMPT-VSCODE.md
+__teste.html
