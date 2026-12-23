@@ -7,6 +7,15 @@ O número segue o padrão `MAIOR.MENOR.CORREÇÃO`:
 - **MENOR** sobe quando entra uma tela ou função nova.
 - **CORREÇÃO** sobe quando só se corrige algo que já existia.
 
+## 1.2.0 (23/12/2026)
+
+### Mudou
+
+- **Imagem da limpeza:** agora é só clicar numa semana da escala para abrir a imagem do aviso. O botão "Imagem da semana" e a escolha entre "esta semana" e "próxima semana" saíram.
+  - Se a semana clicada não for a atual, aparece um aviso dizendo se ela é a próxima, se ainda vai chegar ou se já passou.
+  - Nessa semana que não é a atual, Copiar texto, Copiar imagem e Baixar imagem pedem dois cliques: o primeiro mostra "Confirmar: semana ...", o segundo faz a ação. Isso evita mandar a semana errada no grupo.
+- **Início:** saiu a faixa de números (horários, horas de carrinho, participantes, grupos e publicadores).
+
 ## 1.1.0 (23/12/2026)
 
 ### Novo

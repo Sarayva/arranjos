@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arranjos</title>
-<meta name="version" content="1.1.0">
+<meta name="version" content="1.2.0">
 <meta name="claude:search" content="Sistema de agenda semanal para reservar carrinhos e display, com cadastro de participantes, equipamentos e resumo de participação. A pessoa navega pelas semanas, reserva escolhendo participantes da lista, muda uma data só e recebe aviso de conflito. Visual limpo com menu lateral e calendário por horário, parecido com o Google Agenda.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -77,7 +77,7 @@ nav .grip{color:#d3e0e6}.sub a .grip,.gh .grip{margin-left:auto}.org .grip{displ
 </div></div>
 </nav>
 <div class="acoes"><button type="button" id="org" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><span>Organizar</span></button><button type="button" id="bk" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg>Backup</button></div>
-<p class="ver" title="Histórico em CHANGELOG.md">Versão 1.1.0</p>
+<p class="ver" title="Histórico em CHANGELOG.md">Versão 1.2.0</p>
 </aside>
 <main>
 <p id="aviso" role="alert" hidden></p>
@@ -97,8 +97,6 @@ nav .grip{color:#d3e0e6}.sub a .grip,.gh .grip{margin-left:auto}.org .grip{displ
 .at a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.at a:first-child{border-top:0}
 .at a::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--k,#e0a800);margin-top:8px;flex:none}.at a::after{content:"›";margin-left:auto;color:var(--soft);font-size:20px;line-height:1}
 .at a:hover span{text-decoration:underline}.at small{display:block;color:var(--soft);font-size:14px}
-.dn{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px 40px}.dn div{color:var(--soft)}.dn b{display:block;font-size:30px;line-height:1.1;color:var(--ink)}
-@media(max-width:600px){.dn{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}.dn b{font-size:24px}}
 </style>
 <section id="t-inicio" hidden>
 <div class="top"><h1>Início</h1><span id="idata" class="soft" style="font-size:17px"></span></div>
@@ -107,7 +105,6 @@ nav .grip{color:#d3e0e6}.sub a .grip,.gh .grip{margin-left:auto}.org .grip{displ
 <article class="cx"><header><h2>Limpeza</h2><a href="#limpeza">Ver escala</a></header><div id="ilimp"><p class="soft">Carregando…</p></div></article>
 <article class="cx"><header><h2>Próxima reunião</h2><a href="#designacoes" data-m="">Ver designações</a></header><div id="ides"><p class="soft">Carregando…</p></div></article>
 <article class="cx"><header><h2>Atenção</h2></header><div id="iat" class="at"><p class="soft">Carregando…</p></div></article>
-<article class="cx dn" id="inum"></article>
 </div>
 </section>
 
@@ -180,6 +177,8 @@ nav .grip{color:#d3e0e6}.sub a .grip,.gh .grip{margin-left:auto}.org .grip{displ
 .wk{width:100%;display:grid;grid-template-columns:120px 150px minmax(0,1fr);gap:12px;align-items:center;text-align:left;font-weight:400;border-width:0 0 1px;border-radius:0;background:none;padding:12px 10px;justify-content:stretch}
 button.wk:hover{background:var(--fill)}.wk.hj{background:var(--fill);box-shadow:inset 4px 0 var(--pri)}
 .wk small,.gl small{display:block;font-size:14px;color:var(--soft);font-weight:400}
+.wk[data-w]{cursor:pointer}.wk[data-w]:hover{background:var(--fill)}
+button.cf{background:var(--warn);border-color:#e0a800;color:var(--ink)}
 .gp{display:inline-flex;gap:8px;align-items:center;font-weight:600}.gp i,.gn i{width:12px;height:12px;border-radius:3px;background:var(--k);flex:none}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:20px;background:var(--warn);margin:2px 6px 0 0}
 @media(max-width:600px){.wk{grid-template-columns:minmax(0,1fr) auto}.wk .dd{grid-column:1/-1}}
@@ -190,8 +189,8 @@ button.wk:hover{background:var(--fill)}.wk.hj{background:var(--fill);box-shadow:
 .mb{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;max-height:260px;overflow:auto}.mb .ck{font-size:14px}
 </style>
 <section id="t-limpeza" hidden>
-<div class="top"><h1>Limpeza</h1><button id="limg" type="button">Imagem da semana</button><button id="lcop" type="button">Copiar escala</button><button id="lev" class="pri" type="button">Novo evento</button></div>
-<p class="soft" style="margin-bottom:14px">Cada semana um grupo limpa o salão. Em semana de assembleia ou congresso não há limpeza, e o grupo da vez passa para a semana seguinte.</p>
+<div class="top"><h1>Limpeza</h1><button id="lcop" type="button">Copiar escala</button><button id="lev" class="pri" type="button">Novo evento</button></div>
+<p class="soft" style="margin-bottom:14px">Cada semana um grupo limpa o salão. Em semana de assembleia ou congresso não há limpeza, e o grupo da vez passa para a semana seguinte. Clique numa semana para abrir a imagem do aviso.</p>
 <div class="lp">
 <div class="sem"><button id="lant" type="button" aria-label="Semanas anteriores">‹</button><button id="lhoje" type="button">Hoje</button><button id="lprox" type="button" aria-label="Próximas semanas">›</button><select id="lano" aria-label="Ano" style="width:auto;flex:0 1 190px"></select><strong id="lfaixa"></strong></div>
 <div id="escala"><p class="soft">Carregando…</p></div></div>
@@ -308,7 +307,7 @@ label,.lb{font-weight:600;font-size:14px;display:block}label>input:not([type=che
 </div></dialog>
 
 <dialog id="dw" aria-labelledby="w-tit"><h2 id="w-tit">Imagem da semana</h2><form id="fw" novalidate>
-<div class="seg w"><label><input type="radio" name="ws" value="0" checked>Esta semana</label><label><input type="radio" name="ws" value="1">Próxima semana</label></div>
+<p id="w-av" class="msg a w" hidden></p>
 <img id="w-img" class="w" alt="Prévia da imagem da limpeza" style="width:100%;border-radius:10px;border:1px solid var(--line)">
 <div class="ac w"><button class="fe" type="button">Fechar</button><button id="w-txt" type="button">Copiar texto</button><button id="w-cop" type="button">Copiar imagem</button><button id="w-ok" class="pri" type="submit">Baixar imagem</button></div>
 </form></dialog>
@@ -423,7 +422,7 @@ const ordena=(box,ids)=>{if(!box||!Array.isArray(ids))return;const m=new Map([..
   document.querySelectorAll(".grp").forEach((g,i)=>{g.dataset.ord=["carrinhos","limpeza","designacoes"][i];g.querySelector(".gh").insertAdjacentHTML("beforeend",GRIP)});
   for(const a of nav.querySelectorAll(".sub a")){a.dataset.ord=a.hash.slice(1);a.insertAdjacentHTML("beforeend",GRIP)}
   ordena(nav,ORD.menu);for(const s of nav.querySelectorAll(".sub"))ordena(s,ORD["sub-"+s.closest(".grp").dataset.ord]);
-  document.querySelectorAll(".dash>article").forEach((a,i)=>{a.dataset.ord=["car","limp","des","at","num"][i];(a.querySelector("header")||a).insertAdjacentHTML("afterbegin",GRIP)});
+  document.querySelectorAll(".dash>article").forEach((a,i)=>{a.dataset.ord=["car","limp","des","at"][i];(a.querySelector("header")||a).insertAdjacentHTML("afterbegin",GRIP)});
   ordena(document.querySelector(".dash"),ORD.inicio);
 }
 on("org","click",()=>{const o=document.body.classList.toggle("org");$("org").setAttribute("aria-pressed",o);$("org").querySelector("span").textContent=o?"Concluir":"Organizar";
@@ -496,9 +495,6 @@ function inicio(){
   if(sh.length)vai(`${sh.length} ${sh.length===1?"participante sem horário":"participantes sem horário"} nos carrinhos`,"#participantes",mostra(sh),"",'data-f="s"');
   if(ob.length)vai(`${ob.length} ${ob.length===1?"participante com algo a conferir":"participantes com algo a conferir"}`,"#participantes",mostra(ob),"",'data-f="a"');
   $("iat").innerHTML=at.join("")||'<p class="soft">Nada pendente. Tudo em dia.</p>';
-  // números
-  const np=tem.publicadores?pubsDe(cm).length:0;
-  $("inum").innerHTML=[[S.reservas.length,"horários por semana"],[horas(S.reservas),"de carrinho por semana"],[ati.length,"participantes ativos"],[S.grupos.length,"grupos de limpeza"],[np,"publicadores na escala"]].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join("");
 }
 on("t-inicio","click",e=>{const a=e.target.closest("a");if(!a)return;
   if(a.dataset.m){dmes=a.dataset.m;dok="";desig()}
@@ -537,7 +533,7 @@ function limp(){
   eventos();
   if(!gs.length){$("escala").innerHTML='<p class="soft">Cadastre os grupos para montar a escala.</p>';return}
   const da=t=>t==="congresso"?"do congresso":"da assembleia";
-  $("escala").innerHTML=escala(pa,pn).map(x=>mh(x)+`<div class="wk ${x.id===hj?"hj":""}"><span><b>${br(x.id)} a ${br(iso(mais(x.w,6)))}</b>${x.id===hj?"<small>Esta semana</small>":""}</span><span class="gp" style="--k:${x.g?gcor(x.g):"transparent"}">${x.g?`<i></i><span>${esc(x.g.nome)}${lid(x.g)?`<small>${esc(lid(x.g,1))}</small>`:""}</span>`:`<span class="soft">${x.antes?"Antes do rodízio":"Sem limpeza"}</span>`}</span><span class="dd">${x.g?esc(fd(x.w,x.dias)):""}${x.ev?`${x.g?"<br>":""}<span class="tag">${LT[x.ev.tipo]}</span>`:""}${x.sem&&x.g2?`<small>${esc(x.g2.nome)} limpa na semana seguinte</small>`:""}${x.adi?`<small>Adiado por causa ${da(x.adi.tipo)}</small>`:""}${x.ev?.obs?`<small>${esc(x.ev.obs)}</small>`:""}</span></div>`).join("");
+  $("escala").innerHTML=escala(pa,pn).map(x=>mh(x)+`<div class="wk ${x.id===hj?"hj":""}" ${x.antes?"":`data-w="${x.id}" role="button" tabindex="0" title="Abrir a imagem do aviso desta semana"`}><span><b>${br(x.id)} a ${br(iso(mais(x.w,6)))}</b>${x.id===hj?"<small>Esta semana</small>":""}</span><span class="gp" style="--k:${x.g?gcor(x.g):"transparent"}">${x.g?`<i></i><span>${esc(x.g.nome)}${lid(x.g)?`<small>${esc(lid(x.g,1))}</small>`:""}</span>`:`<span class="soft">${x.antes?"Antes do rodízio":"Sem limpeza"}</span>`}</span><span class="dd">${x.g?esc(fd(x.w,x.dias)):""}${x.ev?`${x.g?"<br>":""}<span class="tag">${LT[x.ev.tipo]}</span>`:""}${x.sem&&x.g2?`<small>${esc(x.g2.nome)} limpa na semana seguinte</small>`:""}${x.adi?`<small>Adiado por causa ${da(x.adi.tipo)}</small>`:""}${x.ev?.obs?`<small>${esc(x.ev.obs)}</small>`:""}</span></div>`).join("");
 }
 /* eventos: a pessoa informa tipo e data; a semana e os dias saem das regras */
 let ev0=null;
@@ -640,17 +636,32 @@ function imgLimp(w){
   return cv;
 }
 let wcv=null;
-const wSem=()=>mais(seg(new Date()),7*+document.querySelector("[name=ws]:checked").value);
+let wsel=seg(new Date());
+const wSem=()=>wsel;
 function prevW(){wcv=imgLimp(wSem());$("w-img").src=wcv.toDataURL("image/png")}
-on("limg","click",async()=>{if(!tem.grupos||!grs().length)return toast("Cadastre os grupos primeiro");try{await document.fonts?.ready}catch{}
-  $("w-ok").textContent=mob()?"Compartilhar":"Baixar imagem";prevW();$("dw").showModal()});
-on("fw","change",prevW);
+// clicar numa semana da escala abre a imagem dela; avisa quando não é a semana atual
+async function abreW(id){
+  if(!tem.grupos||!grs().length)return toast("Cadastre os grupos primeiro");try{await document.fonts?.ready}catch{}
+  wsel=de(id);const hj=seg(new Date()),n=Math.round((wsel-hj)/6048e5),fx=`${br(id)} a ${br(iso(mais(wsel,6)))}`;
+  $("w-tit").textContent=`Imagem da semana ${fx}`;
+  const av=n===0?"":n===1?`Atenção: esta é a próxima semana (${fx}), não a semana atual.`:n>1?`Atenção: esta semana (${fx}) ainda vai chegar, daqui a ${n} semanas. Não é a semana atual.`:`Atenção: esta semana (${fx}) já passou. Não é a semana atual.`;
+  $("w-av").textContent=av?av+" Para copiar ou baixar, clique duas vezes no botão.":"";$("w-av").hidden=!av;wfora=n!==0;wfx=fx;
+  $("w-ok").dataset.t=mob()?"Compartilhar":"Baixar imagem";resetW();prevW();if(!$("dw").open)$("dw").showModal()}
+// semana que não é a atual: o primeiro clique só pede confirmação
+let wfora=false,wfx="";
+const WB=["w-txt","w-cop","w-ok"];$("w-txt").dataset.t="Copiar texto";$("w-cop").dataset.t="Copiar imagem";
+function resetW(){for(const i of WB){const b=$(i);b.textContent=b.dataset.t;b.dataset.c="";b.classList.remove("cf")}}
+function okW(b){if(!wfora)return true;
+  if(b.dataset.c!=="1"){resetW();b.dataset.c="1";b.textContent=`Confirmar: semana ${wfx}`;b.classList.add("cf");return false}
+  resetW();return true}
+on("escala","click",e=>{const r=e.target.closest("[data-w]");if(r)abreW(r.dataset.w)});
+on("escala","keydown",e=>{const r=e.target.closest("[data-w]");if(r&&(e.key==="Enter"||e.key===" ")){e.preventDefault();abreW(r.dataset.w)}});
 async function copiaImg(cv,alt){
   try{await navigator.clipboard.write([new ClipboardItem({"image/png":new Promise(r=>cv.toBlob(r,"image/png"))})]);toast("Imagem copiada, é só colar no WhatsApp")}
   catch{toast(`Este navegador não deixou copiar a imagem. Use ${alt}.`)}
 }
-on("w-cop","click",()=>{if(wcv)copiaImg(wcv,"Baixar imagem")});
-on("w-txt","click",()=>{const [a,b]=escala(wSem(),2),fim=x=>br(iso(mais(x.w,6))),dl=x=>ej([...x.dias].sort((p,q)=>p-q).map(d=>DIAS[d].toLowerCase()+" "+br(iso(mais(x.w,d)))));
+on("w-cop","click",()=>{if(wcv&&okW($("w-cop")))copiaImg(wcv,"Baixar imagem")});
+on("w-txt","click",()=>{if(!okW($("w-txt")))return;const [a,b]=escala(wSem(),2),fim=x=>br(iso(mais(x.w,6))),dl=x=>ej([...x.dias].sort((p,q)=>p-q).map(d=>DIAS[d].toLowerCase()+" "+br(iso(mais(x.w,d)))));
   let t=`*Limpeza do Salão do Reino*\nSemana de ${br(a.id)} a ${fim(a)}\n\n`;
   if(a.g){t+=`*${a.g.nome}*\n${a.g.sup?"Superintendente: "+a.g.sup+"\n":""}${a.g.aju?"Ajudante: "+a.g.aju+"\n":""}\nDias: ${dl(a)}`;
     if(a.ev?.tipo==="visita")t+="\n_Semana com visita do superintendente_";if(a.adi)t+=`\n_Adiado da semana anterior por causa ${a.adi.tipo==="congresso"?"do congresso":"da assembleia"}_`}
@@ -658,7 +669,7 @@ on("w-txt","click",()=>{const [a,b]=escala(wSem(),2),fim=x=>br(iso(mais(x.w,6)))
   if(a.ev?.obs)t+=`\n${a.ev.obs}`;
   t+=`\n\nPróxima semana (${br(b.id)} a ${fim(b)}): ${b.g?b.g.nome+(b.g.sup?" - "+lid(b.g,1):""):"sem limpeza"}`;
   copia(t,"Texto copiado, é só colar no WhatsApp")});
-on("fw","submit",e=>{e.preventDefault();salvaImg(wcv,`limpeza-${iso(wSem())}.png`,"Limpeza da semana").catch(()=>toast("Não consegui gerar a imagem"))});
+on("fw","submit",e=>{e.preventDefault();if(!okW($("w-ok")))return;salvaImg(wcv,`limpeza-${iso(wSem())}.png`,"Limpeza da semana").catch(()=>toast("Não consegui gerar a imagem"))});
 
 /* designações */
 const FN={MV:["Microfone","#1d4ed8"],LE:["Leitor (quarta)","#c2410c"],LS:["Leitor (domingo)","#15803d"],M:["Mídias","#e0a800"],S:["Som","#7e22ce"],IE:["Indicador externo","#111111"],II:["Indicador interno","#dc2626"]},FO=Object.keys(FN);
