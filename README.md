@@ -2,7 +2,8 @@
 
 Página única para organizar três escalas:
 
-- **Carrinhos:** agenda semanal de carrinhos e display, participantes, equipamentos e resumo.
+- **Início:** resumo do dia com carrinhos de hoje e amanhã, limpeza da semana, próxima reunião e avisos.
+- **Carrinhos:** agenda semanal de carrinhos e display, participantes e resumo de períodos livres.
 - **Limpeza:** rodízio semanal de grupos, com eventos que mudam ou cancelam a semana (visita do superintendente, assembleia, congresso) e imagem do aviso da semana.
 - **Designações:** escala mensal de funções nas reuniões, montada automaticamente com rodízio equilibrado, exportada como imagem.
 
@@ -24,3 +25,7 @@ npx serve .
 ## Publicar
 
 O site é estático (HTML, CSS e JavaScript puro, sem etapa de build). No GitHub, em **Settings › Pages**, escolha a branch `main` e a pasta raiz.
+
+## Versões
+
+A versão atual aparece no menu lateral, abaixo do botão Backup. O que mudou em cada versão está em [CHANGELOG.md](CHANGELOG.md).

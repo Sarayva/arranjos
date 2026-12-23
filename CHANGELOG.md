@@ -1,0 +1,61 @@
+# Histórico de versões
+
+Cada versão tem uma etiqueta (tag) no GitHub com o mesmo número.
+O número segue o padrão `MAIOR.MENOR.CORREÇÃO`:
+
+- **MAIOR** sobe quando algo muda de um jeito que exige refazer dados ou backups.
+- **MENOR** sobe quando entra uma tela ou função nova.
+- **CORREÇÃO** sobe quando só se corrige algo que já existia.
+
+## 1.1.0 (23/12/2026)
+
+### Novo
+
+- **Tela Início.** Abre primeiro e junta as três partes:
+  - **Carrinhos:** quem sai hoje e amanhã, com horário e equipamento.
+  - **Limpeza:** grupo desta semana e da próxima, responsáveis, dias de reunião e próximo evento.
+  - **Próxima reunião:** quem faz cada função.
+  - **Atenção:** o que precisa de ação, como mês sem designações montadas, participantes sem horário, observações a conferir e funções com poucas pessoas.
+  - **Números:** horários por semana, horas de carrinho, participantes, grupos e publicadores.
+  - Cada aviso leva direto para a tela certa.
+- **Modo Organizar.** O botão ao lado do Backup permite arrastar pelos pontinhos, com mouse ou dedo:
+  - os grupos do menu e os itens de cada grupo;
+  - os blocos do Início;
+  - os cartões dos carrinhos no Resumo, e essa ordem vale também na Agenda;
+  - os grupos da limpeza, e essa ordem é a do rodízio.
+- **Versão no menu.** O número da versão aparece abaixo do botão Backup.
+
+### Mudou
+
+- **Menus.** Carrinhos, Limpeza e Designações começam fechados e só abrem com um clique. Voltar ao Início fecha todos.
+- **Título "Arranjos".** No alto do menu, ele leva para o Início.
+- **Resumo.** Ficou só com o que importa:
+  - **Ativos sem horário**, no topo;
+  - **Períodos livres** de cada carrinho lado a lado, com a contagem de períodos livres.
+  - Saíram os números de uso e o gráfico de participação por pessoa.
+- **Grupos da limpeza.** As setas ↑↓ foram trocadas por arrastar no modo Organizar.
+
+### Saiu
+
+- **Tela Equipamentos.** Os carrinhos e o display continuam na Agenda, com os mesmos nomes e cores.
+
+### Onde fica cada ordem
+
+- **Menu e Início:** a ordem fica salva em cada aparelho e não vai no backup.
+- **Resumo e Grupos:** a ordem fica nos dados e vai no backup.
+
+## 1.0.0 (22/12/2026)
+
+Primeira versão publicada.
+
+- **Carrinhos:** agenda semanal, participantes, equipamentos e resumo.
+- **Limpeza:**
+  - rodízio semanal de grupos com superintendente e ajudante;
+  - tela de eventos (visita do superintendente, assembleia, congresso) que refaz a escala;
+  - escolha do ano;
+  - imagem e texto do aviso da semana para o WhatsApp.
+- **Designações:**
+  - escala mensal de funções montada com rodízio equilibrado;
+  - cadastro de publicadores com mudanças que valem a partir do mês seguinte;
+  - exportar e copiar imagem.
+- **Backup:** baixar e restaurar os dados. Os dados ficam só no navegador.

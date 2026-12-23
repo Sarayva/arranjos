@@ -3,6 +3,9 @@ dados-iniciais.json
 backup-arranjos-*.json
 backup/
 imagens/
+*.xlsx
+*.xls
+*.csv
 
 # Ferramentas e anotações locais
 visualizacao-local/
