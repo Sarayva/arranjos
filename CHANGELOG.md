@@ -7,6 +7,21 @@ O número segue o padrão `MAIOR.MENOR.CORREÇÃO`:
 - **MENOR** sobe quando entra uma tela ou função nova.
 - **CORREÇÃO** sobe quando só se corrige algo que já existia.
 
+## 1.3.0 (23/12/2026)
+
+### Novo
+
+- **Campo "Para revisar" nas reservas.** Serve para anotar o que ainda precisa ser confirmado. Reserva com esse campo preenchido aparece na Agenda com ⚠ e borda amarela, e no Início dentro de Atenção. Para tirar o aviso, é só apagar o texto.
+- **Modo claro e escuro.** Um botão no menu, acima de Organizar, troca entre claro e escuro. A escolha fica salva em cada aparelho. Antes de escolher, o sistema segue o modo do aparelho.
+
+### Mudou
+
+- **Cores.** A paleta passou a ser grafite e âmbar: fundo cinza-grafite sem tom azulado e botões, links e destaques em âmbar.
+- **Imagem da limpeza.** O topo da imagem do aviso também ficou grafite, com a data em âmbar.
+- **Dia de hoje na Agenda.** Agora tem fundo âmbar claro e uma linha embaixo, para não se confundir com a cor de um carrinho.
+- **Menu lateral.** No computador, ele acompanha a rolagem inteiro, sem ficar por cima dos botões Organizar e Backup.
+- **Agenda.** A altura de cada hora se ajusta ao tamanho da janela, e a semana inteira (7h às 21h) cabe na tela sem rolar. Blocos curtos mostram nome e horário numa linha só. As linhas das horas ficam todas iguais, mesmo com o zoom do Windows ligado. Abrir a Agenda não faz mais a página pular para o meio.
+
 ## 1.2.0 (23/12/2026)
 
 ### Mudou
