@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arranjos</title>
-<meta name="version" content="1.6.0">
+<meta name="version" content="1.7.0">
 <meta name="claude:search" content="Sistema de agenda semanal para reservar carrinhos e display, com cadastro de participantes, equipamentos e resumo de participação. A pessoa navega pelas semanas, reserva escolhendo participantes da lista, muda uma data só e recebe aviso de conflito. Visual limpo com menu lateral e calendário por horário, parecido com o Google Agenda.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -79,7 +79,7 @@ nav .grip{color:#d4d4d8}.sub a .grip,.gh .grip{margin-left:auto}.org .grip{displ
 </div></div>
 </nav>
 <div class="acoes"><button type="button" id="tema" class="bk"><svg viewBox="0 0 24 24"><path id="tema-ic" d=""/></svg><span></span></button><button type="button" id="org" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><span>Organizar</span></button><button type="button" id="bk" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg>Backup</button></div>
-<p class="ver" title="Histórico em CHANGELOG.md">Versão 1.6.0</p>
+<p class="ver" title="Histórico em CHANGELOG.md">Versão 1.7.0</p>
 </aside>
 <main>
 <p id="aviso" role="alert" hidden></p>
@@ -233,6 +233,10 @@ button.cf{background:var(--warn);border-color:#e0a800;color:var(--ink)}
 <style>
 .dz{border-collapse:separate;border-spacing:3px;min-width:100%;font-size:14px}
 .dz th{font-weight:700;text-align:center;padding:4px 6px;white-space:nowrap}.dz th small{display:block;color:var(--soft);font-weight:400;font-size:12px}
+.smg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:8px;margin-bottom:20px}
+.smi{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px 8px 14px;background:var(--card)}.smi b{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}.seg button{width:auto;min-width:0;flex:none;border:0;border-radius:0;margin:0;padding:6px 12px;min-height:34px;background:transparent;color:var(--soft);font-size:14px;font-weight:600}
+.seg button+button{border-left:1px solid var(--line)}.seg button[aria-pressed=true]{background:var(--pri);color:var(--prit)}
 .dz th[data-dw]{cursor:pointer;border-radius:6px}.dz th[data-dw]:hover{background:var(--fill);color:var(--pri)}
 .dz th:first-child,.dz td:first-child{text-align:left;position:sticky;left:0;background:var(--bg);z-index:1}
 .dz td{background:var(--fill);border-radius:6px;height:38px;min-width:46px;text-align:center;padding:0}
@@ -256,6 +260,7 @@ button.cf{background:var(--warn);border-color:#e0a800;color:var(--ink)}
 <div class="top"><h1>Publicadores</h1><button id="npub" class="pri" type="button">Novo publicador</button></div>
 <p class="soft" style="margin-bottom:14px">Entradas, saídas e mudanças de função valem a partir do mês seguinte. A escala do mês atual não muda.</p>
 <p class="lb" style="margin-bottom:6px">Pessoas por função no próximo mês</p><div class="cap" id="pcap"></div>
+<p class="lb" style="margin:18px 0 4px">Som e Mídias</p><p class="soft" style="margin-bottom:8px">Quem está em treinamento sempre fica em dupla com um titular. As duplas mudam a cada mês.</p><div class="smg" id="psm"></div>
 <div class="lp" id="pubs"></div>
 </section>
 </main></div>
@@ -527,7 +532,8 @@ function inicio(){
     }
     for(const m of [cm,nm]){const doc=S.designacoes.find(x=>x.id===m),ds=diasDe(m,doc);if(!ds.length)continue;
       if(!doc)vai(`Designações de ${ymN(m)} ainda não foram montadas`,"#designacoes",`${ds.length} reuniões no mês`,"#dc2626",`data-m="${m}"`);
-      else if(ds.some(d=>!d.itens))vai(`Há reunião sem designação em ${ymN(m)}`,"#designacoes","Um evento mudou os dias. Use Montar de novo.","#dc2626",`data-m="${m}"`)}
+      else if(ds.some(d=>!d.itens))vai(`Há reunião sem designação em ${ymN(m)}`,"#designacoes","Um evento mudou os dias. Use Montar de novo.","#dc2626",`data-m="${m}"`);
+      if(doc&&refD(m))vai(`Monte ${ymN(m)} de novo`,"#designacoes",`${mesN(ymAdd(m,-1))} foi refeito depois. Montar de novo confere a virada do mês.`,"#f59e0b",`data-m="${m}"`);}
     const pf=FO.filter(f=>pubsDe(nm).filter(x=>x.f.includes(f)).length<3);
     if(S.publicadores.length&&pf.length)vai(`Poucos publicadores para ${ej(pf.map(f=>FN[f][0].toLowerCase()))}`,"#publicadores",`Menos de 3 pessoas em ${ymN(nm)}`);
   }
@@ -735,6 +741,8 @@ const pubVer=(p,m)=>{if(p.saida&&p.saida<=m)return null;const v=(p.versoes||[]).
 const pubsDe=m=>S.publicadores.map(p=>({p,f:pubVer(p,m)})).filter(x=>x.f?.length);
 const porNome=(a,b)=>norm(PB(a)?.nome).localeCompare(norm(PB(b)?.nome));
 // dias de reunião do mês: vêm da configuração e dos eventos da limpeza
+// semana de visita do superintendente: no meio de semana não tem o estudo (sem LE); no fim de semana tem a Sentinela, mas sem leitor (sem LS)
+const visD=dt=>{const w=iso(seg(de(dt)));return S.eventos.some(e=>e.tipo==="visita"&&iso(seg(de(evData(e))))===w)};
 function reunioes(m){
   const i=new Date(+m.slice(0,4),+m.slice(5)-1,1),f=new Date(+m.slice(0,4),+m.slice(5),0),w0=seg(i),n=Math.round((seg(f)-w0)/6048e5)+1,o=[];
   for(const x of escala(w0,n))if(!x.sem)for(const d of x.dias){const dt=iso(mais(x.w,d));if(dt.slice(0,7)===m)o.push(dt)}
@@ -745,6 +753,8 @@ function diasDe(m,doc){
   const ds=reunioes(m),tp=d=>idx(de(d))<5,wk=d=>iso(seg(de(d)));
   return ds.map(dt=>{const d=doc?.dias.find(x=>x.data===dt)||doc?.dias.find(x=>wk(x.data)===wk(dt)&&tp(x.data)===tp(dt)&&!ds.includes(x.data));return {data:dt,itens:d?d.itens:null}});
 }
+// true quando o mês anterior foi montado de novo depois deste (a virada do mês pode ter conflito)
+const refD=m=>{const a=S.designacoes.find(x=>x.id===ymAdd(m,-1)),b=S.designacoes.find(x=>x.id===m);return !!(a?.geradoEm&&b?.geradoEm&&a.geradoEm>b.geradoEm)};
 // reuniões de uma semana (segunda a domingo), mesmo quando a semana passa de um mês para o outro
 function semD(w){const a=iso(w),b=iso(mais(w,6)),out=[];
   for(const m of new Set([a.slice(0,7),b.slice(0,7)])){const doc=S.designacoes.find(x=>x.id===m);
@@ -789,29 +799,52 @@ function montaD(m){
   const ant=S.designacoes.find(x=>x.id===ymAdd(m,-1)),hist0=[],prevTot={},ad=[...(ant?.dias||[])].sort((a,b)=>a.data.localeCompare(b.data));
   for(const d of ad)for(const it of d.itens)if(it.p){hist0.push({p:it.p,f:it.f,data:d.data});prevTot[it.p]=(prevTot[it.p]||0)+1}
   const seq0=ad.slice(-2).map(d=>d.itens.map(i=>i.p));
-  const slots=ds.length*7,teto=Math.ceil(slots/Math.max(1,ids.length)),avg=slots/Math.max(1,ids.length);
+  const slots=ds.reduce((s,dt)=>s+(visD(dt)?6:7),0),teto=Math.ceil(slots/Math.max(1,ids.length)),avg=slots/Math.max(1,ids.length);
   const qt=f=>ids.filter(i=>fun[i].includes(f)).length,wd=(a,b)=>Math.round((seg(de(a))-seg(de(b)))/6048e5);
+  // Som e Mídias: duplas fixas no mês. Aprendiz sempre com titular; cada vez que a dupla volta, inverte quem fica no som.
+  // No mês seguinte as duplas mudam (evita repetir as duplas do mês anterior).
+  const smP=ids.filter(i=>fun[i].includes("S")&&fun[i].includes("M")),apr=smP.filter(i=>PB(i)?.aprendiz),tit=smP.filter(i=>!PB(i)?.aprendiz);
+  const chave=d=>[...d].sort().join("|");
+  const dupAnt=new Set((ant?.duplas||ad.map(d=>[d.itens.find(i=>i.f==="S")?.p,d.itens.find(i=>i.f==="M")?.p]).filter(x=>x[0]&&x[1])).map(chave));
+  const ultSM=i=>[...hist0].reverse().find(h=>h.p===i&&(h.f==="S"||h.f==="M"))?.f;
+  const mist=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  // quem ficou sem dupla no mês anterior tem preferência agora
+  const foraAnt=new Set(ant?.semDupla||[]);
+  const fazDup=()=>{const t=mist(tit),a=[...mist(apr.filter(i=>foraAnt.has(i))),...mist(apr.filter(i=>!foraAnt.has(i)))],du=[];let pen=0;
+    while(a.length&&t.length)du.push([a.shift(),t.shift()]);
+    const sem=[...a];                                     // dois em treinamento nunca ficam juntos: sobra fica sem dupla
+    while(t.length>1)du.push([t.shift(),t.shift()]);
+    pen+=300*du.filter(d=>dupAnt.has(chave(d))).length;  // evita repetir dupla do mês anterior
+    return {du:mist(du).map(([a,b])=>ultSM(a)==="S"||ultSM(b)==="M"?[b,a]:[a,b]),pen,sem}};  // [som, mídias] na 1ª vez
   let best=null,bs=Infinity;
   for(let t=0;t<300;t++){
     const tot=Object.fromEntries(ids.map(i=>[i,0])),hist=[...hist0],dias=[],seq=[...seq0];let viol=0;
-    for(const dt of ds){
-      const vagas=[idx(de(dt))<5?"LE":"LS","II","IE","S","M","MV","MV"].sort((a,b)=>qt(a)-qt(b)),hoje=[],itens=[],p1=seq.at(-1)||[],p2=seq.at(-2)||[];
+    const {du,pen,sem}=fazDup(),vez=du.map(()=>0);
+    for(let j=0;j<ds.length;j++){const dt=ds[j];
+      const vagas=[...(visD(dt)?[]:[idx(de(dt))<5?"LE":"LS"]),"II","IE","S","M","MV","MV"].sort((a,b)=>qt(a)-qt(b)),hoje=[],itens=[],p1=seq.at(-1)||[],p2=seq.at(-2)||[];
+      const k=du.length?j%du.length:-1,nx=du.length&&j+1<ds.length?du[(j+1)%du.length]:[];
+      if(k>=0){const n=vez[k]++,[s,mm]=n%2?[du[k][1],du[k][0]]:du[k];
+        for(const [p,f] of [[s,"S"],[mm,"M"]]){
+          if(hist.some(h=>h.p===p&&h.f===f&&wd(dt,h.data)<=1))viol++;if(p1.includes(p)&&p2.includes(p))viol++;
+          hoje.push(p);tot[p]++;itens.push({f,p});hist.push({p,f,data:dt})}}
       for(const f of vagas){
+        if(k>=0&&(f==="S"||f==="M"))continue;
         let c=ids.filter(i=>fun[i].includes(f)&&!hoje.includes(i));
         if(!c.length){itens.push({f,p:""});viol+=5;continue}
         const ban=new Set(hist.filter(h=>famF(h.f)===famF(f)&&wd(dt,h.data)<=1).map(h=>h.p));
         let c2=c.filter(i=>!ban.has(i));if(c2.length)c=c2;else viol++;          // mesma função: nunca em semanas seguidas
         c2=c.filter(i=>!(p1.includes(i)&&p2.includes(i)));if(c2.length)c=c2;else viol++; // no máximo 2 reuniões seguidas
+        c2=c.filter(i=>!(p1.includes(i)&&nx.includes(i)));if(c2.length)c=c2;    // não fazer 3 seguidas com a dupla da próxima reunião
         c2=c.filter(i=>tot[i]<teto);if(c2.length)c=c2;
-        const k=i=>[tot[i],prevTot[i]||0,p1.includes(i)?1:0,Math.random()];
-        c.sort((a,b)=>{const x=k(a),y=k(b);for(let j=0;j<4;j++)if(x[j]!==y[j])return x[j]-y[j];return 0});
+        const kk=i=>[tot[i],prevTot[i]||0,p1.includes(i)?1:0,Math.random()];
+        c.sort((a,b)=>{const x=kk(a),y=kk(b);for(let q=0;q<4;q++)if(x[q]!==y[q])return x[q]-y[q];return 0});
         const p=c[0];hoje.push(p);tot[p]++;itens.push({f,p});hist.push({p,f,data:dt});
       }
       dias.push({data:dt,itens:FO.flatMap(f=>itens.filter(i=>i.f===f))});seq.push(hoje);
     }
     const v=Object.values(tot),mx=Math.max(0,...v),sq=v.reduce((s,x)=>s+(x-avg)**2,0);let s2=0;
     for(const i of ids)for(let j=1;j<dias.length;j++)if(dias[j].itens.some(x=>x.p===i)&&dias[j-1].itens.some(x=>x.p===i))s2++;
-    const sc=1000*viol+60*mx+10*sq+2*s2;if(sc<bs){bs=sc;best={dias,viol}}
+    const sc=1000*viol+60*mx+10*sq+2*s2+pen;if(sc<bs){bs=sc;best={dias,viol,duplas:du,semDupla:sem}}
   }
   return best;
 }
@@ -829,20 +862,26 @@ function desig(){
     if(mud.length&&m>=cm)av.push(`Houve mudança em ${ej(mud.map(p=>p.nome))} que vale para este mês. Use Montar de novo para incluir.`);
     if(ds.some(d=>d.itens?.some(i=>!i.p)))av.push("Há vaga sem ninguém habilitado para a função. Confira as funções dos publicadores.");
     else if(doc.alertas)av.push("Com as pessoas e funções de hoje, algumas vagas não puderam seguir todas as regras.");
+    if(doc.semDupla?.length)av.push(`${ej(doc.semDupla.map(i=>PB(i)?.nome||"?"))} ${doc.semDupla.length>1?"ficaram":"ficou"} sem dupla no Som e Mídias neste mês: faltam titulares para ficar com quem está em treinamento. No próximo mês ${doc.semDupla.length>1?"eles têm":"tem"} preferência.`);
+    if(refD(m))av.push(`${mesN(ymAdd(m,-1))} foi montado de novo depois desta escala. Use Montar de novo para respeitar as regras na virada do mês.`);
+    else if(refD(ymAdd(m,1)))av.push(`${mesN(ymAdd(m,1))} já estava montado antes desta escala. Monte ${mesN(ymAdd(m,1)).toLowerCase()} de novo para conferir a virada do mês.`);
   }
   $("daviso").innerHTML=av.map(a=>`<p class="msg a">${esc(a)}</p>`).join("");
   if(!doc){$("desc").innerHTML=`<p class="soft" style="padding:16px 0">${m<cm?"Não há escala salva para esse mês.":`A escala de ${ymN(m)} ainda não foi montada. São ${ds.length} reuniões no mês.`}</p>`;return}
   const tot={};for(const d of ds)for(const i of d.itens||[])if(i.p)tot[i.p]=(tot[i.p]||0)+1;
-  $("desc").innerHTML=`<div class="rol"><table class="dz"><thead><tr><th>Publicadores</th>${ds.map(d=>`<th data-dw="${d.data}" title="Ver a imagem desta reunião">${+d.data.slice(8)}<small>${DC[idx(de(d.data))]}</small></th>`).join("")}<th>Total</th></tr></thead><tbody>${linhas(m,ds).map(p=>`<tr><td>${esc(PB(p)?.nome||"?")}</td>${ds.map(d=>{const f=d.itens?.find(i=>i.p===p)?.f;return `<td>${f?`<span style="--k:${FN[f][1]};color:${ftx(f)}" title="${FN[f][0]}">${sig(f)}</span>`:""}</td>`}).join("")}<td class="tt">${tot[p]||0}</td></tr>`).join("")}</tbody></table></div>`;
+  $("desc").innerHTML=`<div class="rol"><table class="dz"><thead><tr><th>Publicadores</th>${ds.map(d=>`<th data-dw="${d.data}" title="Ver a imagem desta reunião">${+d.data.slice(8)}<small>${DC[idx(de(d.data))]}</small></th>`).join("")}<th>Total</th></tr></thead><tbody>${linhas(m,ds).map(p=>`<tr><td>${esc(PB(p)?.nome||"?")}</td>${ds.map(d=>{const f=d.itens?.find(i=>i.p===p)?.f;return `<td>${f?`<span style="--k:${FN[f][1]};color:${ftx(f)}" title="${FN[f][0]}">${sig(f)}</span>`:""}</td>`}).join("")}<td class="tt">${tot[p]||0}</td></tr>`).join("")}</tbody></table></div>`+(doc.duplas?.length?`<p class="soft" style="margin-top:12px"><b>Duplas de Som e Mídias no mês:</b> ${doc.duplas.map(d=>esc(ej(d.map(i=>PB(i)?.nome||"?")))).join(" · ")}</p>`:"");
 }
 function pubs(){
   if(!tem.publicadores)return;
   const cm=ym(new Date()),nm=ymAdd(cm,1),fl=fs=>FO.filter(f=>fs.includes(f)).map(f=>FN[f][0]).join(" · "),so=a=>JSON.stringify([...a].sort());
   $("pcap").innerHTML=FO.map(f=>{const n=pubsDe(nm).filter(x=>x.f.includes(f)).length;return `<span class="${n<3?"pc":""}" style="--k:${FN[f][1]}"><i></i>${FN[f][0]}: ${n}</span>`}).join("");
+  // Som e Mídias: só quem faz uma dessas funções; escolhe entre titular e em treinamento
+  const smL=S.publicadores.filter(p=>{const f=pubVer(p,nm)||pubVer(p,cm)||[];return f.includes("S")||f.includes("M")}).sort((a,b)=>norm(a.nome).localeCompare(norm(b.nome)));
+  $("psm").innerHTML=smL.map(p=>`<div class="smi"><b>${esc(p.nome)}</b><span class="seg" role="group" aria-label="${esc(p.nome)}"><button type="button" data-sm="${esc(p.id)}" data-v="0" aria-pressed="${!p.aprendiz}">Titular</button><button type="button" data-sm="${esc(p.id)}" data-v="1" aria-pressed="${!!p.aprendiz}">Em treinamento</button></span></div>`).join("")||'<p class="soft">Ninguém com Som ou Mídias cadastrado.</p>';
   const l=S.publicadores.filter(p=>pubVer(p,cm)||pubVer(p,nm)).sort((a,b)=>norm(a.nome).localeCompare(norm(b.nome)));
   $("pubs").innerHTML=l.map(p=>{const a=pubVer(p,cm),b=pubVer(p,nm);let pd="";
     if(!a)pd=`Entra na escala em ${ymN(nm)}`;else if(!b)pd=`Sai da escala em ${ymN(nm)}`;else if(so(a)!==so(b))pd=`A partir de ${ymN(nm)}: ${fl(b)}`;
-    return `<button type="button" class="pes" data-pb="${esc(p.id)}" style="grid-template-columns:42px minmax(0,1fr)"><span class="av">${esc(String(p.nome).split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase())}</span><span><b>${esc(p.nome)}</b><small>${fl(a||b)}</small>${pd?`<small class="pd">${esc(pd)}</small>`:""}</span></button>`}).join("")||'<p class="soft">Nenhum publicador ainda.</p>';
+    return `<button type="button" class="pes" data-pb="${esc(p.id)}" style="grid-template-columns:42px minmax(0,1fr)"><span class="av">${esc(String(p.nome).split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase())}</span><span><b>${esc(p.nome)}</b><small>${fl(a||b)}${p.aprendiz?" · Em treinamento no Som e Mídias":""}</small>${pd?`<small class="pd">${esc(pd)}</small>`:""}</span></button>`}).join("")||'<p class="soft">Nenhum publicador ainda.</p>';
 }
 function abreB(p){
   if(!tem.publicadores)return toast("Os cadastros ainda não carregaram");
@@ -858,7 +897,7 @@ on("fb","submit",async e=>{e.preventDefault();if(!db)return msg("b-msg","Sem con
   if(!nome)return msg("b-msg","Escreva o nome.");if(!fs.length)return msg("b-msg","Marque pelo menos uma função.");
   if(S.publicadores.some(x=>x.id!==eb&&norm(x.nome)===norm(nome)))return msg("b-msg","Já existe um publicador com esse nome.");
   const {id,...o}=PB(eb)||{},vs=(o.versoes||[]).filter(v=>v.de<nm),at=pubVer({versoes:vs},cm),igual=!!at&&JSON.stringify([...at].sort())===JSON.stringify([...fs].sort());
-  const x={...o,nome,versoes:igual?vs:[...vs,{de:nm,funcoes:fs}]},muda=JSON.stringify(x.versoes)!==JSON.stringify(o.versoes||[]);
+  const x={...o,nome,versoes:igual?vs:[...vs,{de:nm,funcoes:fs}]};const muda=JSON.stringify(x.versoes)!==JSON.stringify(o.versoes||[]);
   if(muda){x.alt=Date.now();x.altDe=nm}
   try{await ref("publicadores",eb||crypto.randomUUID()).set(x);$("db").close();
     toast(muda&&S.designacoes.some(d=>d.id===nm)?`Salvo. A escala de ${ymN(nm)} já estava montada: use Montar de novo para incluir.`:muda?`Salvo. Vale a partir de ${ymN(nm)}.`:"Publicador salvo")}
@@ -872,11 +911,14 @@ on("dmonta","click",async()=>{const m=dmes,doc=S.designacoes.find(x=>x.id===m);i
   if(doc&&dok!==m){dok=m;return desig()}dok="";
   if(!pubsDe(m).length)return toast("Cadastre os publicadores primeiro");if(!reunioes(m).length)return toast("Não há reuniões nesse mês");
   $("dmonta").disabled=true;$("dmonta").textContent="Montando…";await new Promise(r=>setTimeout(r,30));
-  try{const r=montaD(m);await ref("designacoes",m).set({dias:r.dias,geradoEm:Date.now(),alertas:r.viol});toast(`Escala de ${ymN(m)} montada`)}
+  try{const r=montaD(m);await ref("designacoes",m).set({dias:r.dias,duplas:r.duplas,semDupla:r.semDupla,geradoEm:Date.now(),alertas:r.viol});toast(S.designacoes.some(x=>x.id===ymAdd(m,1))?`Escala de ${ymN(m)} montada. ${mesN(ymAdd(m,1))} já estava montado: monte ${mesN(ymAdd(m,1)).toLowerCase()} de novo para conferir a virada do mês.`:`Escala de ${ymN(m)} montada`)}
   catch{toast("Não consegui salvar a escala")}finally{$("dmonta").disabled=false;desig()}});
 const dand=n=>{dmes=n?ymAdd(dmes,n):ym(new Date());dok="";desig()};
 on("dant","click",()=>dand(-1));on("dprox","click",()=>dand(1));on("dhoje","click",()=>dand(0));
 on("npub","click",()=>abreB({}));on("pubs","click",e=>{const b=e.target.closest("[data-pb]");if(b)abreB(PB(b.dataset.pb))});
+on("psm","click",async e=>{const b=e.target.closest("[data-sm]");if(!b||!db||b.getAttribute("aria-pressed")==="true")return;
+  const p=PB(b.dataset.sm);if(!p)return;const {id,...o}=p,v=b.dataset.v==="1";if(v)o.aprendiz=true;else delete o.aprendiz;
+  try{await ref("publicadores",id).set(o);toast(`${p.nome}: ${v?"em treinamento":"titular"}. Vale na próxima vez que montar a escala.`)}catch{toast("Não consegui salvar. Tente de novo.")}});
 $("b-fun").innerHTML=FO.map(f=>`<label class="ck"><input type="checkbox" value="${f}">${FN[f][0]}</label>`).join("");
 $("dleg").innerHTML=FO.map(f=>`<span><i style="--k:${FN[f][1]};color:${ftx(f)}">${sig(f)}</i>${FN[f][0]}</span>`).join("");
 // imagem em alta qualidade para o WhatsApp

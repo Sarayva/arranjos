@@ -7,6 +7,19 @@ O número segue o padrão `MAIOR.MENOR.CORREÇÃO`:
 - **MENOR** sobe quando entra uma tela ou função nova.
 - **CORREÇÃO** sobe quando só se corrige algo que já existia.
 
+## 1.7.0 (28/12/2026)
+
+### Novo
+- **Som e Mídias com duplas fixas no mês:** na tela de Publicadores, o bloco "Som e Mídias" mostra só quem faz essas funções. Cada pessoa é marcada como **Titular** ou **Em treinamento**.
+  - Quem está em treinamento sempre fica em dupla com um titular. Dois em treinamento nunca ficam juntos.
+  - A dupla fica fixa no mês e, a cada vez que volta, inverte quem fica no Som e quem fica nas Mídias.
+  - No mês seguinte as duplas mudam. Se faltar titular, quem sobrar fica sem dupla naquele mês, aparece um aviso, e essa pessoa tem preferência no mês seguinte.
+  - As duplas do mês aparecem embaixo da tabela de designações.
+- **Aviso na virada do mês:** se um mês for montado de novo depois que o mês seguinte já estava montado, o sistema avisa para montar o mês seguinte de novo. O aviso aparece na tela de designações e no Início.
+
+### Mudou
+- **Semana de visita do superintendente:** a escala não coloca leitor. No meio de semana não tem o estudo (sem LE) e no fim de semana a Sentinela é sem leitor (sem LS).
+
 ## 1.6.0 (28/12/2026)
 
 ### Novo
