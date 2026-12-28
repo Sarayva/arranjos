@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arranjos</title>
-<meta name="version" content="1.5.0">
+<meta name="version" content="1.5.1">
 <meta name="claude:search" content="Sistema de agenda semanal para reservar carrinhos e display, com cadastro de participantes, equipamentos e resumo de participação. A pessoa navega pelas semanas, reserva escolhendo participantes da lista, muda uma data só e recebe aviso de conflito. Visual limpo com menu lateral e calendário por horário, parecido com o Google Agenda.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -79,13 +79,13 @@ nav .grip{color:#d4d4d8}.sub a .grip,.gh .grip{margin-left:auto}.org .grip{displ
 </div></div>
 </nav>
 <div class="acoes"><button type="button" id="tema" class="bk"><svg viewBox="0 0 24 24"><path id="tema-ic" d=""/></svg><span></span></button><button type="button" id="org" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><span>Organizar</span></button><button type="button" id="bk" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg>Backup</button></div>
-<p class="ver" title="Histórico em CHANGELOG.md">Versão 1.5.0</p>
+<p class="ver" title="Histórico em CHANGELOG.md">Versão 1.5.1</p>
 </aside>
 <main>
 <p id="aviso" role="alert" hidden></p>
 
 <style>
-.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 16px;grid-auto-rows:4px;align-items:start}.dash>article{margin-bottom:16px}
 .cx{border:1px solid var(--line);border-radius:12px;padding:16px 18px 18px;background:var(--card)}
 .cx>header{display:flex;align-items:center;gap:10px;margin-bottom:6px}.cx>header h2{margin:0 auto 0 0;font-size:18px}
 .cx>header a{color:var(--pri);font-weight:600;text-decoration:none;font-size:15px;padding:6px 0}.cx>header a:hover{text-decoration:underline}
@@ -246,7 +246,7 @@ button.cf{background:var(--warn);border-color:#e0a800;color:var(--ink)}
 .pes small.pd{color:var(--pri);font-weight:600}
 </style>
 <section id="t-designacoes" hidden>
-<div class="top"><h1>Designações</h1><button id="dsem" type="button">Imagem da semana</button><button id="dcop" type="button">Copiar imagem do mês</button><button id="dexp" type="button">Exportar imagem do mês</button><button id="dmonta" class="pri" type="button">Montar escala</button></div>
+<div class="top"><h1>Designações</h1><button id="dsem" type="button">Imagem da reunião</button><button id="dcop" type="button">Copiar imagem do mês</button><button id="dexp" type="button">Exportar imagem do mês</button><button id="dmonta" class="pri" type="button">Montar escala</button></div>
 <div class="sem"><button id="dant" type="button" aria-label="Mês anterior">‹</button><button id="dhoje" type="button">Este mês</button><button id="dprox" type="button" aria-label="Próximo mês">›</button><strong id="dmes"></strong></div>
 <div id="daviso"></div>
 <div id="desc"><p class="soft">Carregando…</p></div>
@@ -459,6 +459,9 @@ const ordena=(box,ids)=>{if(!box||!Array.isArray(ids))return;const m=new Map([..
   ordena(nav,ORD.menu);for(const s of nav.querySelectorAll(".sub"))ordena(s,ORD["sub-"+s.closest(".grp").dataset.ord]);
   document.querySelectorAll(".dash>article").forEach((a,i)=>{a.dataset.ord=["car","limp","des","at"][i];(a.querySelector("header")||a).insertAdjacentHTML("afterbegin",GRIP)});
   ordena(document.querySelector(".dash"),ORD.inicio);
+  // cada bloco do Início ocupa só a altura que precisa, sem deixar buraco embaixo do vizinho
+  { const aj=a=>{a.style.gridRowEnd=`span ${Math.max(1,Math.ceil((a.getBoundingClientRect().height+16)/4))}`},ro=new ResizeObserver(l=>l.forEach(x=>aj(x.target)));
+    document.querySelectorAll(".dash>article").forEach(a=>ro.observe(a)); }
 }
 on("org","click",()=>{const o=document.body.classList.toggle("org");$("org").setAttribute("aria-pressed",o);$("org").querySelector("span").textContent=o?"Concluir":"Organizar";
   if(o){if(!mob())for(const b of document.querySelectorAll(".gh"))b.setAttribute("aria-expanded","true");toast("Arraste pelos pontinhos para mudar a ordem. Clique em Concluir quando terminar.")}});
@@ -520,7 +523,7 @@ function inicio(){
       $("ides").innerHTML=tit+(!pr.doc?`<p class="soft" style="margin-top:6px">A escala de ${ymN(pr.m)} ainda não foi montada.</p>`
         :!pr.itens?'<p class="soft" style="margin-top:6px">Esta reunião está sem designação. Abra as designações e use Montar de novo.</p>'
         :`<div style="margin-top:8px">${FO.map(f=>{const l=pr.itens.filter(i=>i.f===f);return l.length?`<div class="fr"><span><i style="--k:${FN[f][1]}"></i>${FN[f][0]}</span><span>${esc(ej(l.map(i=>i.p?PB(i.p)?.nome||"?":"Ninguém")))}</span></div>`:""}).join("")}</div>`);
-      $("t-inicio").querySelector("a[data-m]").dataset.m=pr.m;$("ides").insertAdjacentHTML("beforeend",`<p style="margin-top:12px"><button type="button" data-dw="${iso(seg(dd))}">Imagem da semana</button></p>`);
+      $("t-inicio").querySelector("a[data-m]").dataset.m=pr.m;$("ides").insertAdjacentHTML("beforeend",`<p style="margin-top:12px"><button type="button" data-dw="${pr.data}">Imagem da reunião</button></p>`);
     }
     for(const m of [cm,nm]){const doc=S.designacoes.find(x=>x.id===m),ds=diasDe(m,doc);if(!ds.length)continue;
       if(!doc)vai(`Designações de ${ymN(m)} ainda não foram montadas`,"#designacoes",`${ds.length} reuniões no mês`,"#dc2626",`data-m="${m}"`);
@@ -687,8 +690,14 @@ async function abreW(id,modo="limp"){
   if(modo==="limp"&&(!tem.grupos||!grs().length))return toast("Cadastre os grupos primeiro");
   if(modo==="des"&&!(tem.publicadores&&tem.designacoes&&tem.eventos&&tem.limpeza))return toast("As designações ainda não carregaram");
   try{await document.fonts?.ready}catch{}
-  wmodo=modo;wsel=de(id);const hj=seg(new Date()),n=Math.round((wsel-hj)/6048e5),fx=`${br(id)} a ${br(iso(mais(wsel,6)))}`;
-  $("w-tit").textContent=`${modo==="des"?"Designações":"Limpeza"}: semana de ${fx}`;
+  wmodo=modo;wsel=de(id);const hj=seg(new Date()),n=Math.round((wsel-hj)/6048e5);
+  if(modo==="des"){const fx=`${nomeD(id)}, ${br(id)}`,pr=proxD(),fp=pr?`${nomeD(pr)}, ${br(pr)}`:"";
+    $("w-tit").textContent=`Designações: ${fx}`;
+    const av=id===pr?"":id<iso(new Date())?`Atenção: esta reunião (${fx}) já passou.${pr?` A próxima é ${fp}.`:""}`:`Atenção: esta não é a próxima reunião.${pr?` A próxima é ${fp}.`:""}`;
+    $("w-av").textContent=av?av+" Para copiar ou baixar, clique duas vezes no botão.":"";$("w-av").hidden=!av;wfora=!!av;wfx=fx;
+    $("w-ok").dataset.t=mob()?"Compartilhar":"Baixar imagem";resetW();prevW();if(!$("dw").open)$("dw").showModal();return}
+  const fx=`${br(id)} a ${br(iso(mais(wsel,6)))}`;
+  $("w-tit").textContent=`Limpeza: semana de ${fx}`;
   const av=n===0?"":n===1?`Atenção: esta é a próxima semana (${fx}), não a semana atual.`:n>1?`Atenção: esta semana (${fx}) ainda vai chegar, daqui a ${n} semanas. Não é a semana atual.`:`Atenção: esta semana (${fx}) já passou. Não é a semana atual.`;
   $("w-av").textContent=av?av+" Para copiar ou baixar, clique duas vezes no botão.":"";$("w-av").hidden=!av;wfora=n!==0;wfx=fx;
   $("w-ok").dataset.t=mob()?"Compartilhar":"Baixar imagem";resetW();prevW();if(!$("dw").open)$("dw").showModal()}
@@ -714,7 +723,7 @@ on("w-txt","click",()=>{if(!okW($("w-txt")))return;if(wmodo==="des")return copia
   if(a.ev?.obs)t+=`\n${a.ev.obs}`;
   t+=`\n\nPróxima semana (${br(b.id)} a ${fim(b)}): ${b.g?b.g.nome+(b.g.sup?" - "+lid(b.g,1):""):"sem limpeza"}`;
   copia(t,"Texto copiado, é só colar no WhatsApp")});
-on("fw","submit",e=>{e.preventDefault();if(!okW($("w-ok")))return;salvaImg(wcv,`${wmodo==="des"?"designacoes-semana":"limpeza"}-${iso(wSem())}.png`,wmodo==="des"?"Designações da semana":"Limpeza da semana").catch(()=>toast("Não consegui gerar a imagem"))});
+on("fw","submit",e=>{e.preventDefault();if(!okW($("w-ok")))return;salvaImg(wcv,`${wmodo==="des"?"designacoes":"limpeza"}-${iso(wSem())}.png`,wmodo==="des"?"Designações da reunião":"Limpeza da semana").catch(()=>toast("Não consegui gerar a imagem"))});
 
 /* designações */
 const FN={MV:["Microfone","#1d4ed8"],LE:["Leitor (quarta)","#c2410c"],LS:["Leitor (domingo)","#15803d"],M:["Mídias","#e0a800"],S:["Som","#7e22ce"],IE:["Indicador externo","#111111"],II:["Indicador interno","#dc2626"]},FO=Object.keys(FN);
@@ -744,35 +753,35 @@ function semD(w){const a=iso(w),b=iso(mais(w,6)),out=[];
 const linD=d=>FO.map(f=>{const l=(d.itens||[]).filter(i=>i.f===f);return l.length?[f,ej(l.map(i=>i.p?PB(i.p)?.nome||"?":"Ninguém"))]:null}).filter(Boolean);
 const tipoD=dt=>idx(de(dt))<5?"Reunião do meio de semana":"Reunião do fim de semana";
 const evSem=w=>{const a=iso(w),b=iso(mais(w,6));return S.eventos.filter(e=>{const d=evData(e);return d>=a&&d<=b})};
+const reuD=dt=>semD(seg(de(dt))).find(x=>x.data===dt)||{data:dt,itens:null,sem:true};
+const nomeD=dt=>{const d=de(dt);return DIAS[idx(d)]+(idx(d)<5?"-feira":"")};
+const evD=dt=>{const w=seg(de(dt));return evSem(w).filter(e=>evData(e)===dt||e.tipo==="visita")};
+// próxima reunião a partir de hoje (deste mês ou do seguinte)
+function proxD(){const dh=iso(new Date()),cm=ym(new Date());
+  for(const m of [cm,ymAdd(cm,1)]){const d=diasDe(m,S.designacoes.find(x=>x.id===m)).find(x=>x.data>=dh);if(d)return d.data}return null}
 function imgDes(w){
-  const ds=semD(w),evs=evSem(w),F="Figtree, Arial, sans-serif",W=1080,k=2,rh=64;
-  let H=300+(evs.length?60:0)+(ds.length?0:140);for(const d of ds)H+=150+(d.itens?linD(d).length:1)*rh+30;H=Math.max(H,1080);
+  const dt=iso(w),d=reuD(dt),evs=evD(dt),dd=de(dt),F="Figtree, Arial, sans-serif",W=1080,k=2,rh=74,l=d.itens?linD(d):[];
+  const H=Math.max(1080,500+Math.max(1,l.length)*rh+60+evs.length*44);
   const cv=document.createElement("canvas");cv.width=W*k;cv.height=H*k;const c=cv.getContext("2d");c.scale(k,k);c.textBaseline="middle";
   const tx=(t,x,y,sz,cor,wt=700,max=920,al="left")=>{let s=sz;c.font=`${wt} ${s}px ${F}`;while(c.measureText(t).width>max&&s>16){s-=2;c.font=`${wt} ${s}px ${F}`}c.fillStyle=cor;c.textAlign=al;c.fillText(t,x,y)};
-  const rr=(x,y,ww,h,r,cor)=>{c.fillStyle=cor;c.beginPath();c.roundRect(x,y,ww,h,r);c.fill()};
   c.fillStyle="#fff";c.fillRect(0,0,W,H);c.fillStyle="#1f1f23";c.fillRect(0,0,W,230);
-  tx("DESIGNAÇÕES DA SEMANA",80,100,50,"#fff",800);tx(`Semana de ${br(iso(w))} a ${br(iso(mais(w,6)))}`,80,170,38,"#fbbf24",500);
+  tx("DESIGNAÇÕES",80,100,56,"#fff",800);tx(tipoD(dt),80,170,38,"#fbbf24",500);
   let y=290;
-  if(!ds.length){tx("Nenhuma reunião nesta semana",80,y+40,54,"#18181b",800);y+=140}
-  for(const d of ds){const dd=de(d.data);
-    rr(80,y,104,112,18,"#f4f4f5");c.save();c.beginPath();c.roundRect(80,y,104,112,18);c.clip();c.fillStyle="#2563eb";c.fillRect(80,y,104,34);c.restore();
-    tx(dd.toLocaleDateString("pt-BR",{month:"short"}).replace(".","").toUpperCase(),132,y+18,20,"#fff",800,96,"center");tx(String(dd.getDate()),132,y+74,50,"#18181b",800,96,"center");
-    tx(DIAS[idx(dd)]+(idx(dd)<5?"-feira":"")+`, ${br(d.data)}`,214,y+38,46,"#18181b",800,786);tx(tipoD(d.data),214,y+86,30,"#52525b",600,786);
-    y+=150;
-    if(!d.itens){tx(d.sem?"A escala deste mês ainda não foi montada.":"Reunião sem designação.",80,y+rh/2,34,"#b3261e",700);y+=rh}
-    else{const l=linD(d);l.forEach(([f,n],i)=>{c.fillStyle=FN[f][1];c.beginPath();c.arc(94,y+rh/2,10,0,7);c.fill();
-      tx(FN[f][0],122,y+rh/2,32,"#52525b",600,330);tx(n,470,y+rh/2,34,"#18181b",700,530);
-      if(i<l.length-1){c.fillStyle="#e4e4e7";c.fillRect(80,y+rh-1,920,2)}y+=rh})}
-    y+=30}
-  evs.forEach((e,i)=>tx(`${LT[e.tipo]}: ${dlg(evData(e))}${e.obs?" · "+e.obs:""}`,80,y+20+i*42,30,"#8a5a00",700));
+  c.fillStyle="#f4f4f5";c.beginPath();c.roundRect(80,y,130,140,22);c.fill();c.save();c.beginPath();c.roundRect(80,y,130,140,22);c.clip();c.fillStyle="#2563eb";c.fillRect(80,y,130,42);c.restore();
+  tx(dd.toLocaleDateString("pt-BR",{month:"short"}).replace(".","").toUpperCase(),145,y+22,24,"#fff",800,120,"center");tx(String(dd.getDate()),145,y+92,64,"#18181b",800,120,"center");
+  tx(nomeD(dt),246,y+50,60,"#18181b",800,754);tx(dd.toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"}),246,y+106,34,"#52525b",600,754);
+  y+=200;
+  if(!d.itens){tx(d.sem?"A escala deste mês ainda não foi montada.":"Reunião sem designação.",80,y+rh/2,36,"#b3261e",700);y+=rh}
+  else l.forEach(([f,n],i)=>{c.fillStyle=FN[f][1];c.beginPath();c.arc(96,y+rh/2,12,0,7);c.fill();
+    tx(FN[f][0],128,y+rh/2,34,"#52525b",600,330);tx(n,480,y+rh/2,38,"#18181b",700,520);
+    if(i<l.length-1){c.fillStyle="#e4e4e7";c.fillRect(80,y+rh-1,920,2)}y+=rh});
+  evs.forEach((e,i)=>tx(e.tipo==="visita"&&evData(e)!==dt?"Semana com visita do superintendente":`${LT[e.tipo]}${e.obs?" · "+e.obs:""}`,80,y+50+i*44,30,"#8a5a00",700));
   return cv;
 }
-function txtDes(w){const ds=semD(w);
-  let t=`*Designações da semana*\n${br(iso(w))} a ${br(iso(mais(w,6)))}`;
-  if(!ds.length)t+="\n\nNenhuma reunião nesta semana.";
-  for(const d of ds){const dd=de(d.data);t+=`\n\n*${DIAS[idx(dd)]}${idx(dd)<5?"-feira":""}, ${br(d.data)}*`;
-    t+=d.itens?linD(d).map(([f,n])=>`\n${FN[f][0]}: ${n}`).join(""):d.sem?"\nA escala deste mês ainda não foi montada.":"\nReunião sem designação."}
-  for(const e of evSem(w))t+=`\n\n_${LT[e.tipo]}: ${dlg(evData(e))}_`;
+function txtDes(w){const dt=iso(w),d=reuD(dt);
+  let t=`*Designações - ${nomeD(dt)}, ${br(dt)}*\n${tipoD(dt)}\n`;
+  t+=d.itens?linD(d).map(([f,n])=>`\n${FN[f][0]}: ${n}`).join(""):d.sem?"\nA escala deste mês ainda não foi montada.":"\nReunião sem designação.";
+  for(const e of evD(dt))t+=`\n\n_${e.tipo==="visita"&&evData(e)!==dt?"Semana com visita do superintendente":LT[e.tipo]}_`;
   return t}
 // monta o mês: várias tentativas, fica com a mais equilibrada
 function montaD(m){
@@ -824,7 +833,7 @@ function desig(){
   $("daviso").innerHTML=av.map(a=>`<p class="msg a">${esc(a)}</p>`).join("");
   if(!doc){$("desc").innerHTML=`<p class="soft" style="padding:16px 0">${m<cm?"Não há escala salva para esse mês.":`A escala de ${ymN(m)} ainda não foi montada. São ${ds.length} reuniões no mês.`}</p>`;return}
   const tot={};for(const d of ds)for(const i of d.itens||[])if(i.p)tot[i.p]=(tot[i.p]||0)+1;
-  $("desc").innerHTML=`<div class="rol"><table class="dz"><thead><tr><th>Publicadores</th>${ds.map(d=>`<th data-dw="${iso(seg(de(d.data)))}" title="Ver a imagem da semana">${+d.data.slice(8)}<small>${DC[idx(de(d.data))]}</small></th>`).join("")}<th>Total</th></tr></thead><tbody>${linhas(m,ds).map(p=>`<tr><td>${esc(PB(p)?.nome||"?")}</td>${ds.map(d=>{const f=d.itens?.find(i=>i.p===p)?.f;return `<td>${f?`<span style="--k:${FN[f][1]};color:${ftx(f)}" title="${FN[f][0]}">${sig(f)}</span>`:""}</td>`}).join("")}<td class="tt">${tot[p]||0}</td></tr>`).join("")}</tbody></table></div>`;
+  $("desc").innerHTML=`<div class="rol"><table class="dz"><thead><tr><th>Publicadores</th>${ds.map(d=>`<th data-dw="${d.data}" title="Ver a imagem desta reunião">${+d.data.slice(8)}<small>${DC[idx(de(d.data))]}</small></th>`).join("")}<th>Total</th></tr></thead><tbody>${linhas(m,ds).map(p=>`<tr><td>${esc(PB(p)?.nome||"?")}</td>${ds.map(d=>{const f=d.itens?.find(i=>i.p===p)?.f;return `<td>${f?`<span style="--k:${FN[f][1]};color:${ftx(f)}" title="${FN[f][0]}">${sig(f)}</span>`:""}</td>`}).join("")}<td class="tt">${tot[p]||0}</td></tr>`).join("")}</tbody></table></div>`;
 }
 function pubs(){
   if(!tem.publicadores)return;
@@ -888,7 +897,7 @@ async function exporta(copiar){
   if(copiar)return copiaImg(cv,"Exportar imagem");
   await salvaImg(cv,`designacoes-${m}.png`,"Designações "+ymN(m));
 }
-on("dsem","click",()=>abreW(iso(seg(new Date())),"des"));
+on("dsem","click",()=>{if(!tem.designacoes)return toast("As designações ainda não carregaram");const p=proxD();if(!p)return toast("Nenhuma reunião encontrada nos próximos dias");abreW(p,"des")});
 on("desc","click",e=>{const t=e.target.closest("[data-dw]");if(t)abreW(t.dataset.dw,"des")});
 on("dexp","click",()=>exporta().catch(()=>toast("Não consegui gerar a imagem")));
 on("dcop","click",()=>exporta(true).catch(()=>toast("Não consegui gerar a imagem")));
@@ -1045,6 +1054,12 @@ $("r-dia").innerHTML=DIAS.map((d,i)=>`<option value="${i}">${d}</option>`).join(
 $("e-cor").innerHTML=CORES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join("");
 $("p-disp").innerHTML=`<tr><th></th>${DIAS.map(d=>`<th>${d.slice(0,3)}</th>`).join("")}</tr>`+PER.map((p,i)=>`<tr><th>${p}</th>${DIAS.map((d,k)=>`<td><label><input type="checkbox" value="${k}-${i}" aria-label="${d}, ${p}"></label></td>`).join("")}</tr>`).join("");
 for(const b of document.querySelectorAll(".fe"))b.onclick=()=>b.closest("dialog").close();
+// janelas: fecham com Esc ou com clique fora delas (só se o clique começou e terminou fora, para não fechar ao arrastar uma seleção)
+for(const d of document.querySelectorAll("dialog")){let fora=false;
+  const ladoFora=e=>{const r=d.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom};
+  d.addEventListener("pointerdown",e=>{fora=e.target===d&&ladoFora(e)});
+  d.addEventListener("click",e=>{if(fora&&e.target===d&&ladoFora(e))d.close();fora=false})}
+addEventListener("keydown",e=>{if(e.key!=="Escape")return;const d=[...document.querySelectorAll("dialog[open]")].at(-1);if(d){e.preventDefault();d.close()}});
 on("agenda","click",e=>{const b=e.target.closest("[data-o]");
   if(b){const o=ocor(sem).find(x=>x.id===b.dataset.o&&x.tipo===b.dataset.t);return o&&abreR(o)}
   const c=e.target.closest(".col");if(c){const m=(+c.dataset.a+Math.floor((e.clientY-c.getBoundingClientRect().top)/HH))*60;abreR({dia:+c.dataset.d,ini:hm(m),fim:hm(Math.min(1439,m+120))})}});

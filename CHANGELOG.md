@@ -7,6 +7,15 @@ O número segue o padrão `MAIOR.MENOR.CORREÇÃO`:
 - **MENOR** sobe quando entra uma tela ou função nova.
 - **CORREÇÃO** sobe quando só se corrige algo que já existia.
 
+## 1.5.1 (28/12/2026)
+
+### Mudou
+- **Imagem da reunião:** a imagem das designações agora mostra uma reunião só, e não a semana inteira.
+  - O botão "Imagem da reunião" abre a próxima reunião; clicar num dia da tabela abre aquela reunião.
+  - Se não for a próxima reunião, aparece um aviso e é preciso clicar duas vezes para copiar ou baixar.
+- **Janelas:** todas fecham com a tecla Esc ou com um clique fora delas.
+- **Início:** os blocos se encaixam um embaixo do outro, sem deixar espaço vazio.
+
 ## 1.5.0 (28/12/2026)
 
 ### Novo
