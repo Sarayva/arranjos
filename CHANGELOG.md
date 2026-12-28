@@ -7,6 +7,17 @@ O número segue o padrão `MAIOR.MENOR.CORREÇÃO`:
 - **MENOR** sobe quando entra uma tela ou função nova.
 - **CORREÇÃO** sobe quando só se corrige algo que já existia.
 
+## 1.5.0 (28/12/2026)
+
+### Novo
+- **Imagem da semana das designações:** mostra as reuniões da semana (meio e fim de semana) com as funções e os nomes. Dá para baixar, copiar a imagem ou copiar o texto para o WhatsApp.
+  - Abre pelo botão "Imagem da semana" na tela de Designações, clicando no dia na tabela do mês ou pelo cartão "Próxima reunião" no Início.
+  - Se a semana não for a atual, aparece um aviso e é preciso clicar duas vezes para copiar ou baixar.
+  - Quando a semana passa de um mês para o outro, junta as reuniões dos dois meses.
+
+### Mudou
+- Os botões da imagem mensal agora se chamam "Copiar imagem do mês" e "Exportar imagem do mês".
+
 ## 1.4.0 (28/12/2026)
 
 ### Mudou

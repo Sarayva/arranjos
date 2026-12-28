@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arranjos</title>
-<meta name="version" content="1.4.0">
+<meta name="version" content="1.5.0">
 <meta name="claude:search" content="Sistema de agenda semanal para reservar carrinhos e display, com cadastro de participantes, equipamentos e resumo de participação. A pessoa navega pelas semanas, reserva escolhendo participantes da lista, muda uma data só e recebe aviso de conflito. Visual limpo com menu lateral e calendário por horário, parecido com o Google Agenda.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -79,7 +79,7 @@ nav .grip{color:#d4d4d8}.sub a .grip,.gh .grip{margin-left:auto}.org .grip{displ
 </div></div>
 </nav>
 <div class="acoes"><button type="button" id="tema" class="bk"><svg viewBox="0 0 24 24"><path id="tema-ic" d=""/></svg><span></span></button><button type="button" id="org" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><span>Organizar</span></button><button type="button" id="bk" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg>Backup</button></div>
-<p class="ver" title="Histórico em CHANGELOG.md">Versão 1.4.0</p>
+<p class="ver" title="Histórico em CHANGELOG.md">Versão 1.5.0</p>
 </aside>
 <main>
 <p id="aviso" role="alert" hidden></p>
@@ -233,6 +233,7 @@ button.cf{background:var(--warn);border-color:#e0a800;color:var(--ink)}
 <style>
 .dz{border-collapse:separate;border-spacing:3px;min-width:100%;font-size:14px}
 .dz th{font-weight:700;text-align:center;padding:4px 6px;white-space:nowrap}.dz th small{display:block;color:var(--soft);font-weight:400;font-size:12px}
+.dz th[data-dw]{cursor:pointer;border-radius:6px}.dz th[data-dw]:hover{background:var(--fill);color:var(--pri)}
 .dz th:first-child,.dz td:first-child{text-align:left;position:sticky;left:0;background:var(--bg);z-index:1}
 .dz td{background:var(--fill);border-radius:6px;height:38px;min-width:46px;text-align:center;padding:0}
 .dz td:first-child{font-weight:600;padding:0 10px 0 4px;white-space:nowrap;border-radius:0}
@@ -245,7 +246,7 @@ button.cf{background:var(--warn);border-color:#e0a800;color:var(--ink)}
 .pes small.pd{color:var(--pri);font-weight:600}
 </style>
 <section id="t-designacoes" hidden>
-<div class="top"><h1>Designações</h1><button id="dcop" type="button">Copiar imagem</button><button id="dexp" type="button">Exportar imagem</button><button id="dmonta" class="pri" type="button">Montar escala</button></div>
+<div class="top"><h1>Designações</h1><button id="dsem" type="button">Imagem da semana</button><button id="dcop" type="button">Copiar imagem do mês</button><button id="dexp" type="button">Exportar imagem do mês</button><button id="dmonta" class="pri" type="button">Montar escala</button></div>
 <div class="sem"><button id="dant" type="button" aria-label="Mês anterior">‹</button><button id="dhoje" type="button">Este mês</button><button id="dprox" type="button" aria-label="Próximo mês">›</button><strong id="dmes"></strong></div>
 <div id="daviso"></div>
 <div id="desc"><p class="soft">Carregando…</p></div>
@@ -333,7 +334,7 @@ label,.lb{font-weight:600;font-size:14px;display:block}label>input:not([type=che
 
 <dialog id="dw" aria-labelledby="w-tit"><h2 id="w-tit">Imagem da semana</h2><form id="fw" novalidate>
 <p id="w-av" class="msg a w" hidden></p>
-<img id="w-img" class="w" alt="Prévia da imagem da limpeza" style="width:100%;border-radius:10px;border:1px solid var(--line)">
+<img id="w-img" class="w" alt="Prévia da imagem da semana" style="width:100%;max-height:62vh;object-fit:contain;background:#fff;border-radius:10px;border:1px solid var(--line)">
 <div class="ac w"><button class="fe" type="button">Fechar</button><button id="w-txt" type="button">Copiar texto</button><button id="w-cop" type="button">Copiar imagem</button><button id="w-ok" class="pri" type="submit">Baixar imagem</button></div>
 </form></dialog>
 
@@ -519,7 +520,7 @@ function inicio(){
       $("ides").innerHTML=tit+(!pr.doc?`<p class="soft" style="margin-top:6px">A escala de ${ymN(pr.m)} ainda não foi montada.</p>`
         :!pr.itens?'<p class="soft" style="margin-top:6px">Esta reunião está sem designação. Abra as designações e use Montar de novo.</p>'
         :`<div style="margin-top:8px">${FO.map(f=>{const l=pr.itens.filter(i=>i.f===f);return l.length?`<div class="fr"><span><i style="--k:${FN[f][1]}"></i>${FN[f][0]}</span><span>${esc(ej(l.map(i=>i.p?PB(i.p)?.nome||"?":"Ninguém")))}</span></div>`:""}).join("")}</div>`);
-      $("t-inicio").querySelector("a[data-m]").dataset.m=pr.m;
+      $("t-inicio").querySelector("a[data-m]").dataset.m=pr.m;$("ides").insertAdjacentHTML("beforeend",`<p style="margin-top:12px"><button type="button" data-dw="${iso(seg(dd))}">Imagem da semana</button></p>`);
     }
     for(const m of [cm,nm]){const doc=S.designacoes.find(x=>x.id===m),ds=diasDe(m,doc);if(!ds.length)continue;
       if(!doc)vai(`Designações de ${ymN(m)} ainda não foram montadas`,"#designacoes",`${ds.length} reuniões no mês`,"#dc2626",`data-m="${m}"`);
@@ -536,6 +537,7 @@ function inicio(){
   for(const r of rv)vai(`Revisar: ${r.data?br(r.data):DIAS[r.dia]}, ${h(r.ini)} às ${h(r.fim)}, ${nEq(r.equip)}`,"#agenda",r.revisar,"#f59e0b");
   $("iat").innerHTML=at.join("")||'<p class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Nada pendente. Tudo em dia.</p>';
 }
+on("ides","click",e=>{const b=e.target.closest("[data-dw]");if(b)abreW(b.dataset.dw,"des")});
 on("t-inicio","click",e=>{const a=e.target.closest("a");if(!a)return;
   if(a.dataset.m){dmes=a.dataset.m;dok="";desig()}
   if(a.dataset.f){$("fsit").value=a.dataset.f;$("busca").value="";pessoas()}});
@@ -678,12 +680,15 @@ function imgLimp(w){
 let wcv=null;
 let wsel=seg(new Date());
 const wSem=()=>wsel;
-function prevW(){wcv=imgLimp(wSem());$("w-img").src=wcv.toDataURL("image/png")}
+let wmodo="limp";// "limp" = limpeza, "des" = designações
+function prevW(){wcv=wmodo==="des"?imgDes(wSem()):imgLimp(wSem());$("w-img").src=wcv.toDataURL("image/png")}
 // clicar numa semana da escala abre a imagem dela; avisa quando não é a semana atual
-async function abreW(id){
-  if(!tem.grupos||!grs().length)return toast("Cadastre os grupos primeiro");try{await document.fonts?.ready}catch{}
-  wsel=de(id);const hj=seg(new Date()),n=Math.round((wsel-hj)/6048e5),fx=`${br(id)} a ${br(iso(mais(wsel,6)))}`;
-  $("w-tit").textContent=`Imagem da semana ${fx}`;
+async function abreW(id,modo="limp"){
+  if(modo==="limp"&&(!tem.grupos||!grs().length))return toast("Cadastre os grupos primeiro");
+  if(modo==="des"&&!(tem.publicadores&&tem.designacoes&&tem.eventos&&tem.limpeza))return toast("As designações ainda não carregaram");
+  try{await document.fonts?.ready}catch{}
+  wmodo=modo;wsel=de(id);const hj=seg(new Date()),n=Math.round((wsel-hj)/6048e5),fx=`${br(id)} a ${br(iso(mais(wsel,6)))}`;
+  $("w-tit").textContent=`${modo==="des"?"Designações":"Limpeza"}: semana de ${fx}`;
   const av=n===0?"":n===1?`Atenção: esta é a próxima semana (${fx}), não a semana atual.`:n>1?`Atenção: esta semana (${fx}) ainda vai chegar, daqui a ${n} semanas. Não é a semana atual.`:`Atenção: esta semana (${fx}) já passou. Não é a semana atual.`;
   $("w-av").textContent=av?av+" Para copiar ou baixar, clique duas vezes no botão.":"";$("w-av").hidden=!av;wfora=n!==0;wfx=fx;
   $("w-ok").dataset.t=mob()?"Compartilhar":"Baixar imagem";resetW();prevW();if(!$("dw").open)$("dw").showModal()}
@@ -701,7 +706,7 @@ async function copiaImg(cv,alt){
   catch{toast(`Este navegador não deixou copiar a imagem. Use ${alt}.`)}
 }
 on("w-cop","click",()=>{if(wcv&&okW($("w-cop")))copiaImg(wcv,"Baixar imagem")});
-on("w-txt","click",()=>{if(!okW($("w-txt")))return;const [a,b]=escala(wSem(),2),fim=x=>br(iso(mais(x.w,6))),dl=x=>ej([...x.dias].sort((p,q)=>p-q).map(d=>DIAS[d].toLowerCase()+" "+br(iso(mais(x.w,d)))));
+on("w-txt","click",()=>{if(!okW($("w-txt")))return;if(wmodo==="des")return copia(txtDes(wSem()),"Texto copiado, é só colar no WhatsApp");const [a,b]=escala(wSem(),2),fim=x=>br(iso(mais(x.w,6))),dl=x=>ej([...x.dias].sort((p,q)=>p-q).map(d=>DIAS[d].toLowerCase()+" "+br(iso(mais(x.w,d)))));
   let t=`*Limpeza do Salão do Reino*\nSemana de ${br(a.id)} a ${fim(a)}\n\n`;
   if(a.g){t+=`*${a.g.nome}*\n${a.g.sup?"Superintendente: "+a.g.sup+"\n":""}${a.g.aju?"Ajudante: "+a.g.aju+"\n":""}\nDias: ${dl(a)}`;
     if(a.ev?.tipo==="visita")t+="\n_Semana com visita do superintendente_";if(a.adi)t+=`\n_Adiado da semana anterior por causa ${a.adi.tipo==="congresso"?"do congresso":"da assembleia"}_`}
@@ -709,7 +714,7 @@ on("w-txt","click",()=>{if(!okW($("w-txt")))return;const [a,b]=escala(wSem(),2),
   if(a.ev?.obs)t+=`\n${a.ev.obs}`;
   t+=`\n\nPróxima semana (${br(b.id)} a ${fim(b)}): ${b.g?b.g.nome+(b.g.sup?" - "+lid(b.g,1):""):"sem limpeza"}`;
   copia(t,"Texto copiado, é só colar no WhatsApp")});
-on("fw","submit",e=>{e.preventDefault();if(!okW($("w-ok")))return;salvaImg(wcv,`limpeza-${iso(wSem())}.png`,"Limpeza da semana").catch(()=>toast("Não consegui gerar a imagem"))});
+on("fw","submit",e=>{e.preventDefault();if(!okW($("w-ok")))return;salvaImg(wcv,`${wmodo==="des"?"designacoes-semana":"limpeza"}-${iso(wSem())}.png`,wmodo==="des"?"Designações da semana":"Limpeza da semana").catch(()=>toast("Não consegui gerar a imagem"))});
 
 /* designações */
 const FN={MV:["Microfone","#1d4ed8"],LE:["Leitor (quarta)","#c2410c"],LS:["Leitor (domingo)","#15803d"],M:["Mídias","#e0a800"],S:["Som","#7e22ce"],IE:["Indicador externo","#111111"],II:["Indicador interno","#dc2626"]},FO=Object.keys(FN);
@@ -731,6 +736,44 @@ function diasDe(m,doc){
   const ds=reunioes(m),tp=d=>idx(de(d))<5,wk=d=>iso(seg(de(d)));
   return ds.map(dt=>{const d=doc?.dias.find(x=>x.data===dt)||doc?.dias.find(x=>wk(x.data)===wk(dt)&&tp(x.data)===tp(dt)&&!ds.includes(x.data));return {data:dt,itens:d?d.itens:null}});
 }
+// reuniões de uma semana (segunda a domingo), mesmo quando a semana passa de um mês para o outro
+function semD(w){const a=iso(w),b=iso(mais(w,6)),out=[];
+  for(const m of new Set([a.slice(0,7),b.slice(0,7)])){const doc=S.designacoes.find(x=>x.id===m);
+    for(const d of diasDe(m,doc))if(d.data>=a&&d.data<=b)out.push({...d,sem:!doc})}
+  return out.sort((x,y)=>x.data.localeCompare(y.data))}
+const linD=d=>FO.map(f=>{const l=(d.itens||[]).filter(i=>i.f===f);return l.length?[f,ej(l.map(i=>i.p?PB(i.p)?.nome||"?":"Ninguém"))]:null}).filter(Boolean);
+const tipoD=dt=>idx(de(dt))<5?"Reunião do meio de semana":"Reunião do fim de semana";
+const evSem=w=>{const a=iso(w),b=iso(mais(w,6));return S.eventos.filter(e=>{const d=evData(e);return d>=a&&d<=b})};
+function imgDes(w){
+  const ds=semD(w),evs=evSem(w),F="Figtree, Arial, sans-serif",W=1080,k=2,rh=64;
+  let H=300+(evs.length?60:0)+(ds.length?0:140);for(const d of ds)H+=150+(d.itens?linD(d).length:1)*rh+30;H=Math.max(H,1080);
+  const cv=document.createElement("canvas");cv.width=W*k;cv.height=H*k;const c=cv.getContext("2d");c.scale(k,k);c.textBaseline="middle";
+  const tx=(t,x,y,sz,cor,wt=700,max=920,al="left")=>{let s=sz;c.font=`${wt} ${s}px ${F}`;while(c.measureText(t).width>max&&s>16){s-=2;c.font=`${wt} ${s}px ${F}`}c.fillStyle=cor;c.textAlign=al;c.fillText(t,x,y)};
+  const rr=(x,y,ww,h,r,cor)=>{c.fillStyle=cor;c.beginPath();c.roundRect(x,y,ww,h,r);c.fill()};
+  c.fillStyle="#fff";c.fillRect(0,0,W,H);c.fillStyle="#1f1f23";c.fillRect(0,0,W,230);
+  tx("DESIGNAÇÕES DA SEMANA",80,100,50,"#fff",800);tx(`Semana de ${br(iso(w))} a ${br(iso(mais(w,6)))}`,80,170,38,"#fbbf24",500);
+  let y=290;
+  if(!ds.length){tx("Nenhuma reunião nesta semana",80,y+40,54,"#18181b",800);y+=140}
+  for(const d of ds){const dd=de(d.data);
+    rr(80,y,104,112,18,"#f4f4f5");c.save();c.beginPath();c.roundRect(80,y,104,112,18);c.clip();c.fillStyle="#2563eb";c.fillRect(80,y,104,34);c.restore();
+    tx(dd.toLocaleDateString("pt-BR",{month:"short"}).replace(".","").toUpperCase(),132,y+18,20,"#fff",800,96,"center");tx(String(dd.getDate()),132,y+74,50,"#18181b",800,96,"center");
+    tx(DIAS[idx(dd)]+(idx(dd)<5?"-feira":"")+`, ${br(d.data)}`,214,y+38,46,"#18181b",800,786);tx(tipoD(d.data),214,y+86,30,"#52525b",600,786);
+    y+=150;
+    if(!d.itens){tx(d.sem?"A escala deste mês ainda não foi montada.":"Reunião sem designação.",80,y+rh/2,34,"#b3261e",700);y+=rh}
+    else{const l=linD(d);l.forEach(([f,n],i)=>{c.fillStyle=FN[f][1];c.beginPath();c.arc(94,y+rh/2,10,0,7);c.fill();
+      tx(FN[f][0],122,y+rh/2,32,"#52525b",600,330);tx(n,470,y+rh/2,34,"#18181b",700,530);
+      if(i<l.length-1){c.fillStyle="#e4e4e7";c.fillRect(80,y+rh-1,920,2)}y+=rh})}
+    y+=30}
+  evs.forEach((e,i)=>tx(`${LT[e.tipo]}: ${dlg(evData(e))}${e.obs?" · "+e.obs:""}`,80,y+20+i*42,30,"#8a5a00",700));
+  return cv;
+}
+function txtDes(w){const ds=semD(w);
+  let t=`*Designações da semana*\n${br(iso(w))} a ${br(iso(mais(w,6)))}`;
+  if(!ds.length)t+="\n\nNenhuma reunião nesta semana.";
+  for(const d of ds){const dd=de(d.data);t+=`\n\n*${DIAS[idx(dd)]}${idx(dd)<5?"-feira":""}, ${br(d.data)}*`;
+    t+=d.itens?linD(d).map(([f,n])=>`\n${FN[f][0]}: ${n}`).join(""):d.sem?"\nA escala deste mês ainda não foi montada.":"\nReunião sem designação."}
+  for(const e of evSem(w))t+=`\n\n_${LT[e.tipo]}: ${dlg(evData(e))}_`;
+  return t}
 // monta o mês: várias tentativas, fica com a mais equilibrada
 function montaD(m){
   const ds=reunioes(m),ps=pubsDe(m),ids=ps.map(x=>x.p.id),fun=Object.fromEntries(ps.map(x=>[x.p.id,x.f]));
@@ -781,7 +824,7 @@ function desig(){
   $("daviso").innerHTML=av.map(a=>`<p class="msg a">${esc(a)}</p>`).join("");
   if(!doc){$("desc").innerHTML=`<p class="soft" style="padding:16px 0">${m<cm?"Não há escala salva para esse mês.":`A escala de ${ymN(m)} ainda não foi montada. São ${ds.length} reuniões no mês.`}</p>`;return}
   const tot={};for(const d of ds)for(const i of d.itens||[])if(i.p)tot[i.p]=(tot[i.p]||0)+1;
-  $("desc").innerHTML=`<div class="rol"><table class="dz"><thead><tr><th>Publicadores</th>${ds.map(d=>`<th>${+d.data.slice(8)}<small>${DC[idx(de(d.data))]}</small></th>`).join("")}<th>Total</th></tr></thead><tbody>${linhas(m,ds).map(p=>`<tr><td>${esc(PB(p)?.nome||"?")}</td>${ds.map(d=>{const f=d.itens?.find(i=>i.p===p)?.f;return `<td>${f?`<span style="--k:${FN[f][1]};color:${ftx(f)}" title="${FN[f][0]}">${sig(f)}</span>`:""}</td>`}).join("")}<td class="tt">${tot[p]||0}</td></tr>`).join("")}</tbody></table></div>`;
+  $("desc").innerHTML=`<div class="rol"><table class="dz"><thead><tr><th>Publicadores</th>${ds.map(d=>`<th data-dw="${iso(seg(de(d.data)))}" title="Ver a imagem da semana">${+d.data.slice(8)}<small>${DC[idx(de(d.data))]}</small></th>`).join("")}<th>Total</th></tr></thead><tbody>${linhas(m,ds).map(p=>`<tr><td>${esc(PB(p)?.nome||"?")}</td>${ds.map(d=>{const f=d.itens?.find(i=>i.p===p)?.f;return `<td>${f?`<span style="--k:${FN[f][1]};color:${ftx(f)}" title="${FN[f][0]}">${sig(f)}</span>`:""}</td>`}).join("")}<td class="tt">${tot[p]||0}</td></tr>`).join("")}</tbody></table></div>`;
 }
 function pubs(){
   if(!tem.publicadores)return;
@@ -845,6 +888,8 @@ async function exporta(copiar){
   if(copiar)return copiaImg(cv,"Exportar imagem");
   await salvaImg(cv,`designacoes-${m}.png`,"Designações "+ymN(m));
 }
+on("dsem","click",()=>abreW(iso(seg(new Date())),"des"));
+on("desc","click",e=>{const t=e.target.closest("[data-dw]");if(t)abreW(t.dataset.dw,"des")});
 on("dexp","click",()=>exporta().catch(()=>toast("Não consegui gerar a imagem")));
 on("dcop","click",()=>exporta(true).catch(()=>toast("Não consegui gerar a imagem")));
 
