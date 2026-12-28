@@ -7,6 +7,16 @@ O número segue o padrão `MAIOR.MENOR.CORREÇÃO`:
 - **MENOR** sobe quando entra uma tela ou função nova.
 - **CORREÇÃO** sobe quando só se corrige algo que já existia.
 
+## 1.4.0 (28/12/2026)
+
+### Mudou
+- **Início com mais vida:** saudação conforme a hora (bom dia, boa tarde, boa noite) e cada bloco com sua cor e seu ícone.
+- **Carrinhos no Início:** cada horário virou uma faixa com a cor do carrinho; quem está no carrinho agora ganha a etiqueta "agora" e os horários que já passaram ficam apagados.
+- **Limpeza no Início:** o grupo da semana aparece em destaque com a cor dele.
+- **Próxima reunião:** a data aparece como uma folhinha de calendário, com quantos dias faltam.
+- **Atenção:** cada aviso tem fundo colorido; sem pendências aparece "Tudo em dia".
+- **Ícone dos carrinhos:** agora é um carrinho de publicações (estante com prateleiras e rodinhas), no lugar do carrinho de compras.
+
 ## 1.3.0 (23/12/2026)
 
 ### Novo

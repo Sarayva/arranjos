@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arranjos</title>
-<meta name="version" content="1.3.0">
+<meta name="version" content="1.4.0">
 <meta name="claude:search" content="Sistema de agenda semanal para reservar carrinhos e display, com cadastro de participantes, equipamentos e resumo de participação. A pessoa navega pelas semanas, reserva escolhendo participantes da lista, muda uma data só e recebe aviso de conflito. Visual limpo com menu lateral e calendário por horário, parecido com o Google Agenda.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -60,7 +60,7 @@ nav .grip{color:#d4d4d8}.sub a .grip,.gh .grip{margin-left:auto}.org .grip{displ
 <aside><b><a href="#inicio" class="tit">Arranjos</a></b>
 <nav aria-label="Menu" style="--ng:3" data-sort="menu" data-eixom="x">
 <a href="#inicio" class="ini" aria-label="Início"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.500V20h4.500v-6h3v6H18V9.500"/></svg><span class="lg">Início</span></a>
-<div class="grp"><button type="button" class="gh" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 4h3l2 11h10l2-8H7"/><circle cx="10" cy="19" r="1.500"/><circle cx="17" cy="19" r="1.500"/></svg>Carrinhos<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="grp"><button type="button" class="gh" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M6 2.500h12M6 2.500V18M18 2.500V18M6 10h12M6 17.500h12M8.500 5.500v4M11 5v5M13.500 5.500v4M8.500 13v4.500M11 13.500v4M13.500 13v4.500M15.500 13.500v4"/><circle cx="7.500" cy="20.500" r="1.300"/><circle cx="16.500" cy="20.500" r="1.300"/></svg>Carrinhos<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
 <div class="sub" data-sort="sub" data-eixom="x">
 <a href="#agenda"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Agenda</a>
 <a href="#participantes"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.300.8 3.500 2.700 3.500 5.500"/></svg><span class="lg">Participantes</span><span class="ct">Pessoas</span></a>
@@ -79,7 +79,7 @@ nav .grip{color:#d4d4d8}.sub a .grip,.gh .grip{margin-left:auto}.org .grip{displ
 </div></div>
 </nav>
 <div class="acoes"><button type="button" id="tema" class="bk"><svg viewBox="0 0 24 24"><path id="tema-ic" d=""/></svg><span></span></button><button type="button" id="org" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><span>Organizar</span></button><button type="button" id="bk" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg>Backup</button></div>
-<p class="ver" title="Histórico em CHANGELOG.md">Versão 1.3.0</p>
+<p class="ver" title="Histórico em CHANGELOG.md">Versão 1.4.0</p>
 </aside>
 <main>
 <p id="aviso" role="alert" hidden></p>
@@ -99,14 +99,34 @@ nav .grip{color:#d4d4d8}.sub a .grip,.gh .grip{margin-left:auto}.org .grip{displ
 .at a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.at a:first-child{border-top:0}
 .at a::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--k,#e0a800);margin-top:8px;flex:none}.at a::after{content:"›";margin-left:auto;color:var(--soft);font-size:20px;line-height:1}
 .at a:hover span{text-decoration:underline}.at small{display:block;color:var(--soft);font-size:14px}
+.dash>.cx{--ac:var(--pri);border-top:3px solid var(--ac);padding-top:14px}
+.dash .a-car{--ac:light-dark(#b45309,#f59e0b)}.dash .a-limp{--ac:light-dark(#15803d,#4ade80)}.dash .a-des{--ac:light-dark(#2563eb,#60a5fa)}.dash .a-at{--ac:light-dark(#dc2626,#f87171)}
+.dash .cx>header{margin-bottom:10px}.dash .cx>header a{color:var(--ac)}
+.ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac)}
+.ic svg,.pev svg,.ok svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dash .dl{grid-template-columns:96px minmax(0,1fr);border-left:4px solid var(--k);background:var(--fill);border-radius:8px;padding:8px 10px;margin:6px 0;align-items:start}
+.dash .dl i{display:none}.dash .dl>span:nth-child(2){font-weight:700}.dash .dl.pas{opacity:.5}
+.agr{display:inline-block;margin-top:3px;padding:1px 8px;border-radius:99px;background:var(--ac);color:var(--prit);font-size:12px;font-weight:700}
+.dash .gq{background:color-mix(in srgb,var(--k) 18%,transparent);border-radius:10px;padding:8px 12px;margin:2px 0 6px;font-size:20px}
+.dash .gq:not([style]){background:var(--fill)}
+.pev{display:flex;gap:10px;align-items:center;background:var(--fill);border-radius:10px;padding:8px 12px}.pev svg{color:var(--ac)}
+.pev small{display:block;color:var(--soft);font-size:14px}
+.rn{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.cal1{width:62px;border-radius:12px;overflow:hidden;text-align:center;background:var(--fill);flex:none;box-shadow:0 0 0 1px var(--line)}
+.cal1 span{display:block;background:var(--ac);color:var(--prit);font-size:12px;font-weight:700;letter-spacing:.08em;padding:3px 0;text-transform:uppercase}
+.cal1 b{display:block;font-size:28px;line-height:1.25;padding:2px 0 4px}
+.rn strong{display:block;font-size:20px}.rn small{color:var(--soft);font-size:15px}
+.dash .at a{border:0;border-radius:10px;padding:10px 12px;margin-top:8px;background:color-mix(in srgb,var(--k,#e0a800) 11%,transparent)}.dash .at a:first-child{margin-top:0}
+.ok{display:flex;gap:10px;align-items:center;color:var(--soft)}.ok svg{color:light-dark(#15803d,#4ade80)}
+.sau{font-size:17px;color:var(--soft);margin-top:4px}
 </style>
 <section id="t-inicio" hidden>
-<div class="top"><h1>Início</h1><span id="idata" class="soft" style="font-size:17px"></span></div>
+<div class="top"><div><h1 id="isau">Início</h1><p id="idata" class="sau"></p></div></div>
 <div class="dash" data-sort="inicio" data-eixo="g">
-<article class="cx"><header><h2>Carrinhos</h2><a href="#agenda">Ver agenda</a></header><div id="icar"><p class="soft">Carregando…</p></div></article>
-<article class="cx"><header><h2>Limpeza</h2><a href="#limpeza">Ver escala</a></header><div id="ilimp"><p class="soft">Carregando…</p></div></article>
-<article class="cx"><header><h2>Próxima reunião</h2><a href="#designacoes" data-m="">Ver designações</a></header><div id="ides"><p class="soft">Carregando…</p></div></article>
-<article class="cx"><header><h2>Atenção</h2></header><div id="iat" class="at"><p class="soft">Carregando…</p></div></article>
+<article class="cx a-car"><header><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 2.500h12M6 2.500V18M18 2.500V18M6 10h12M6 17.500h12M8.500 5.500v4M11 5v5M13.500 5.500v4M8.500 13v4.500M11 13.500v4M13.500 13v4.500M15.500 13.500v4"/><circle cx="7.500" cy="20.500" r="1.300"/><circle cx="16.500" cy="20.500" r="1.300"/></svg></span><h2>Carrinhos</h2><a href="#agenda">Ver agenda</a></header><div id="icar"><p class="soft">Carregando…</p></div></article>
+<article class="cx a-limp"><header><span class="ic"><svg viewBox="0 0 24 24"><path d="M19 3l-6.500 8.500M9 11.500l5 3.500-2 6H4c1-3 2.500-6 5-9.500zM7.500 21l2-4M11 21l1.500-2.500"/></svg></span><h2>Limpeza</h2><a href="#limpeza">Ver escala</a></header><div id="ilimp"><p class="soft">Carregando…</p></div></article>
+<article class="cx a-des"><header><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 3h6v3H9zM7 4.500H5V21h14V4.500h-2M8.500 11h7M8.500 15h7M8.500 19h4"/></svg></span><h2>Próxima reunião</h2><a href="#designacoes" data-m="">Ver designações</a></header><div id="ides"><p class="soft">Carregando…</p></div></article>
+<article class="cx a-at"><header><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg></span><h2>Atenção</h2></header><div id="iat" class="at"><p class="soft">Carregando…</p></div></article>
 </div>
 </section>
 
@@ -125,7 +145,7 @@ nav .grip{color:#d4d4d8}.sub a .grip,.gh .grip{margin-left:auto}.org .grip{displ
 .hrs span{position:absolute;right:8px;font-size:13px;color:var(--soft);transform:translateY(2px)}
 .col{border-left:1px solid var(--line);cursor:cell;background:var(--bg)}.col .hl{display:block;height:var(--hh,54px);border-bottom:1px solid var(--line);pointer-events:none}
 .ev{position:absolute;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;text-align:left;background:var(--k);color:#fff;border:1px solid var(--bg);border-radius:7px;padding:4px 7px;font-size:14px;line-height:1.2;overflow:hidden;overflow-wrap:anywhere}
-.ev small{white-space:nowrap;letter-spacing:-.02em;font-size:13px;font-weight:400}
+.pev small{white-space:nowrap;letter-spacing:-.02em;font-size:13px;font-weight:400}
 .ev.dt{outline:2px dashed #fff;outline-offset:-4px}
 .ev.rv{box-shadow:inset 0 0 0 2px #fbbf24}.rvt{color:light-dark(#92400e,#fbbf24)!important}
 .ev.cp{flex-direction:row;flex-wrap:nowrap;align-items:center;column-gap:6px;font-size:12.5px;line-height:1.15;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ev.cp small{font-size:11.5px;flex:none}
@@ -467,10 +487,13 @@ function inicio(){
   if(!pronto())return;
   const hj=new Date(),dh=iso(hj),cm=ym(hj),nm=ymAdd(cm,1),at=[];
   const vai=(t,href,sub,k,dt)=>at.push(`<a href="${href}" ${dt||""} ${k?`style="--k:${k}"`:""}><span>${esc(t)}${sub?`<small>${esc(sub)}</small>`:""}</span></a>`);
-  $("idata").textContent=hj.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+  const hr=hj.getHours(),agora=hr*60+hj.getMinutes();
+  $("isau").textContent=hr<5?"Boa noite":hr<12?"Bom dia":hr<18?"Boa tarde":"Boa noite";
+  $("idata").textContent=hj.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase());
   // carrinhos: hoje e amanhã
   const bloco=(t,d)=>{const dt=iso(d),l=ocor(seg(d)).filter(o=>o.data===dt);
-    return `<h3>${t} · ${DC[idx(d)]} ${br(dt)}</h3>`+(l.map(o=>`<div class="dl" style="--k:${cor(o.equip)}"><i></i><span>${esc(h(o.ini))} – ${esc(h(o.fim))}</span><span>${esc(nomes(o))}<small>${esc(nEq(o.equip))}${o.tipo==="data"?", só nesta data":""}</small></span></div>`).join("")||'<p class="soft">Ninguém no carrinho.</p>')};
+    return `<h3>${t} · ${DC[idx(d)]} ${br(dt)}</h3>`+(l.map(o=>{const hoje=dt===dh,ja=hoje&&min(o.fim)<=agora,ag=hoje&&!ja&&min(o.ini)<=agora;
+      return `<div class="dl${ja?" pas":""}" style="--k:${cor(o.equip)}"><i></i><span>${esc(h(o.ini))} – ${esc(h(o.fim))}${ag?'<br><span class="agr">agora</span>':""}</span><span>${esc(nomes(o))}<small>${esc(nEq(o.equip))}${o.tipo==="data"?", só nesta data":""}</small></span></div>`}).join("")||'<p class="soft">Ninguém no carrinho.</p>')};
   $("icar").innerHTML=bloco("Hoje",hj)+bloco("Amanhã",mais(hj,1));
   // limpeza: esta semana, próxima e próximo evento
   if(tem.grupos&&tem.eventos&&tem.limpeza){
@@ -481,7 +504,7 @@ function inicio(){
       const sm=(x,t,g)=>`<h3>${t} · ${ft(x)}</h3>`+(x.g?`<p class="gq" style="--k:${gcor(x.g)}"><i></i>${esc(x.g.nome)}</p>${lid(x.g)?`<p>${esc(lid(x.g,1))}</p>`:""}${g?`<p class="soft">Reuniões: ${esc(fd(x.w,x.dias))}${x.ev?` (${LT[x.ev.tipo].toLowerCase()})`:""}</p>${x.adi?`<p class="soft">Ficou para esta semana por causa ${x.adi.tipo==="congresso"?"do congresso":"da assembleia"}.</p>`:""}`:""}`
         :`<p class="gq">Sem limpeza</p>${x.ev?`<p class="soft">${LT[x.ev.tipo]}${x.g2?`. O ${esc(x.g2.nome)} limpa na semana seguinte.`:""}</p>`:x.antes?'<p class="soft">Antes do início do rodízio.</p>':""}`);
       const pe=[...S.eventos].filter(e=>evData(e)>=dh).sort((x,y)=>evData(x).localeCompare(evData(y)))[0];
-      $("ilimp").innerHTML=sm(a,"Esta semana",1)+sm(b,"Próxima semana",0)+`<h3>Próximo evento</h3>`+(pe?`<p><b>${LT[pe.tipo]}</b> · ${dlg(evData(pe))}</p>${pe.obs?`<p class="soft">${esc(pe.obs)}</p>`:""}`:'<p class="soft">Nenhum evento marcado.</p>');
+      $("ilimp").innerHTML=sm(a,"Esta semana",1)+sm(b,"Próxima semana",0)+`<h3>Próximo evento</h3>`+(pe?`<div class="pev"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><div><b>${LT[pe.tipo]}</b> · ${dlg(evData(pe))}${pe.obs?`<small>${esc(pe.obs)}</small>`:""}</div></div>`:'<p class="soft">Nenhum evento marcado.</p>');
       if(!c.inicio)vai("Defina a semana em que o rodízio da limpeza começa","#grupos");
     }
   }
@@ -491,7 +514,8 @@ function inicio(){
     for(const m of [cm,nm]){const doc=S.designacoes.find(x=>x.id===m),d=diasDe(m,doc).find(x=>x.data>=dh);if(d){pr={m,doc,...d};break}}
     if(!pr)$("ides").innerHTML='<p class="soft">Nenhuma reunião encontrada nos próximos dias.</p>';
     else{
-      const dd=de(pr.data),tit=`<p class="gq">${pr.data===dh?"Hoje":DIAS[idx(dd)]}, ${br(pr.data)}</p>`;
+      const dd=de(pr.data),fal=Math.round((dd-de(dh))/864e5),mes=dd.toLocaleDateString("pt-BR",{month:"short"}).replace(".","");
+      const tit=`<div class="rn"><div class="cal1"><span>${mes}</span><b>${dd.getDate()}</b></div><div><strong>${DIAS[idx(dd)]}</strong><small>${fal===0?"É hoje":fal===1?"Amanhã":`Daqui a ${fal} dias`}</small></div></div>`;
       $("ides").innerHTML=tit+(!pr.doc?`<p class="soft" style="margin-top:6px">A escala de ${ymN(pr.m)} ainda não foi montada.</p>`
         :!pr.itens?'<p class="soft" style="margin-top:6px">Esta reunião está sem designação. Abra as designações e use Montar de novo.</p>'
         :`<div style="margin-top:8px">${FO.map(f=>{const l=pr.itens.filter(i=>i.f===f);return l.length?`<div class="fr"><span><i style="--k:${FN[f][1]}"></i>${FN[f][0]}</span><span>${esc(ej(l.map(i=>i.p?PB(i.p)?.nome||"?":"Ninguém")))}</span></div>`:""}).join("")}</div>`);
@@ -510,7 +534,7 @@ function inicio(){
   if(ob.length)vai(`${ob.length} ${ob.length===1?"participante com algo a conferir":"participantes com algo a conferir"}`,"#participantes",mostra(ob),"",'data-f="a"');
   const rv=[...S.reservas,...S.datas.filter(x=>!x.cancel&&x.data>=dh)].filter(r=>String(r.revisar||"").trim()).sort(por);
   for(const r of rv)vai(`Revisar: ${r.data?br(r.data):DIAS[r.dia]}, ${h(r.ini)} às ${h(r.fim)}, ${nEq(r.equip)}`,"#agenda",r.revisar,"#f59e0b");
-  $("iat").innerHTML=at.join("")||'<p class="soft">Nada pendente. Tudo em dia.</p>';
+  $("iat").innerHTML=at.join("")||'<p class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Nada pendente. Tudo em dia.</p>';
 }
 on("t-inicio","click",e=>{const a=e.target.closest("a");if(!a)return;
   if(a.dataset.m){dmes=a.dataset.m;dok="";desig()}
