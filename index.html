@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arranjos</title>
-<meta name="version" content="1.7.0">
+<meta name="version" content="1.7.1">
 <meta name="claude:search" content="Sistema de agenda semanal para reservar carrinhos e display, com cadastro de participantes, equipamentos e resumo de participação. A pessoa navega pelas semanas, reserva escolhendo participantes da lista, muda uma data só e recebe aviso de conflito. Visual limpo com menu lateral e calendário por horário, parecido com o Google Agenda.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -79,7 +79,7 @@ nav .grip{color:#d4d4d8}.sub a .grip,.gh .grip{margin-left:auto}.org .grip{displ
 </div></div>
 </nav>
 <div class="acoes"><button type="button" id="tema" class="bk"><svg viewBox="0 0 24 24"><path id="tema-ic" d=""/></svg><span></span></button><button type="button" id="org" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><span>Organizar</span></button><button type="button" id="bk" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg>Backup</button></div>
-<p class="ver" title="Histórico em CHANGELOG.md">Versão 1.7.0</p>
+<p class="ver" title="Histórico em CHANGELOG.md">Versão 1.7.1</p>
 </aside>
 <main>
 <p id="aviso" role="alert" hidden></p>
@@ -234,6 +234,16 @@ button.cf{background:var(--warn);border-color:#e0a800;color:var(--ink)}
 .dz{border-collapse:separate;border-spacing:3px;min-width:100%;font-size:14px}
 .dz th{font-weight:700;text-align:center;padding:4px 6px;white-space:nowrap}.dz th small{display:block;color:var(--soft);font-weight:400;font-size:12px}
 .smg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:8px;margin-bottom:20px}
+.pq{border-collapse:separate;border-spacing:4px;min-width:640px;width:100%}
+.pq th{font-weight:600;text-align:center;padding:2px 4px 6px;vertical-align:bottom}.pq th small{display:block;margin-top:5px;font-size:12px;color:var(--soft);line-height:1.2;max-width:92px;margin-inline:auto}
+.pq th:first-child,.pq td:first-child{text-align:left;position:sticky;left:0;background:var(--bg);z-index:1}
+.pq td{text-align:center;background:var(--fill);border-radius:8px;height:42px;min-width:84px;padding:0 6px}
+.pq td:first-child{font-weight:700;white-space:nowrap;padding:0 14px 0 2px;min-width:0}.pq td:first-child small{display:block;font-weight:500;font-size:12px;color:light-dark(#b45309,#f59e0b)}
+.pq td{cursor:pointer}.pq td[data-fq]:hover{box-shadow:inset 0 0 0 2px var(--pri)}.pq tbody tr{cursor:pointer}.pq tbody tr:hover td:first-child{color:var(--pri)}.pq tbody tr:hover td:not(:first-child){filter:brightness(1.12)}
+.fx{display:inline-grid;place-items:center;min-width:46px;height:28px;padding:0 8px;border-radius:6px;background:var(--k);font-weight:800;font-size:13px;box-shadow:0 0 0 1px #8885}
+.fx.novo{background:transparent;outline:2px dashed var(--k);outline-offset:-2px;box-shadow:none;color:var(--ink)!important}
+.fx.sai{opacity:.35;text-decoration:line-through}
+#pvis button{min-height:38px}
 .smi{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px 8px 14px;background:var(--card)}.smi b{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}.seg button{width:auto;min-width:0;flex:none;border:0;border-radius:0;margin:0;padding:6px 12px;min-height:34px;background:transparent;color:var(--soft);font-size:14px;font-weight:600}
 .seg button+button{border-left:1px solid var(--line)}.seg button[aria-pressed=true]{background:var(--pri);color:var(--prit)}
@@ -257,10 +267,11 @@ button.cf{background:var(--warn);border-color:#e0a800;color:var(--ink)}
 <div class="dleg" id="dleg"></div>
 </section>
 <section id="t-publicadores" hidden>
-<div class="top"><h1>Publicadores</h1><button id="npub" class="pri" type="button">Novo publicador</button></div>
+<div class="top"><h1>Publicadores</h1><span class="seg" id="pvis" role="group" aria-label="Ver como"><button type="button" data-v="q">Quadro</button><button type="button" data-v="l">Lista</button></span><button id="npub" class="pri" type="button">Novo publicador</button></div>
 <p class="soft" style="margin-bottom:14px">Entradas, saídas e mudanças de função valem a partir do mês seguinte. A escala do mês atual não muda.</p>
 <p class="lb" style="margin-bottom:6px">Pessoas por função no próximo mês</p><div class="cap" id="pcap"></div>
 <p class="lb" style="margin:18px 0 4px">Som e Mídias</p><p class="soft" style="margin-bottom:8px">Quem está em treinamento sempre fica em dupla com um titular. As duplas mudam a cada mês.</p><div class="smg" id="psm"></div>
+<div id="pquad"></div>
 <div class="lp" id="pubs"></div>
 </section>
 </main></div>
@@ -882,6 +893,12 @@ function pubs(){
   $("pubs").innerHTML=l.map(p=>{const a=pubVer(p,cm),b=pubVer(p,nm);let pd="";
     if(!a)pd=`Entra na escala em ${ymN(nm)}`;else if(!b)pd=`Sai da escala em ${ymN(nm)}`;else if(so(a)!==so(b))pd=`A partir de ${ymN(nm)}: ${fl(b)}`;
     return `<button type="button" class="pes" data-pb="${esc(p.id)}" style="grid-template-columns:42px minmax(0,1fr)"><span class="av">${esc(String(p.nome).split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase())}</span><span><b>${esc(p.nome)}</b><small>${fl(a||b)}${p.aprendiz?" · Em treinamento no Som e Mídias":""}</small>${pd?`<small class="pd">${esc(pd)}</small>`:""}</span></button>`}).join("")||'<p class="soft">Nenhum publicador ainda.</p>';
+  // quadro: uma linha por pessoa, uma coluna por função (mostra também o que muda no mês seguinte)
+  const qd=(p,f)=>{const x=(pubVer(p,cm)||[]).includes(f),y=(pubVer(p,nm)||[]).includes(f);if(!x&&!y)return "";
+    return `<span class="fx${x&&!y?" sai":!x&&y?" novo":""}" style="--k:${FN[f][1]};color:${ftx(f)}" title="${FN[f][0]}${x&&!y?` (deixa de fazer em ${ymN(nm)})`:!x&&y?` (a partir de ${ymN(nm)})`:""}">${f[0]==="I"?f:sig(f)}</span>`};
+  $("pquad").innerHTML=l.length?`<div class="rol"><table class="pq"><thead><tr><th>Publicador</th>${FO.map(f=>`<th><span class="fx" style="--k:${FN[f][1]};color:${ftx(f)}">${f[0]==="I"?f:sig(f)}</span><small>${FN[f][0]}</small></th>`).join("")}</tr></thead><tbody>${l.map(p=>`<tr data-pb="${esc(p.id)}"><td title="Clique para editar nome ou excluir">${esc(p.nome)}${p.aprendiz?'<small class="trn">em treinamento</small>':""}</td>${FO.map(f=>`<td data-fq="${f}" title="${FN[f][0]}: clique para ${(pubVer(p,nm)||[]).includes(f)?"tirar":"colocar"}">${qd(p,f)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="soft" style="margin-top:8px;font-size:14px">Contorno tracejado: começa a fazer em ${ymN(nm)}. Apagado e riscado: deixa de fazer em ${ymN(nm)}. Clique num quadro para colocar ou tirar a função. Clique no nome para editar ou excluir.</p>`:'<p class="soft">Nenhum publicador ainda.</p>';
+  const vq=(localStorage.getItem("arranjos-pubvista")||"q")==="q";$("pquad").hidden=!vq;$("pubs").hidden=vq;
+  for(const b of $("pvis").querySelectorAll("button"))b.setAttribute("aria-pressed",String((b.dataset.v==="q")===vq));
 }
 function abreB(p){
   if(!tem.publicadores)return toast("Os cadastros ainda não carregaram");
@@ -916,6 +933,18 @@ on("dmonta","click",async()=>{const m=dmes,doc=S.designacoes.find(x=>x.id===m);i
 const dand=n=>{dmes=n?ymAdd(dmes,n):ym(new Date());dok="";desig()};
 on("dant","click",()=>dand(-1));on("dprox","click",()=>dand(1));on("dhoje","click",()=>dand(0));
 on("npub","click",()=>abreB({}));on("pubs","click",e=>{const b=e.target.closest("[data-pb]");if(b)abreB(PB(b.dataset.pb))});
+// quadro: clicar numa célula liga/desliga a função (vale a partir do mês seguinte); clicar no nome abre a janela
+on("pquad","click",async e=>{const r=e.target.closest("[data-pb]");if(!r)return;const p=PB(r.dataset.pb);if(!p)return;
+  const td=e.target.closest("[data-fq]");if(!td)return abreB(p);
+  if(!db)return toast("Sem conexão agora");if(p.saida)return toast(`${p.nome} sai da escala em ${ymN(p.saida)}. Abra pelo nome para cancelar a saída.`);
+  const f=td.dataset.fq,cm=ym(new Date()),nm=ymAdd(cm,1),base=pubVer(p,nm)||pubVer(p,cm)||[],tem=base.includes(f),fs=FO.filter(x=>x===f?!tem:base.includes(x));
+  if(!fs.length)return toast("A pessoa precisa ter pelo menos uma função. Para tirar da escala, clique no nome e use Excluir.");
+  const {id,...o}=p,vs=(o.versoes||[]).filter(v=>v.de<nm),at=pubVer({versoes:vs},cm),igual=!!at&&JSON.stringify([...at].sort())===JSON.stringify([...fs].sort());
+  const x={...o,versoes:igual?vs:[...vs,{de:nm,funcoes:fs}],alt:Date.now(),altDe:nm};
+  try{await ref("publicadores",id).set(x);
+    toast(`${p.nome}: ${tem?"sem":"com"} ${FN[f][0].toLowerCase()} a partir de ${ymN(nm)}${S.designacoes.some(d=>d.id===nm)?". A escala já está montada: use Montar de novo":""}`,async()=>{try{await ref("publicadores",id).set(o);toast("Desfeito")}catch{toast("Não consegui desfazer")}})}
+  catch{toast("Não consegui salvar. Tente de novo.")}});
+on("pvis","click",e=>{const b=e.target.closest("[data-v]");if(!b)return;localStorage.setItem("arranjos-pubvista",b.dataset.v);pubs()});
 on("psm","click",async e=>{const b=e.target.closest("[data-sm]");if(!b||!db||b.getAttribute("aria-pressed")==="true")return;
   const p=PB(b.dataset.sm);if(!p)return;const {id,...o}=p,v=b.dataset.v==="1";if(v)o.aprendiz=true;else delete o.aprendiz;
   try{await ref("publicadores",id).set(o);toast(`${p.nome}: ${v?"em treinamento":"titular"}. Vale na próxima vez que montar a escala.`)}catch{toast("Não consegui salvar. Tente de novo.")}});

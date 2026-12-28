@@ -7,6 +7,14 @@ O número segue o padrão `MAIOR.MENOR.CORREÇÃO`:
 - **MENOR** sobe quando entra uma tela ou função nova.
 - **CORREÇÃO** sobe quando só se corrige algo que já existia.
 
+## 1.7.1 (28/12/2026)
+
+### Novo
+- **Publicadores em quadro:** cada pessoa é uma linha e cada função uma coluna, com as cores e siglas da escala (os indicadores aparecem como IE e II). O botão "Quadro | Lista" troca o jeito de ver.
+  - **Clicar num quadro coloca ou tira a função** direto, sem abrir janela. Vale a partir do mês seguinte, e a mensagem tem o botão Desfazer.
+  - Contorno tracejado mostra a função que começa no mês seguinte; apagado e riscado mostra a que a pessoa deixa de fazer.
+  - Clicar no nome abre a janela para editar ou excluir. Não dá para tirar a última função de alguém.
+
 ## 1.7.0 (28/12/2026)
 
 ### Novo
