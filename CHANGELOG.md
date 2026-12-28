@@ -7,6 +7,11 @@ O número segue o padrão `MAIOR.MENOR.CORREÇÃO`:
 - **MENOR** sobe quando entra uma tela ou função nova.
 - **CORREÇÃO** sobe quando só se corrige algo que já existia.
 
+## 1.7.2 (28/12/2026)
+
+### Novo
+- **Ícone do site:** um "A" de Arranjos em âmbar sobre fundo grafite. Aparece na aba do navegador e na tela inicial do celular quando o site é adicionado lá. A barra do navegador no celular fica grafite.
+
 ## 1.7.1 (28/12/2026)
 
 ### Novo
