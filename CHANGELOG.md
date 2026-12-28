@@ -7,6 +7,13 @@ O número segue o padrão `MAIOR.MENOR.CORREÇÃO`:
 - **MENOR** sobe quando entra uma tela ou função nova.
 - **CORREÇÃO** sobe quando só se corrige algo que já existia.
 
+## 1.6.0 (28/12/2026)
+
+### Novo
+- **Backup que também apaga:** o arquivo de backup pode trazer uma lista `_apagar` com itens a tirar do sistema, no formato `"_apagar": { "reservas": ["id"] }`.
+  - Antes de confirmar, a janela mostra o que vai ser apagado. O botão vira "Restaurar N itens e apagar N".
+  - Itens que já não existem são ignorados.
+
 ## 1.5.1 (28/12/2026)
 
 ### Mudou

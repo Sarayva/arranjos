@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arranjos</title>
-<meta name="version" content="1.5.1">
+<meta name="version" content="1.6.0">
 <meta name="claude:search" content="Sistema de agenda semanal para reservar carrinhos e display, com cadastro de participantes, equipamentos e resumo de participação. A pessoa navega pelas semanas, reserva escolhendo participantes da lista, muda uma data só e recebe aviso de conflito. Visual limpo com menu lateral e calendário por horário, parecido com o Google Agenda.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -79,7 +79,7 @@ nav .grip{color:#d4d4d8}.sub a .grip,.gh .grip{margin-left:auto}.org .grip{displ
 </div></div>
 </nav>
 <div class="acoes"><button type="button" id="tema" class="bk"><svg viewBox="0 0 24 24"><path id="tema-ic" d=""/></svg><span></span></button><button type="button" id="org" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><span>Organizar</span></button><button type="button" id="bk" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg>Backup</button></div>
-<p class="ver" title="Histórico em CHANGELOG.md">Versão 1.5.1</p>
+<p class="ver" title="Histórico em CHANGELOG.md">Versão 1.6.0</p>
 </aside>
 <main>
 <p id="aviso" role="alert" hidden></p>
@@ -904,7 +904,7 @@ on("dcop","click",()=>exporta(true).catch(()=>toast("Não consegui gerar a image
 
 /* backup: mesmo formato do dados-iniciais.json, { colecao: { id: documento } } */
 const NOMEC={reservas:"reservas fixas",datas:"mudanças por data",participantes:"participantes",equipamentos:"equipamentos",grupos:"grupos de limpeza",eventos:"eventos",limpeza:"configuração da limpeza",publicadores:"publicadores",designacoes:"escalas de designações"};
-let bkDados=null;
+let bkDados=null,bkApaga=[];
 const kmsg=(m,c="a")=>msg("k-msg",m,c);
 on("bk","click",()=>{bkDados=null;$("k-arq").value="";$("k-ok").hidden=true;$("k-ok").dataset.c="";msg("k-msg");$("dk").showModal()});
 on("k-bx","click",()=>{
@@ -914,16 +914,21 @@ on("k-bx","click",()=>{
   a.href=URL.createObjectURL(b);a.download=`backup-arranjos-${iso(new Date())}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   toast("Backup salvo na pasta Downloads")});
 on("k-arq","change",async()=>{const f=$("k-arq").files[0];bkDados=null;$("k-ok").hidden=true;$("k-ok").dataset.c="";msg("k-msg");if(!f)return;
-  try{const j=JSON.parse(await f.text()),cs=Object.keys(S).filter(c=>j[c]&&typeof j[c]==="object"&&!Array.isArray(j[c]));if(!cs.length)throw 0;
-    bkDados=cs.map(c=>[c,Object.entries(j[c])]);const n=bkDados.reduce((s,[,l])=>s+l.length,0);
-    kmsg(`Arquivo${j._backup?.data?" de "+br(j._backup.data.slice(0,10))+"/"+j._backup.data.slice(0,4):""} com ${n} itens: ${bkDados.filter(([,l])=>l.length).map(([c,l])=>`${l.length} ${NOMEC[c]}`).join(", ")}.`);
-    $("k-ok").textContent=`Restaurar ${n} itens`;$("k-ok").hidden=!n}
+  try{const j=JSON.parse(await f.text()),cs=Object.keys(S).filter(c=>j[c]&&typeof j[c]==="object"&&!Array.isArray(j[c]));
+    // "_apagar": { colecao: [ids] } tira itens que existem hoje (só os que existem)
+    const ap=Object.entries(j._apagar&&typeof j._apagar==="object"?j._apagar:{}).filter(([c,l])=>S[c]&&Array.isArray(l)).map(([c,l])=>[c,l.filter(i=>S[c].some(x=>x.id===i))]).filter(([,l])=>l.length);
+    if(!cs.length&&!j._apagar)throw 0;
+    bkDados=cs.map(c=>[c,Object.entries(j[c])]);bkApaga=ap;const n=bkDados.reduce((s,[,l])=>s+l.length,0),na=ap.reduce((s,[,l])=>s+l.length,0);
+    const desc=(c,i)=>{const x=S[c].find(y=>y.id===i);return c==="reservas"||c==="datas"?`${x.data?br(x.data):DIAS[x.dia]}, ${h(x.ini)} às ${h(x.fim)}, ${nEq(x.equip)} (${nomes(x)})`:x.nome||i};
+    kmsg(`Arquivo${j._backup?.data?" de "+br(j._backup.data.slice(0,10))+"/"+j._backup.data.slice(0,4):""} com ${n} itens${n?": "+bkDados.filter(([,l])=>l.length).map(([c,l])=>`${l.length} ${NOMEC[c]}`).join(", "):""}.${na?` Vai apagar: ${ap.flatMap(([c,l])=>l.map(i=>desc(c,i))).join("; ")}.`:j._apagar?" O que ele mandava apagar já não existe.":""}`);
+    $("k-ok").textContent=`Restaurar ${n} itens${na?` e apagar ${na}`:""}`;$("k-ok").hidden=!(n+na)}
   catch{kmsg("Esse arquivo não é um backup válido.","e")}});
 on("k-ok","click",async()=>{const b=$("k-ok");if(!bkDados||!db)return;
   if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmar: gravar no sistema";return}
   b.dataset.c="";b.disabled=true;const n=bkDados.reduce((s,[,l])=>s+l.length,0);let i=0;
   try{for(const [c,l] of bkDados)for(const [id,d] of l){await ref(c,id).set(d);i++;if(i%5===0)b.textContent=`Gravando… ${i} de ${n}`}
-    $("dk").close();toast(`Backup restaurado: ${i} itens`)}
+    let a=0;for(const [c,l] of bkApaga)for(const id of l){await ref(c,id).delete();a++}
+    $("dk").close();toast(`Backup restaurado: ${i} itens${a?`, ${a} apagado${a>1?"s":""}`:""}`)}
   catch{kmsg(`Parou no item ${i} de ${n}. Confira a internet e tente de novo.`,"e");b.textContent="Tentar de novo"}finally{b.disabled=false}});
 
 /* reserva */
