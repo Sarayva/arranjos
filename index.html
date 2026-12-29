@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1f1f23">
-<meta name="version" content="1.7.2">
+<meta name="version" content="1.7.3">
 <meta name="claude:search" content="Sistema de agenda semanal para reservar carrinhos e display, com cadastro de participantes, equipamentos e resumo de participação. A pessoa navega pelas semanas, reserva escolhendo participantes da lista, muda uma data só e recebe aviso de conflito. Visual limpo com menu lateral e calendário por horário, parecido com o Google Agenda.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -29,7 +29,7 @@ h1{font-size:32px;line-height:1.05;font-weight:700;margin:0}h2{font-size:19px;ma
 <body>
 <style>
 .app{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100vh}
-aside{background:var(--side);color:#fff;padding:22px 12px;position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto}
+aside{background:var(--side);color:#fff;padding:22px 12px 16px;position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
 aside>b{display:block;font-size:18px;line-height:1.2;padding:0 12px 20px}
 .tit{color:inherit;text-decoration:none}.tit:hover{text-decoration:underline}
 nav{display:grid;gap:4px}
@@ -39,16 +39,16 @@ nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;st
 .gh{width:100%;justify-content:flex-start;gap:12px;background:none;border:0;color:#fff;font-weight:700;padding:8px 12px}.gh:hover{background:#ffffff14}
 .gh .chev{margin-left:auto;width:16px;height:16px;transition:transform .15s}.gh[aria-expanded=true] .chev{transform:rotate(180deg)}
 .sub{display:grid;gap:2px;padding:2px 0 10px 12px}.gh[aria-expanded=false]+.sub{display:none}
-nav .ini{color:#fff;font-weight:700;margin-bottom:6px}
+nav .ini{color:#fff;font-weight:700;margin-bottom:6px}nav .evt{margin:6px 0 0}
 @media(max-width:440px){.gh svg:first-child{display:none}}
-@media(max-width:860px){nav{grid-template-columns:48px repeat(var(--ng),minmax(0,1fr))!important}nav .ini{grid-row:1;flex-direction:row;justify-content:center;border:1px solid #ffffff30;min-height:40px;padding:6px 4px;margin:0}nav .ini svg{width:18px;height:18px}}
+@media(max-width:860px){nav{grid-template-columns:48px repeat(var(--ng),minmax(0,1fr)) 48px!important}nav .ini{grid-row:1;flex-direction:row;justify-content:center;border:1px solid #ffffff30;min-height:40px;padding:6px 4px;margin:0}nav .ini svg{width:18px;height:18px}}
 main{padding:24px clamp(16px,2.5vw,36px) 90px}
 .top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}.top h1{margin-right:auto}
 @media(max-width:860px){.app{display:block}aside{padding:14px 12px 8px}aside>b{padding:0 6px 8px}nav{grid-template-columns:repeat(var(--ng),minmax(0,1fr));gap:6px;position:static}.grp{display:contents}.gh{grid-row:1;justify-content:center;border:1px solid #ffffff30;min-height:40px;padding:6px 4px;font-size:14px;gap:6px}.gh svg:first-child{width:16px;height:16px}.gh[aria-expanded=true]{background:#ffffff24}.gh .chev{display:none}.sub{grid-row:2;grid-column:1/-1;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:0}nav a{flex-direction:column;gap:3px;padding:7px 2px;font-size:13px}nav .lg{display:none}nav .ct{display:inline}main{padding-top:18px}h1{font-size:28px}}
 #aviso{color:var(--bad);font-weight:600;margin-bottom:14px}
-.bk{margin-top:22px;width:100%;justify-content:flex-start;gap:12px;background:none;border:1px solid #ffffff30;color:#d4d4d8;font-weight:500;padding:8px 12px}.bk:hover{background:#ffffff14}
-.bk svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.acoes{display:grid;gap:8px;margin-top:22px}.acoes .bk{margin:0}
+.bk{margin-top:22px;width:100%;justify-content:flex-start;gap:12px;background:none;border:0;border-radius:8px;color:#a1a1aa;font-weight:500;font-size:14px;min-height:38px;padding:6px 12px}.bk:hover{background:#ffffff14;color:#fff}
+.bk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.acoes{display:grid;gap:2px;margin-top:auto;padding-top:12px;border-top:1px solid #ffffff1f}.acoes .bk{margin:0}
 @media(max-width:860px){#tema span{display:none}#tema{padding:4px 8px}}
 .ver{margin:14px 12px 0;font-size:13px;color:#a1a1aa}@media(max-width:860px){.ver{display:none}}
 .grip{display:none;cursor:grab;touch-action:none;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;color:var(--soft);flex:none}.grip:hover{background:#8883}.grip svg{width:18px;height:18px;fill:currentColor;stroke:none}
@@ -56,7 +56,7 @@ nav .grip{color:#d4d4d8}.sub a .grip,.gh .grip{margin-left:auto}.org .grip{displ
 .org [data-ord]{outline:1px dashed #8889;outline-offset:2px;border-radius:10px}[data-ord].drag{opacity:.5}body.arr{cursor:grabbing;user-select:none}
 #org[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--prit)}
 @media(max-width:860px){.org .gh{font-size:12px;gap:2px;padding:4px 2px}.org .gh .grip{margin-left:0}}
-@media(max-width:860px){aside{position:relative;height:auto;overflow:visible}.acoes{position:absolute;top:8px;right:12px;display:flex;gap:6px;margin:0}.bk{width:auto;margin:0;min-height:36px;padding:4px 12px;font-size:13px;gap:6px}.bk svg{width:16px;height:16px}.grip{width:22px;height:22px}.grip svg{width:15px;height:15px}}
+@media(max-width:860px){aside{position:relative;height:auto;overflow:visible;display:block}.acoes{position:absolute;top:8px;right:12px;display:flex;gap:6px;margin:0;padding:0;border:0}.bk{width:auto;margin:0;min-height:36px;padding:4px 12px;font-size:13px;gap:6px;border:1px solid #ffffff30;color:#d4d4d8}.bk svg{width:16px;height:16px}.grip{width:22px;height:22px}.grip svg{width:15px;height:15px}}
 .kk{display:grid;gap:12px}.kk hr{width:100%;border:0;border-top:1px solid var(--line);margin:6px 0}
 </style>
 <div class="app">
@@ -72,7 +72,6 @@ nav .grip{color:#d4d4d8}.sub a .grip,.gh .grip{margin-left:auto}.org .grip{displ
 <div class="grp"><button type="button" class="gh" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M19 3l-6.500 8.500M9 11.500l5 3.500-2 6H4c1-3 2.500-6 5-9.500zM7.500 21l2-4M11 21l1.500-2.500"/></svg>Limpeza<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
 <div class="sub" data-sort="sub" data-eixom="x">
 <a href="#limpeza"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 14h3M8 17h6"/></svg>Escala</a>
-<a href="#eventos"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Eventos</a>
 <a href="#grupos"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.300.8 3.500 2.700 3.500 5.500"/></svg>Grupos</a>
 </div></div>
 <div class="grp"><button type="button" class="gh" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M9 3h6v3H9zM7 4.500H5V21h14V4.500h-2M8.500 11h7M8.500 15h7M8.500 19h4"/></svg>Designações<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -80,9 +79,10 @@ nav .grip{color:#d4d4d8}.sub a .grip,.gh .grip{margin-left:auto}.org .grip{displ
 <a href="#designacoes"><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4zM4 10h16M10 10v10M15 10v10"/></svg>Escala</a>
 <a href="#publicadores"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.300.8 3.500 2.700 3.500 5.500"/></svg>Publicadores</a>
 </div></div>
+<a href="#eventos" class="ini evt"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span class="lg">Eventos</span></a>
 </nav>
 <div class="acoes"><button type="button" id="tema" class="bk"><svg viewBox="0 0 24 24"><path id="tema-ic" d=""/></svg><span></span></button><button type="button" id="org" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><span>Organizar</span></button><button type="button" id="bk" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg>Backup</button></div>
-<p class="ver" title="Histórico em CHANGELOG.md">Versão 1.7.2</p>
+<p class="ver" title="Histórico em CHANGELOG.md">Versão 1.7.3</p>
 </aside>
 <main>
 <p id="aviso" role="alert" hidden></p>
@@ -224,7 +224,7 @@ button.cf{background:var(--warn);border-color:#e0a800;color:var(--ink)}
 </section>
 <section id="t-eventos" hidden>
 <div class="top"><h1>Eventos</h1><button id="nev" class="pri" type="button">Novo evento</button></div>
-<p class="soft" style="margin-bottom:14px">Cadastre a visita do superintendente, assembleias e congressos. A escala de limpeza se ajusta sozinha.</p>
+<p class="soft" style="margin-bottom:14px">Cadastre a visita do superintendente, assembleias e congressos. As escalas de limpeza e de designações se ajustam sozinhas.</p>
 <div class="lp" id="eventos"></div>
 </section>
 <section id="t-grupos" hidden>
@@ -475,7 +475,7 @@ const ordena=(box,ids)=>{if(!box||!Array.isArray(ids))return;const m=new Map([..
   const nav=document.querySelector("nav");
   document.querySelectorAll(".grp").forEach((g,i)=>{g.dataset.ord=["carrinhos","limpeza","designacoes"][i];g.querySelector(".gh").insertAdjacentHTML("beforeend",GRIP)});
   for(const a of nav.querySelectorAll(".sub a")){a.dataset.ord=a.hash.slice(1);a.insertAdjacentHTML("beforeend",GRIP)}
-  ordena(nav,ORD.menu);for(const s of nav.querySelectorAll(".sub"))ordena(s,ORD["sub-"+s.closest(".grp").dataset.ord]);
+  ordena(nav,ORD.menu);for(const s of nav.querySelectorAll(".sub"))ordena(s,ORD["sub-"+s.closest(".grp").dataset.ord]);nav.append(nav.querySelector(".evt"));
   document.querySelectorAll(".dash>article").forEach((a,i)=>{a.dataset.ord=["car","limp","des","at"][i];(a.querySelector("header")||a).insertAdjacentHTML("afterbegin",GRIP)});
   ordena(document.querySelector(".dash"),ORD.inicio);
   // cada bloco do Início ocupa só a altura que precisa, sem deixar buraco embaixo do vizinho
@@ -526,8 +526,7 @@ function inicio(){
       const [a,b]=escala(seg(hj),2),ft=x=>`${br(x.id)} a ${br(iso(mais(x.w,6)))}`;
       const sm=(x,t,g)=>`<h3>${t} · ${ft(x)}</h3>`+(x.g?`<p class="gq" style="--k:${gcor(x.g)}"><i></i>${esc(x.g.nome)}</p>${lid(x.g)?`<p>${esc(lid(x.g,1))}</p>`:""}${g?`<p class="soft">Reuniões: ${esc(fd(x.w,x.dias))}${x.ev?` (${LT[x.ev.tipo].toLowerCase()})`:""}</p>${x.adi?`<p class="soft">Ficou para esta semana por causa ${x.adi.tipo==="congresso"?"do congresso":"da assembleia"}.</p>`:""}`:""}`
         :`<p class="gq">Sem limpeza</p>${x.ev?`<p class="soft">${LT[x.ev.tipo]}${x.g2?`. O ${esc(x.g2.nome)} limpa na semana seguinte.`:""}</p>`:x.antes?'<p class="soft">Antes do início do rodízio.</p>':""}`);
-      const pe=[...S.eventos].filter(e=>evData(e)>=dh).sort((x,y)=>evData(x).localeCompare(evData(y)))[0];
-      $("ilimp").innerHTML=sm(a,"Esta semana",1)+sm(b,"Próxima semana",0)+`<h3>Próximo evento</h3>`+(pe?`<div class="pev"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><div><b>${LT[pe.tipo]}</b> · ${dlg(evData(pe))}${pe.obs?`<small>${esc(pe.obs)}</small>`:""}</div></div>`:'<p class="soft">Nenhum evento marcado.</p>');
+      $("ilimp").innerHTML=sm(a,"Esta semana",1)+sm(b,"Próxima semana",0)+`<p style="margin-top:12px"><button type="button" data-lw="${a.id}">Imagem da semana</button></p>`;
       if(!c.inicio)vai("Defina a semana em que o rodízio da limpeza começa","#grupos");
     }
   }
@@ -561,6 +560,7 @@ function inicio(){
   $("iat").innerHTML=at.join("")||'<p class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Nada pendente. Tudo em dia.</p>';
 }
 on("ides","click",e=>{const b=e.target.closest("[data-dw]");if(b)abreW(b.dataset.dw,"des")});
+on("ilimp","click",e=>{const b=e.target.closest("[data-lw]");if(b)abreW(b.dataset.lw)});
 on("t-inicio","click",e=>{const a=e.target.closest("a");if(!a)return;
   if(a.dataset.m){dmes=a.dataset.m;dok="";desig()}
   if(a.dataset.f){$("fsit").value=a.dataset.f;$("busca").value="";pessoas()}});

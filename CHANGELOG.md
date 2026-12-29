@@ -7,6 +7,13 @@ O número segue o padrão `MAIOR.MENOR.CORREÇÃO`:
 - **MENOR** sobe quando entra uma tela ou função nova.
 - **CORREÇÃO** sobe quando só se corrige algo que já existia.
 
+## 1.7.3 (29/12/2026)
+
+### Mudou
+- **Início, bloco Limpeza:** saiu o "Próximo evento" e entrou o botão "Imagem da semana", que abre direto a imagem da limpeza da semana atual para copiar, baixar ou compartilhar.
+- **Eventos no menu:** virou um item próprio, embaixo de Designações (no celular, um botão de bandeira), porque os eventos mudam tanto a limpeza quanto as designações. A Limpeza ficou só com Escala e Grupos.
+- **Modo claro, Organizar e Backup:** no computador ficaram mais discretos, sem caixa, e presos no pé da barra lateral.
+
 ## 1.7.2 (28/12/2026)
 
 ### Novo
