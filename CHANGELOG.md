@@ -7,6 +7,11 @@ O número segue o padrão `MAIOR.MENOR.CORREÇÃO`:
 - **MENOR** sobe quando entra uma tela ou função nova.
 - **CORREÇÃO** sobe quando só se corrige algo que já existia.
 
+## 2.0.1 (30/12/2026)
+
+### Mudou
+- **Tela de entrada:** ficou mais viva. Fundo escuro com manchas suaves em âmbar e azul, "Arranjos" escrito grande com três traços nas cores das áreas, saudação conforme a hora (Bom dia, Boa tarde, Boa noite) e três quadradinhos coloridos com Carrinhos, Limpeza e Designações. O botão "Entrar com Google" ocupa a largura do cartão.
+
 ## 2.0.0 (30/12/2026)
 
 ### Mudou (importante)
