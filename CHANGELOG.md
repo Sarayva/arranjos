@@ -7,6 +7,12 @@ O número segue o padrão `MAIOR.MENOR.CORREÇÃO`:
 - **MENOR** sobe quando entra uma tela ou função nova.
 - **CORREÇÃO** sobe quando só se corrige algo que já existia.
 
+## 2.3.3 (30/12/2026)
+
+### Mudou
+
+- Celular: a janela da imagem da reunião e da limpeza mostra só o botão Compartilhar. Para fechar, toque fora da janela.
+
 ## 2.3.2 (30/12/2026)
 
 ### Mudou
