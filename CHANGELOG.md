@@ -7,6 +7,19 @@ O número segue o padrão `MAIOR.MENOR.CORREÇÃO`:
 - **MENOR** sobe quando entra uma tela ou função nova.
 - **CORREÇÃO** sobe quando só se corrige algo que já existia.
 
+## 2.4.0 (30/12/2026)
+
+### Novo
+
+- Montar a escala ficou mais protegido:
+  - O mês seguinte só pode ser montado na última semana do mês atual. Exemplo: fevereiro a partir de 25/01. Antes disso, o botão fica apagado e diz a data.
+  - Um mês com o mês seguinte já montado não pode ser refeito. Para refazer janeiro, é preciso apagar fevereiro antes.
+  - Para refazer, abre uma janela e é preciso digitar o nome do mês.
+  - As reuniões que já passaram ficam como estão; só as próximas recebem designações novas.
+  - Depois de refazer, aparece "Desfazer". A escala anterior fica guardada e pode voltar pelo botão "Voltar à anterior".
+  - Na mesma janela é possível apagar a escala do mês (também com "Desfazer").
+- Trocar uma designação clicando no quadro continua liberado.
+
 ## 2.3.4 (30/12/2026)
 
 ### Mudou

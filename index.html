@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1f1f23">
-<meta name="version" content="2.3.4">
+<meta name="version" content="2.4.0">
 <meta name="claude:search" content="Sistema de agenda semanal para reservar carrinhos e display, com cadastro de participantes, equipamentos e resumo de participação. A pessoa navega pelas semanas, reserva escolhendo participantes da lista, muda uma data só e recebe aviso de conflito. Visual limpo com menu lateral e calendário por horário, parecido com o Google Agenda.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -146,7 +146,7 @@ nav .usr{margin:2px 0 0}.nb{margin-left:auto;background:#dc2626;color:#fff;borde
 <a href="#usuarios" class="ini usr"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6 1.500 0 2.800.4 3.900 1M17.500 13.500v3l2 1.200M17.500 21a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg><span class="lg">Usuários</span><b class="nb" id="unb" hidden></b></a>
 </nav>
 <div class="acoes"><button type="button" id="tema" class="bk"><svg viewBox="0 0 24 24"><path id="tema-ic" d=""/></svg><span></span></button><button type="button" id="org" class="bk" title="Organizar"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><span>Organizar</span></button><button type="button" id="bk" class="bk" title="Backup"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg><span>Backup</span></button><button type="button" id="sair" class="bk" hidden><img id="sfoto" alt="" referrerpolicy="no-referrer" hidden><svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h11"/></svg><span id="snome">Sair</span></button></div>
-<p class="ver" title="Histórico em CHANGELOG.md">Versão 2.3.4</p>
+<p class="ver" title="Histórico em CHANGELOG.md">Versão 2.4.0</p>
 </aside>
 <main>
 <p id="aviso" role="alert" hidden></p>
@@ -199,7 +199,7 @@ nav .usr{margin:2px 0 0}.nb{margin-left:auto;background:#dc2626;color:#fff;borde
 
 <style>
 .sem{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.sem strong{font-size:18px;margin:0 8px;flex:1 1 170px}
-.nv{display:flex;flex:1 1 300px;max-width:440px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}.nv>button{border:0;border-radius:0;background:none;margin:0;min-height:54px}.nv>button:not(.nvc){flex:0 0 52px;font-size:24px;padding:0}.nv>button:hover{background:var(--fill)}.nv>.nvc{flex:1 1 auto;flex-direction:column;gap:2px;justify-content:center;border-inline:1px solid var(--line);padding:6px 8px}.sem .nvc strong{margin:0;flex:none;font-size:17px;white-space:nowrap}.nvc small{font-size:12px;color:var(--soft);font-weight:500}
+.trv{opacity:.5}.nv{display:flex;flex:1 1 300px;max-width:440px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}.nv>button{border:0;border-radius:0;background:none;margin:0;min-height:54px}.nv>button:not(.nvc){flex:0 0 52px;font-size:24px;padding:0}.nv>button:hover{background:var(--fill)}.nv>.nvc{flex:1 1 auto;flex-direction:column;gap:2px;justify-content:center;border-inline:1px solid var(--line);padding:6px 8px}.sem .nvc strong{margin:0;flex:none;font-size:17px;white-space:nowrap}.nvc small{font-size:12px;color:var(--soft);font-weight:500}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .chip{gap:8px;font-weight:500;padding:6px 14px;border-radius:22px}.chip i{width:12px;height:12px;border-radius:3px;background:var(--k)}
 .chip[aria-pressed=false]{opacity:.5;text-decoration:line-through}
@@ -424,6 +424,12 @@ label,.lb{font-weight:600;font-size:14px;display:block}label>input:not([type=che
 <div class="ac"><button class="fe" type="button">Fechar</button><button id="k-ok" class="pri" type="button" hidden>Restaurar</button></div>
 </div></dialog>
 
+<dialog id="dmd" aria-labelledby="dm-tit"><h2 id="dm-tit">Refazer a escala</h2><form id="fdm" novalidate>
+<p id="dm-txt" class="w"></p>
+<label class="w">Para confirmar, digite <b id="dm-nome"></b><input id="dm-in" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<p id="dm-msg" class="msg w" hidden></p>
+<div class="ac w"><button class="fe" type="button">Cancelar</button><button id="dm-apaga" class="bad" type="button">Apagar escala</button><button id="dm-volta" type="button">Voltar à anterior</button><button id="dm-ok" class="pri" type="submit">Refazer</button></div>
+</form></dialog>
 <dialog id="dw" aria-labelledby="w-tit"><h2 id="w-tit">Imagem da semana</h2><form id="fw" novalidate>
 <p id="w-av" class="msg a w" hidden></p>
 <img id="w-img" class="w" alt="Prévia da imagem da semana" style="width:100%;max-height:62vh;object-fit:contain;background:#fff;border-radius:10px;border:1px solid var(--line)">
@@ -988,12 +994,13 @@ function txtDes(w){const dt=iso(w),d=reuD(dt);
   for(const e of evD(dt))t+=`\n\n_${evL(e,dt)}_`;
   return t}
 // monta o mês: várias tentativas, fica com a mais equilibrada
-function montaD(m){
-  const ds=reunioes(m),ps=pubsDe(m),ids=ps.map(x=>x.p.id),fun=Object.fromEntries(ps.map(x=>[x.p.id,x.f]));
+function montaD(m,fx=[]){
+  const fd0=new Set(fx.map(d=>d.data)),ds=reunioes(m).filter(dt=>!fd0.has(dt)),ps=pubsDe(m),ids=ps.map(x=>x.p.id),fun=Object.fromEntries(ps.map(x=>[x.p.id,x.f]));
   const ant=S.designacoes.find(x=>x.id===ymAdd(m,-1)),hist0=[],prevTot={},ad=[...(ant?.dias||[])].sort((a,b)=>a.data.localeCompare(b.data));
   for(const d of ad)for(const it of d.itens)if(it.p){hist0.push({p:it.p,f:it.f,data:d.data});prevTot[it.p]=(prevTot[it.p]||0)+1}
-  const seq0=ad.slice(-2).map(d=>d.itens.map(i=>i.p));
-  const slots=ds.reduce((s,dt)=>s+(visD(dt)?6:7),0),teto=Math.ceil(slots/Math.max(1,ids.length)),avg=slots/Math.max(1,ids.length);
+  const tot0={};for(const d of fx)for(const it of d.itens||[])if(it.p){hist0.push({p:it.p,f:it.f,data:d.data});tot0[it.p]=(tot0[it.p]||0)+1}
+  const seq0=[...ad,...fx].sort((a,b)=>a.data.localeCompare(b.data)).slice(-2).map(d=>(d.itens||[]).map(i=>i.p));
+  const slots=reunioes(m).reduce((s,dt)=>s+(visD(dt)?6:7),0),teto=Math.ceil(slots/Math.max(1,ids.length)),avg=slots/Math.max(1,ids.length);
   const qt=f=>ids.filter(i=>fun[i].includes(f)).length,wd=(a,b)=>Math.round((seg(de(a))-seg(de(b)))/6048e5);
   // Som e Mídias: duplas fixas no mês. Aprendiz sempre com titular; cada vez que a dupla volta, inverte quem fica no som.
   // No mês seguinte as duplas mudam (evita repetir as duplas do mês anterior).
@@ -1012,7 +1019,7 @@ function montaD(m){
     return {du:mist(du).map(([a,b])=>ultSM(a)==="S"||ultSM(b)==="M"?[b,a]:[a,b]),pen,sem}};  // [som, mídias] na 1ª vez
   let best=null,bs=Infinity;
   for(let t=0;t<300;t++){
-    const tot=Object.fromEntries(ids.map(i=>[i,0])),hist=[...hist0],dias=[],seq=[...seq0];let viol=0;
+    const tot=Object.fromEntries(ids.map(i=>[i,tot0[i]||0])),hist=[...hist0],dias=[],seq=[...seq0];let viol=0;
     const {du,pen,sem}=fazDup(),vez=du.map(()=>0);
     for(let j=0;j<ds.length;j++){const dt=ds[j];
       const vagas=[...(visD(dt)?[]:[idx(de(dt))<5?"LE":"LS"]),"II","IE","S","M","MV","MV"].sort((a,b)=>qt(a)-qt(b)),hoje=[],itens=[],p1=seq.at(-1)||[],p2=seq.at(-2)||[];
@@ -1040,14 +1047,14 @@ function montaD(m){
     for(const i of ids)for(let j=1;j<dias.length;j++)if(dias[j].itens.some(x=>x.p===i)&&dias[j-1].itens.some(x=>x.p===i))s2++;
     const sc=1000*viol+60*mx+10*sq+2*s2+pen;if(sc<bs){bs=sc;best={dias,viol,duplas:du,semDupla:sem}}
   }
-  return best;
+  if(best)best.dias=[...fx,...best.dias];return best;
 }
 function linhas(m,ds){const r=new Set(pubsDe(m).map(x=>x.p.id));for(const d of ds)for(const i of d.itens||[])if(i.p)r.add(i.p);return [...r].sort(porNome)}
 function desig(){
   if(!(tem.publicadores&&tem.designacoes&&tem.eventos&&tem.limpeza))return;
   const m=dmes,cm=ym(new Date()),doc=S.designacoes.find(x=>x.id===m),ds=diasDe(m,doc);
   $("dmes").textContent=mesN(m)+" de "+m.slice(0,4);$("dhj").textContent=m===cm?"Este mês":"Toque para voltar a este mês";
-  $("dmonta").textContent=doc?(dok===m?`Confirmar: montar ${mesN(m).toLowerCase()} de novo`:"Montar de novo"):`Montar escala de ${mesN(m).toLowerCase()}`;
+  const tr=travaM(m),cedo=!doc&&m>cm&&!!tr;$("dmonta").textContent=doc?"Montar de novo":cedo?`Montar ${mesN(m).toLowerCase()} a partir de ${br(iso(libM(m)))}`:`Montar escala de ${mesN(m).toLowerCase()}`;$("dmonta").classList.toggle("trv",!!tr);$("dmonta").title=tr;
   $("dmonta").hidden=m<cm;$("dexp").hidden=$("dcop").hidden=$("dpdf").hidden=!doc;
   const av=[];
   if(doc){
@@ -1107,12 +1114,43 @@ on("b-del","click",async()=>{const p=PB(eb);if(!p||!db)return;const cm=ym(new Da
   const usado=(p.versoes||[]).some(v=>v.de<=cm)||S.designacoes.some(d=>d.dias.some(x=>x.itens.some(i=>i.p===id)));
   if(!usado)return apaga("publicadores",id,"Publicador excluído","db","b-msg");
   try{await ref("publicadores",id).set({...o,saida:nm,alt:Date.now(),altDe:nm});$("db").close();toast(`${p.nome} sai da escala em ${ymN(nm)}`)}catch{msg("b-msg","Não consegui salvar. Tente de novo.")}});
+// montar/refazer: o mês seguinte só abre na última semana do mês atual; um mês com o seguinte já montado fica travado
+const libM=m=>mais(new Date(+m.slice(0,4),+m.slice(5)-1,0),-6);
+function travaM(m){const cm=ym(new Date()),doc=S.designacoes.find(x=>x.id===m),nx=ymAdd(m,1);
+  if(m<cm)return `${mesN(m)} já passou`;
+  if(m>ymAdd(cm,1)||(m>cm&&new Date()<libM(m)))return `${mesN(m)} pode ser montado a partir de ${br(iso(libM(m)))}`;
+  if(doc&&S.designacoes.some(x=>x.id===nx))return `${mesN(nx)} já está montado. Para refazer ${mesN(m).toLowerCase()}, apague antes a escala de ${mesN(nx).toLowerCase()}.`;
+  return ""}
+const passou=d=>d.data<=iso(new Date());
+async function gravaM(m,fx){const r=montaD(m,fx),doc=S.designacoes.find(x=>x.id===m),{anterior,...velho}=doc||{};
+  await ref("designacoes",m).set({dias:r.dias,duplas:r.duplas,semDupla:r.semDupla,geradoEm:Date.now(),alertas:r.viol,...(doc?{anterior:velho}:{})});
+  return doc?velho:null}
 on("dmonta","click",async()=>{if(!PF.adm)return toast("Só o administrador monta a escala");const m=dmes,doc=S.designacoes.find(x=>x.id===m);if(!db)return toast("Sem conexão com a agenda agora");
-  if(doc&&dok!==m){dok=m;return desig()}dok="";
+  const tr=travaM(m);if(tr)return toast(tr);
   if(!pubsDe(m).length)return toast("Cadastre os publicadores primeiro");if(!reunioes(m).length)return toast("Não há reuniões nesse mês");
+  if(doc)return abreDM(m);
   $("dmonta").disabled=true;$("dmonta").textContent="Montando…";await new Promise(r=>setTimeout(r,30));
-  try{const r=montaD(m);await ref("designacoes",m).set({dias:r.dias,duplas:r.duplas,semDupla:r.semDupla,geradoEm:Date.now(),alertas:r.viol});toast(S.designacoes.some(x=>x.id===ymAdd(m,1))?`Escala de ${ymN(m)} montada. ${mesN(ymAdd(m,1))} já estava montado: monte ${mesN(ymAdd(m,1)).toLowerCase()} de novo para conferir a virada do mês.`:`Escala de ${ymN(m)} montada`)}
+  try{await gravaM(m,[]);toast(`Escala de ${ymN(m)} montada`)}
   catch{toast("Não consegui salvar a escala")}finally{$("dmonta").disabled=false;desig()}});
+// janela para refazer: digitar o nome do mês; guarda a escala anterior para voltar
+let dmM="";
+function abreDM(m){const doc=S.designacoes.find(x=>x.id===m),fx=(doc?.dias||[]).filter(passou),rest=reunioes(m).filter(d=>d>iso(new Date()));dmM=m;
+  $("dm-tit").textContent=`Refazer ${ymN(m)}`;$("dm-nome").textContent=mesN(m).toLowerCase();$("dm-in").value="";
+  $("dm-txt").textContent=(rest.length?`As ${rest.length} reuniões que ainda vão acontecer recebem designações novas, inclusive as que você trocou à mão.`:"Todas as reuniões deste mês já passaram.")+(fx.length?` As ${fx.length} reuniões que já passaram ficam como estão.`:"");
+  $("dm-ok").disabled=true;$("dm-ok").hidden=!rest.length;$("dm-volta").hidden=!doc?.anterior;msg("dm-msg");$("dmd").showModal()}
+const dmOk=()=>norm($("dm-in").value)===norm(mesN(dmM));
+on("dm-in","input",()=>{$("dm-ok").disabled=!dmOk()});
+on("fdm","submit",async e=>{e.preventDefault();const m=dmM,doc=S.designacoes.find(x=>x.id===m);if(!dmOk())return msg("dm-msg",`Digite ${mesN(m).toLowerCase()} para confirmar.`);
+  if(travaM(m))return msg("dm-msg",travaM(m));
+  $("dm-ok").disabled=true;$("dm-ok").textContent="Montando…";await new Promise(r=>setTimeout(r,30));
+  try{const velho=await gravaM(m,(doc?.dias||[]).filter(passou));$("dmd").close();
+    toast(`Escala de ${ymN(m)} refeita`,async()=>{try{await ref("designacoes",m).set(velho);toast("Voltou para a escala anterior")}catch{toast("Não consegui desfazer")}})}
+  catch{msg("dm-msg","Não consegui salvar a escala. Tente de novo.")}finally{$("dm-ok").textContent="Refazer";desig()}});
+on("dm-volta","click",async()=>{const m=dmM,doc=S.designacoes.find(x=>x.id===m);if(!doc?.anterior)return;if(!dmOk())return msg("dm-msg",`Digite ${mesN(m).toLowerCase()} para confirmar.`);
+  const {anterior,...atual}=doc;try{await ref("designacoes",m).set({...anterior,anterior:atual});$("dmd").close();toast(`${mesN(m)} voltou para a escala anterior`)}catch{msg("dm-msg","Não consegui voltar. Tente de novo.")}});
+on("dm-apaga","click",async()=>{const m=dmM,doc=S.designacoes.find(x=>x.id===m);if(!doc)return;if(!dmOk())return msg("dm-msg",`Digite ${mesN(m).toLowerCase()} para confirmar.`);
+  if(S.designacoes.some(x=>x.id===ymAdd(m,1)))return msg("dm-msg",`Apague antes a escala de ${mesN(ymAdd(m,1)).toLowerCase()}.`);
+  try{await ref("designacoes",m).delete();$("dmd").close();toast(`Escala de ${ymN(m)} apagada`,async()=>{try{await ref("designacoes",m).set(doc);toast("Escala de volta")}catch{toast("Não consegui desfazer")}})}catch{msg("dm-msg","Não consegui apagar. Tente de novo.")}});
 const dand=n=>{dmes=n?ymAdd(dmes,n):ym(new Date());dok="";desig()};
 on("dant","click",()=>dand(-1));on("dprox","click",()=>dand(1));on("dhoje","click",()=>dand(0));
 on("npub","click",()=>abreB({}));on("pubs","click",e=>{const b=e.target.closest("[data-pb]");if(b)abreB(PB(b.dataset.pb))});
