@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1f1f23">
-<meta name="version" content="2.1.0">
+<meta name="version" content="2.2.0">
 <meta name="claude:search" content="Sistema de agenda semanal para reservar carrinhos e display, com cadastro de participantes, equipamentos e resumo de participação. A pessoa navega pelas semanas, reserva escolhendo participantes da lista, muda uma data só e recebe aviso de conflito. Visual limpo com menu lateral e calendário por horário, parecido com o Google Agenda.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -143,7 +143,7 @@ nav .usr{margin:2px 0 0}.nb{margin-left:auto;background:#dc2626;color:#fff;borde
 <a href="#usuarios" class="ini usr"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6 1.500 0 2.800.4 3.900 1M17.500 13.500v3l2 1.200M17.500 21a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg><span class="lg">Usuários</span><b class="nb" id="unb" hidden></b></a>
 </nav>
 <div class="acoes"><button type="button" id="tema" class="bk"><svg viewBox="0 0 24 24"><path id="tema-ic" d=""/></svg><span></span></button><button type="button" id="org" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><span>Organizar</span></button><button type="button" id="bk" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg>Backup</button><button type="button" id="sair" class="bk" hidden><img id="sfoto" alt="" referrerpolicy="no-referrer" hidden><svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h11"/></svg><span id="snome">Sair</span></button></div>
-<p class="ver" title="Histórico em CHANGELOG.md">Versão 2.1.0</p>
+<p class="ver" title="Histórico em CHANGELOG.md">Versão 2.2.0</p>
 </aside>
 <main>
 <p id="aviso" role="alert" hidden></p>
@@ -285,7 +285,7 @@ button.cf{background:var(--warn);border-color:#e0a800;color:var(--ink)}
 </section>
 <section id="t-eventos" hidden>
 <div class="top"><h1>Eventos</h1><button id="nev" class="pri" type="button">Novo evento</button></div>
-<p class="soft" style="margin-bottom:14px">Cadastre a visita do superintendente, assembleias e congressos. As escalas de limpeza e de designações se ajustam sozinhas.</p>
+<p class="soft" style="margin-bottom:14px">Cadastre a visita do superintendente, assembleias, congressos e a Celebração. As escalas de limpeza e de designações se ajustam sozinhas.</p>
 <div class="lp" id="eventos"></div>
 </section>
 <section id="t-grupos" hidden>
@@ -394,7 +394,7 @@ label,.lb{font-weight:600;font-size:14px;display:block}label>input:not([type=che
 <div class="ac w"><button id="e-del" class="bad" type="button">Excluir</button><button class="fe" type="button">Fechar</button><button class="pri" type="submit">Salvar</button></div>
 </form></dialog>
 <dialog id="dv" aria-labelledby="v-tit"><h2 id="v-tit">Novo evento</h2><form id="fv" novalidate>
-<fieldset class="w"><legend class="lb">Tipo de evento</legend><div class="seg" id="v-tipo" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"><label><input type="radio" name="vt" value="visita">Visita do superintendente</label><label><input type="radio" name="vt" value="assembleia">Assembleia</label><label><input type="radio" name="vt" value="congresso">Congresso</label></div></fieldset>
+<fieldset class="w"><legend class="lb">Tipo de evento</legend><div class="seg" id="v-tipo" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"><label><input type="radio" name="vt" value="visita">Visita do superintendente</label><label><input type="radio" name="vt" value="assembleia">Assembleia</label><label><input type="radio" name="vt" value="congresso">Congresso</label><label><input type="radio" name="vt" value="celebracao">Celebração</label></div></fieldset>
 <label class="w"><span id="v-dlab">Data do evento</span><input id="v-data" type="date"></label>
 <p id="v-info" class="msg a w" hidden></p>
 <label class="w">Observação<input id="v-obs" autocomplete="off" maxlength="120"></label>
@@ -637,7 +637,7 @@ function inicio(){
     if(!gs.length){$("ilimp").innerHTML='<p class="soft">Nenhum grupo cadastrado.</p>';vai("Cadastre os grupos de limpeza","#grupos")}
     else{
       const [a,b]=escala(seg(hj),2),ft=x=>`${br(x.id)} a ${br(iso(mais(x.w,6)))}`;
-      const sm=(x,t,g)=>`<h3>${t} · ${ft(x)}</h3>`+(x.g?`<p class="gq" style="--k:${gcor(x.g)}"><i></i>${esc(x.g.nome)}</p>${lid(x.g)?`<p>${esc(lid(x.g,1))}</p>`:""}${g?`<p class="soft">Reuniões: ${esc(fd(x.w,x.dias))}${x.ev?` (${LT[x.ev.tipo].toLowerCase()})`:""}</p>${x.adi?`<p class="soft">Ficou para esta semana por causa ${x.adi.tipo==="congresso"?"do congresso":"da assembleia"}.</p>`:""}`:""}`
+      const sm=(x,t,g)=>`<h3>${t} · ${ft(x)}</h3>`+(x.g?`<p class="gq" style="--k:${gcor(x.g)}"><i></i>${esc(x.g.nome)}</p>${lid(x.g)?`<p>${esc(lid(x.g,1))}</p>`:""}${g?`<p class="soft">Reuniões: ${esc(fd(x.w,x.dias))}${x.ev?` (${LT[x.ev.tipo].toLowerCase()})`:""}</p>${x.adi?`<p class="soft">Ficou para esta semana por causa ${daE(x.adi.tipo)}.</p>`:""}`:""}`
         :`<p class="gq">Sem limpeza</p>${x.ev?`<p class="soft">${LT[x.ev.tipo]}${x.g2?`. O ${esc(x.g2.nome)} limpa na semana seguinte.`:""}</p>`:x.antes?'<p class="soft">Antes do início do rodízio.</p>':""}`);
       $("ilimp").innerHTML=sm(a,"Esta semana",1)+sm(b,"Próxima semana",0)+`<p style="margin-top:12px"><button type="button" data-lw="${a.id}">Imagem da semana</button></p>`;
       if(!c.inicio)vai("Defina a semana em que o rodízio da limpeza começa","#grupos");
@@ -725,7 +725,7 @@ on("t-inicio","click",e=>{
   if(a.dataset.f){$("fsit").value=a.dataset.f;$("busca").value="";pessoas()}});
 
 /* limpeza */
-const LT={visita:"Visita do superintendente",assembleia:"Assembleia",congresso:"Congresso"},DC=["seg","ter","qua","qui","sex","sáb","dom"],LN=12;
+const LT={visita:"Visita do superintendente",assembleia:"Assembleia",congresso:"Congresso",celebracao:"Celebração"},daE=t=>t==="congresso"?"do congresso":t==="celebracao"?"da Celebração":"da assembleia",DC=["seg","ter","qua","qui","sex","sáb","dom"],LN=12;
 let lsem=seg(new Date()),lano=0,eg=null;
 const MES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
 const lper=()=>{if(!lano)return [lsem,LN];const a=seg(new Date(lano,0,4)),z=seg(new Date(lano,11,28));return [a,Math.round((z-a)/6048e5)+1]};
@@ -741,7 +741,7 @@ function escala(a,n){
   for(let w=a<ini?a:ini;w<z;w=mais(w,7)){
     const id=iso(w),ev=S.eventos.find(e=>e.id===id),sem=!!ev&&ev.tipo!=="visita",antes=w<ini;let g=null,g2=null,adi=null;
     if(!antes&&gs.length){if(sem){g2=gs[k%gs.length];pul=pul||ev}else{g=gs[k%gs.length];k++;adi=pul;pul=null}}
-    if(w>=a)l.push({w,id,ev,g,g2,antes,sem,adi,dias:ev?.tipo==="visita"&&ev.dias?.length?ev.dias:c.dias});
+    if(w>=a)l.push({w,id,ev,g,g2,antes,sem,adi,dias:ev?.tipo==="visita"&&ev.dias?.length?ev.dias:ev?.tipo==="celebracao"?c.dias.filter(y=>y>=5):c.dias});
   }
   return l;
 }
@@ -756,7 +756,7 @@ function limp(){
   $("grupos").innerHTML=gs.map((g,i)=>`<div class="gl" data-ord="${esc(g.id)}" style="--k:${gcor(g)}">${GRIP}<button type="button" class="gn" data-g="${esc(g.id)}"><i></i><span>${esc(g.nome)}<small>${esc(lid(g))||"Sem superintendente"}</small>${g.pessoas?.length?`<small>Membros: ${esc(ej(g.pessoas.map(p=>P(p)?.nome||"?")))}</small>`:""}</span></button></div>`).join("")||'<p class="soft">Nenhum grupo ainda.</p>';
   eventos();
   if(!gs.length){$("escala").innerHTML='<p class="soft">Cadastre os grupos para montar a escala.</p>';return}
-  const da=t=>t==="congresso"?"do congresso":"da assembleia";
+  const da=daE;
   $("escala").innerHTML=escala(pa,pn).map(x=>mh(x)+`<div class="wk ${x.id===hj?"hj":""}" ${x.antes?"":`data-w="${x.id}" role="button" tabindex="0" title="Abrir a imagem do aviso desta semana"`}><span><b>${br(x.id)} a ${br(iso(mais(x.w,6)))}</b>${x.id===hj?"<small>Esta semana</small>":""}</span><span class="gp" style="--k:${x.g?gcor(x.g):"transparent"}">${x.g?`<i></i><span>${esc(x.g.nome)}${lid(x.g)?`<small>${esc(lid(x.g,1))}</small>`:""}</span>`:`<span class="soft">${x.antes?"Antes do rodízio":"Sem limpeza"}</span>`}</span><span class="dd">${x.g?esc(fd(x.w,x.dias)):""}${x.ev?`${x.g?"<br>":""}<span class="tag">${LT[x.ev.tipo]}</span>`:""}${x.sem&&x.g2?`<small>${esc(x.g2.nome)} limpa na semana seguinte</small>`:""}${x.adi?`<small>Adiado por causa ${da(x.adi.tipo)}</small>`:""}${x.ev?.obs?`<small>${esc(x.ev.obs)}</small>`:""}</span></div>`).join("");
 }
 /* eventos: a pessoa informa tipo e data; a semana e os dias saem das regras */
@@ -767,6 +767,7 @@ const dlg=d=>`${DC[idx(de(d))]}, ${br(d)}/${d.slice(0,4)}`;
 function efeito(t,d){
   const w=seg(de(d)),x=escala(w,1)[0],g=x?.g||x?.g2,sm=`${br(iso(w))} a ${br(iso(mais(w,6)))}`;
   if(t==="visita")return `Semana ${sm}: reunião ${fd(w,evDias(t,d))}.${g?` Quem limpa continua sendo o ${g.nome}.`:""}`;
+  if(t==="celebracao")return `Semana ${sm}: sem reunião no meio de semana, a do fim de semana continua sem mudança. Ninguém limpa.${g?` O ${g.nome} limpa na semana seguinte`:" O grupo da vez limpa na semana seguinte"} e o rodízio anda uma semana.`;
   return `Semana ${sm} sem reunião, ninguém limpa.${g?` O ${g.nome} limpa na semana seguinte`:" O grupo da vez limpa na semana seguinte"} e o rodízio anda uma semana.`;
 }
 function vInfo(){
@@ -847,7 +848,7 @@ function imgLimp(w){
     if(a.g.aju)tx(`Ajudante: ${a.g.aju}`,124,612,42,"#18181b",600,860);
     rr(80,670,920,170,24,"#f4f4f5");tx("Dias da limpeza",120,728,30,"#52525b",600);tx(dl(a.dias),120,800,46,"#18181b",700,840);
     if(a.ev?.tipo==="visita")ob.push("Semana com visita do superintendente");
-    if(a.adi)ob.push(`Adiado da semana anterior por causa ${a.adi.tipo==="congresso"?"do congresso":"da assembleia"}`);
+    if(a.adi)ob.push(`Adiado da semana anterior por causa ${daE(a.adi.tipo)}`);
   }else{
     tx("Sem limpeza nesta semana",80,400,78,"#18181b",800);
     if(a.ev)tx(LT[a.ev.tipo],80,490,50,"#b3261e",700);
@@ -897,7 +898,7 @@ on("w-cop","click",()=>{if(wcv&&okW($("w-cop")))copiaImg(wcv,"Baixar imagem")});
 on("w-txt","click",()=>{if(!okW($("w-txt")))return;if(wmodo==="des")return copia(txtDes(wSem()),"Texto copiado, é só colar no WhatsApp");const [a,b]=escala(wSem(),2),fim=x=>br(iso(mais(x.w,6))),dl=x=>ej([...x.dias].sort((p,q)=>p-q).map(d=>DIAS[d].toLowerCase()+" "+br(iso(mais(x.w,d)))));
   let t=`*Limpeza do Salão do Reino*\nSemana de ${br(a.id)} a ${fim(a)}\n\n`;
   if(a.g){t+=`*${a.g.nome}*\n${a.g.sup?"Superintendente: "+a.g.sup+"\n":""}${a.g.aju?"Ajudante: "+a.g.aju+"\n":""}\nDias: ${dl(a)}`;
-    if(a.ev?.tipo==="visita")t+="\n_Semana com visita do superintendente_";if(a.adi)t+=`\n_Adiado da semana anterior por causa ${a.adi.tipo==="congresso"?"do congresso":"da assembleia"}_`}
+    if(a.ev?.tipo==="visita")t+="\n_Semana com visita do superintendente_";if(a.adi)t+=`\n_Adiado da semana anterior por causa ${daE(a.adi.tipo)}_`}
   else{t+=`*Sem limpeza nesta semana*${a.ev?" ("+LT[a.ev.tipo]+")":""}${a.g2?`\nO ${a.g2.nome} limpa na semana seguinte.`:""}`}
   if(a.ev?.obs)t+=`\n${a.ev.obs}`;
   t+=`\n\nPróxima semana (${br(b.id)} a ${fim(b)}): ${b.g?b.g.nome+(b.g.sup?" - "+lid(b.g,1):""):"sem limpeza"}`;
@@ -918,7 +919,7 @@ const porNome=(a,b)=>norm(PB(a)?.nome).localeCompare(norm(PB(b)?.nome));
 const visD=dt=>{const w=iso(seg(de(dt)));return S.eventos.some(e=>e.tipo==="visita"&&iso(seg(de(evData(e))))===w)};
 function reunioes(m){
   const i=new Date(+m.slice(0,4),+m.slice(5)-1,1),f=new Date(+m.slice(0,4),+m.slice(5),0),w0=seg(i),n=Math.round((seg(f)-w0)/6048e5)+1,o=[];
-  for(const x of escala(w0,n))if(!x.sem)for(const d of x.dias){const dt=iso(mais(x.w,d));if(dt.slice(0,7)===m)o.push(dt)}
+  for(const x of escala(w0,n))if(!x.sem||x.ev?.tipo==="celebracao")for(const d of x.dias){const dt=iso(mais(x.w,d));if(dt.slice(0,7)===m)o.push(dt)}
   return o.sort();
 }
 // casa a escala salva com os dias atuais (ex.: visita muda quarta para terça na mesma semana)
@@ -938,7 +939,8 @@ const tipoD=dt=>idx(de(dt))<5?"Reunião do meio de semana":"Reunião do fim de s
 const evSem=w=>{const a=iso(w),b=iso(mais(w,6));return S.eventos.filter(e=>{const d=evData(e);return d>=a&&d<=b})};
 const reuD=dt=>semD(seg(de(dt))).find(x=>x.data===dt)||{data:dt,itens:null,sem:true};
 const nomeD=dt=>{const d=de(dt);return DIAS[idx(d)]+(idx(d)<5?"-feira":"")};
-const evD=dt=>{const w=seg(de(dt));return evSem(w).filter(e=>evData(e)===dt||e.tipo==="visita")};
+const evD=dt=>{const w=seg(de(dt));return evSem(w).filter(e=>evData(e)===dt||e.tipo==="visita"||e.tipo==="celebracao")};
+const evL=(e,dt)=>e.tipo==="visita"&&evData(e)!==dt?"Semana com visita do superintendente":e.tipo==="celebracao"&&evData(e)!==dt?`Semana da Celebração (${nomeD(evData(e)).toLowerCase()}, ${br(evData(e))})`:LT[e.tipo];
 // próxima reunião a partir de hoje (deste mês ou do seguinte)
 function proxD(){const dh=iso(new Date()),cm=ym(new Date());
   for(const m of [cm,ymAdd(cm,1)]){const d=diasDe(m,S.designacoes.find(x=>x.id===m)).find(x=>x.data>=dh);if(d)return d.data}return null}
@@ -958,13 +960,13 @@ function imgDes(w){
   else l.forEach(([f,n],i)=>{c.fillStyle=FN[f][1];c.beginPath();c.arc(96,y+rh/2,12,0,7);c.fill();
     tx(FN[f][0],128,y+rh/2,34,"#52525b",600,330);tx(n,480,y+rh/2,38,"#18181b",700,520);
     if(i<l.length-1){c.fillStyle="#e4e4e7";c.fillRect(80,y+rh-1,920,2)}y+=rh});
-  evs.forEach((e,i)=>tx(e.tipo==="visita"&&evData(e)!==dt?"Semana com visita do superintendente":`${LT[e.tipo]}${e.obs?" · "+e.obs:""}`,80,y+50+i*44,30,"#8a5a00",700));
+  evs.forEach((e,i)=>tx(`${evL(e,dt)}${e.obs&&evData(e)===dt?" · "+e.obs:""}`,80,y+50+i*44,30,"#8a5a00",700));
   return cv;
 }
 function txtDes(w){const dt=iso(w),d=reuD(dt);
   let t=`*Designações - ${nomeD(dt)}, ${br(dt)}*\n${tipoD(dt)}\n`;
   t+=d.itens?linD(d).map(([f,n])=>`\n${FN[f][0]}: ${n}`).join(""):d.sem?"\nA escala deste mês ainda não foi montada.":"\nReunião sem designação.";
-  for(const e of evD(dt))t+=`\n\n_${e.tipo==="visita"&&evData(e)!==dt?"Semana com visita do superintendente":LT[e.tipo]}_`;
+  for(const e of evD(dt))t+=`\n\n_${evL(e,dt)}_`;
   return t}
 // monta o mês: várias tentativas, fica com a mais equilibrada
 function montaD(m){

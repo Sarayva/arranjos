@@ -7,6 +7,13 @@ O número segue o padrão `MAIOR.MENOR.CORREÇÃO`:
 - **MENOR** sobe quando entra uma tela ou função nova.
 - **CORREÇÃO** sobe quando só se corrige algo que já existia.
 
+## 2.2.0 (30/12/2026)
+
+### Novo
+
+- Novo tipo de evento: **Celebração**. Na semana da Celebração não há reunião no meio de semana, e a do fim de semana continua normal. O dia da Celebração não entra na escala de designações. Também não há limpeza nessa semana: o grupo da vez limpa na semana seguinte.
+- A imagem e o texto da reunião do fim de semana avisam que é a semana da Celebração.
+
 ## 2.1.0 (30/12/2026)
 
 ### Novo
