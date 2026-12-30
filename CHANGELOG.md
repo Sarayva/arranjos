@@ -7,6 +7,14 @@ O número segue o padrão `MAIOR.MENOR.CORREÇÃO`:
 - **MENOR** sobe quando entra uma tela ou função nova.
 - **CORREÇÃO** sobe quando só se corrige algo que já existia.
 
+## 2.3.4 (30/12/2026)
+
+### Mudou
+
+- Celular: "Copiar semana", "Copiar escala" e "Copiar horários" viram "Compartilhar" e abrem o menu de compartilhar (WhatsApp e outros) com o texto pronto.
+- O texto da tela Limpeza agora cita a Celebração entre as semanas sem limpeza.
+- Nova barra para escolher a semana (Agenda e Limpeza) e o mês (Designações): setas nas pontas e a data no meio. Tocar na data volta para hoje.
+
 ## 2.3.3 (30/12/2026)
 
 ### Mudou

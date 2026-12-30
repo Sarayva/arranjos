@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1f1f23">
-<meta name="version" content="2.3.3">
+<meta name="version" content="2.3.4">
 <meta name="claude:search" content="Sistema de agenda semanal para reservar carrinhos e display, com cadastro de participantes, equipamentos e resumo de participação. A pessoa navega pelas semanas, reserva escolhendo participantes da lista, muda uma data só e recebe aviso de conflito. Visual limpo com menu lateral e calendário por horário, parecido com o Google Agenda.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -146,7 +146,7 @@ nav .usr{margin:2px 0 0}.nb{margin-left:auto;background:#dc2626;color:#fff;borde
 <a href="#usuarios" class="ini usr"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6 1.500 0 2.800.4 3.900 1M17.500 13.500v3l2 1.200M17.500 21a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg><span class="lg">Usuários</span><b class="nb" id="unb" hidden></b></a>
 </nav>
 <div class="acoes"><button type="button" id="tema" class="bk"><svg viewBox="0 0 24 24"><path id="tema-ic" d=""/></svg><span></span></button><button type="button" id="org" class="bk" title="Organizar"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><span>Organizar</span></button><button type="button" id="bk" class="bk" title="Backup"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg><span>Backup</span></button><button type="button" id="sair" class="bk" hidden><img id="sfoto" alt="" referrerpolicy="no-referrer" hidden><svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h11"/></svg><span id="snome">Sair</span></button></div>
-<p class="ver" title="Histórico em CHANGELOG.md">Versão 2.3.3</p>
+<p class="ver" title="Histórico em CHANGELOG.md">Versão 2.3.4</p>
 </aside>
 <main>
 <p id="aviso" role="alert" hidden></p>
@@ -199,6 +199,7 @@ nav .usr{margin:2px 0 0}.nb{margin-left:auto;background:#dc2626;color:#fff;borde
 
 <style>
 .sem{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.sem strong{font-size:18px;margin:0 8px;flex:1 1 170px}
+.nv{display:flex;flex:1 1 300px;max-width:440px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}.nv>button{border:0;border-radius:0;background:none;margin:0;min-height:54px}.nv>button:not(.nvc){flex:0 0 52px;font-size:24px;padding:0}.nv>button:hover{background:var(--fill)}.nv>.nvc{flex:1 1 auto;flex-direction:column;gap:2px;justify-content:center;border-inline:1px solid var(--line);padding:6px 8px}.sem .nvc strong{margin:0;flex:none;font-size:17px;white-space:nowrap}.nvc small{font-size:12px;color:var(--soft);font-weight:500}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .chip{gap:8px;font-weight:500;padding:6px 14px;border-radius:22px}.chip i{width:12px;height:12px;border-radius:3px;background:var(--k)}
 .chip[aria-pressed=false]{opacity:.5;text-decoration:line-through}
@@ -222,8 +223,8 @@ nav .usr{margin:2px 0 0}.nb{margin-left:auto;background:#dc2626;color:#fff;borde
 #canc{margin-top:16px;display:grid;gap:8px}#canc div{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--fill);border-radius:10px;padding:8px 8px 8px 14px}
 </style>
 <section id="t-agenda" hidden>
-<div class="top"><h1>Agenda</h1><button id="copiar" type="button">Copiar semana</button><button id="nova" class="pri" type="button">Nova reserva</button></div>
-<div class="sem"><button id="ant" type="button" aria-label="Semana anterior">‹</button><button id="hoje" type="button">Hoje</button><button id="prox" type="button" aria-label="Próxima semana">›</button><strong id="faixa"></strong><button id="modo" type="button"></button></div>
+<div class="top"><h1>Agenda</h1><button id="copiar" type="button"><span class="pc">Copiar semana</span><span class="cel">Compartilhar semana</span></button><button id="nova" class="pri" type="button">Nova reserva</button></div>
+<div class="sem"><div class="nv"><button id="ant" type="button" aria-label="Semana anterior">‹</button><button id="hoje" class="nvc" type="button"><strong id="faixa"></strong><small id="fhj"></small></button><button id="prox" type="button" aria-label="Próxima semana">›</button></div><button id="modo" type="button"></button></div>
 <div class="chips" id="filtros"></div>
 <div id="agenda"><p class="soft">Carregando…</p></div>
 <div id="canc"></div>
@@ -280,10 +281,10 @@ button.cf{background:var(--warn);border-color:#e0a800;color:var(--ink)}
 .mb{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;max-height:260px;overflow:auto}.mb .ck{font-size:14px}
 </style>
 <section id="t-limpeza" hidden>
-<div class="top"><h1>Limpeza</h1><button id="lcop" type="button">Copiar escala</button><button id="lev" class="pri" type="button">Novo evento</button></div>
-<p class="soft" style="margin-bottom:14px">Cada semana um grupo limpa o salão. Em semana de assembleia ou congresso não há limpeza, e o grupo da vez passa para a semana seguinte. Clique numa semana para abrir a imagem do aviso.</p>
+<div class="top"><h1>Limpeza</h1><button id="lcop" type="button"><span class="pc">Copiar escala</span><span class="cel">Compartilhar escala</span></button><button id="lev" class="pri" type="button">Novo evento</button></div>
+<p class="soft" style="margin-bottom:14px">Cada semana um grupo limpa o salão. Em semana de assembleia, congresso ou Celebração não há limpeza, e o grupo da vez passa para a semana seguinte. Clique numa semana para abrir a imagem do aviso.</p>
 <div class="lp">
-<div class="sem"><button id="lant" type="button" aria-label="Semanas anteriores">‹</button><button id="lhoje" type="button">Hoje</button><button id="lprox" type="button" aria-label="Próximas semanas">›</button><select id="lano" aria-label="Ano" style="width:auto;flex:0 1 190px"></select><strong id="lfaixa"></strong></div>
+<div class="sem"><div class="nv"><button id="lant" type="button" aria-label="Semanas anteriores">‹</button><button id="lhoje" class="nvc" type="button"><strong id="lfaixa"></strong><small id="lhj"></small></button><button id="lprox" type="button" aria-label="Próximas semanas">›</button></div><select id="lano" aria-label="Ano" style="width:auto;flex:0 1 190px"></select></div>
 <div id="escala"><p class="soft">Carregando…</p></div></div>
 </section>
 <section id="t-eventos" hidden>
@@ -328,7 +329,7 @@ button.cf{background:var(--warn);border-color:#e0a800;color:var(--ink)}
 </style>
 <section id="t-designacoes" hidden>
 <div class="top tbd"><h1>Designações</h1><button id="dsem" type="button">Imagem da reunião</button><button id="dcop" type="button"><span>Copiar imagem<span class="dm"> do mês</span></span></button><button id="dexp" type="button"><span class="pc">Exportar imagem<span class="dm"> do mês</span></span><span class="cel">Compartilhar mês</span></button><button id="dpdf" type="button"><span>Baixar PDF<span class="dm"> do mês</span></span></button><button id="dmonta" class="pri" type="button">Montar escala</button></div>
-<div class="sem"><button id="dant" type="button" aria-label="Mês anterior">‹</button><button id="dhoje" type="button">Este mês</button><button id="dprox" type="button" aria-label="Próximo mês">›</button><strong id="dmes"></strong></div>
+<div class="sem"><div class="nv"><button id="dant" type="button" aria-label="Mês anterior">‹</button><button id="dhoje" class="nvc" type="button"><strong id="dmes"></strong><small id="dhj"></small></button><button id="dprox" type="button" aria-label="Próximo mês">›</button></div></div>
 <div id="daviso"></div>
 <div id="desc"><p class="soft">Carregando…</p></div>
 <div class="dleg" id="dleg"></div>
@@ -386,7 +387,7 @@ label,.lb{font-weight:600;font-size:14px;display:block}label>input:not([type=che
 <label class="ck w"><input id="p-ativo" type="checkbox">Participante ativo</label>
 <p id="p-msg" class="msg e w" role="alert" hidden></p>
 <div class="ac w"><button id="p-del" class="bad" type="button">Excluir</button><button class="fe" type="button">Fechar</button><button class="pri" type="submit">Salvar</button></div>
-<div id="p-mais" class="w lk livre"><span class="lb">Horários fixos</span><div id="p-res"></div><div class="ac"><button id="p-cop" type="button">Copiar horários</button><a id="p-wa" class="bt" target="_blank" rel="noopener">Abrir no WhatsApp</a></div>
+<div id="p-mais" class="w lk livre"><span class="lb">Horários fixos</span><div id="p-res"></div><div class="ac"><button id="p-cop" type="button"><span class="pc">Copiar horários</span><span class="cel">Compartilhar horários</span></button><a id="p-wa" class="bt" target="_blank" rel="noopener">Abrir no WhatsApp</a></div>
 <label>Cadastro repetido? Unir com<select id="p-un"></select></label><button id="p-unir" type="button">Unir cadastros</button></div>
 </form></dialog>
 
@@ -502,7 +503,7 @@ function escondeAv(k,volta){volta?OC.delete(k):OC.add(k);const l=[...OC].slice(-
 const semPerm=()=>{toast("Você só pode ver esta parte");return Promise.reject(new Error("sem permissão"))};
 const ref=(c,i)=>edA(AREA[c])?db.doc(c+"/"+i):{set:semPerm,delete:semPerm};
 const limpo=({id,data:dt,tipo,...r})=>dt===undefined?r:{...r,data:dt};
-async function copia(t,m){try{await navigator.clipboard.writeText(t);toast(m)}catch{toast("O navegador não deixou copiar")}}
+async function copia(t,m){if(mob()&&navigator.share){try{await navigator.share({text:t})}catch{}return}try{await navigator.clipboard.writeText(t);toast(m)}catch{toast("O navegador não deixou copiar")}}
 // no celular o menu é uma grade: uma coluna estreita para cada atalho e uma larga para cada área visível
 function gradeNav(){const n=document.querySelector("nav");if(!n)return;
   const cs=[...n.children].filter(x=>getComputedStyle(x).display!=="none");
@@ -539,7 +540,7 @@ function abreGrp(gr,so){if(!gr)return;for(const g of document.querySelectorAll("
 for(const b of document.querySelectorAll(".gh"))b.onclick=()=>abreGrp(b.closest(".grp"),mob()||undefined);
 function agenda(){
   const hoje=iso(new Date()),os=ocor(sem),vis=os.filter(o=>!fora.has(o.equip)),n=os.some(o=>o.dia===6)?7:6;
-  $("faixa").textContent=`${br(iso(sem))} a ${br(iso(mais(sem,n-1)))} de ${mais(sem,n-1).getFullYear()}`;
+  $("faixa").textContent=`${br(iso(sem))} a ${br(iso(mais(sem,n-1)))} de ${mais(sem,n-1).getFullYear()}`;$("fhj").textContent=iso(sem)===iso(seg(new Date()))?"Esta semana":"Toque para voltar a hoje";
   $("modo").textContent=modo==="grade"?"Ver em lista":"Ver em calendário";
   $("filtros").innerHTML=eqs().map(e=>`<button type="button" class="chip" style="--k:${cor(e.id)}" aria-pressed="${!fora.has(e.id)}" data-f="${esc(e.id)}"><i></i>${esc(e.nome)}</button>`).join("");
   const ds=[...Array(n).keys()].map(i=>iso(mais(sem,i))),at=o=>`data-o="${esc(o.id)}" data-t="${o.tipo}" style="--k:${cor(o.equip)};`;
@@ -752,7 +753,7 @@ function limp(){
   if(!(tem.grupos&&tem.eventos&&tem.limpeza))return;
   const c=cfgL(),gs=grs(),hj=iso(seg(new Date())),g0=gs.find(g=>g.id===c.grupo)||gs[0];
   const [pa,pn]=lper(),ya=new Date().getFullYear();
-  $("lfaixa").textContent=lano?`${pn} semanas`:`${br(iso(pa))} a ${br(iso(mais(pa,7*pn-1)))}`;
+  $("lfaixa").textContent=lano?`${pn} semanas`:`${br(iso(pa))} a ${br(iso(mais(pa,7*pn-1)))}`;$("lhj").textContent=lano?"Toque para voltar às próximas semanas":iso(lsem)===iso(seg(new Date()))?"A partir desta semana":"Toque para voltar a hoje";
   $("lano").innerHTML=`<option value="0">Próximas semanas</option>`+[...new Set([ya,ya+1,ya+2,lano||ya])].sort().map(y=>`<option value="${y}">Ano de ${y}</option>`).join("");$("lano").value=lano;
   let um=-1;const mh=x=>{const m=mais(x.w,3).getMonth();if(!lano||m===um)return "";um=m;return `<h3 class="mh">${MES[m]}</h3>`};
   $("lreu").innerHTML=`<p>${esc(ej([...c.dias].sort((a,b)=>a-b).map(d=>DIAS[d])))||"Nenhum dia marcado"}</p><p class="soft" style="font-size:14px">${c.inicio?`Rodízio desde ${br(c.inicio)}/${c.inicio.slice(0,4)}, começando pelo ${esc(g0?.nome||"primeiro grupo")}.`:"Defina a semana em que o rodízio começa."}</p>`;
@@ -1045,7 +1046,7 @@ function linhas(m,ds){const r=new Set(pubsDe(m).map(x=>x.p.id));for(const d of d
 function desig(){
   if(!(tem.publicadores&&tem.designacoes&&tem.eventos&&tem.limpeza))return;
   const m=dmes,cm=ym(new Date()),doc=S.designacoes.find(x=>x.id===m),ds=diasDe(m,doc);
-  $("dmes").textContent=mesN(m)+" de "+m.slice(0,4);
+  $("dmes").textContent=mesN(m)+" de "+m.slice(0,4);$("dhj").textContent=m===cm?"Este mês":"Toque para voltar a este mês";
   $("dmonta").textContent=doc?(dok===m?`Confirmar: montar ${mesN(m).toLowerCase()} de novo`:"Montar de novo"):`Montar escala de ${mesN(m).toLowerCase()}`;
   $("dmonta").hidden=m<cm;$("dexp").hidden=$("dcop").hidden=$("dpdf").hidden=!doc;
   const av=[];
