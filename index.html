@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1f1f23">
-<meta name="version" content="1.7.3">
+<meta name="version" content="2.0.0">
 <meta name="claude:search" content="Sistema de agenda semanal para reservar carrinhos e display, com cadastro de participantes, equipamentos e resumo de participação. A pessoa navega pelas semanas, reserva escolhendo participantes da lista, muda uma data só e recebe aviso de conflito. Visual limpo com menu lateral e calendário por horário, parecido com o Google Agenda.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -41,7 +41,7 @@ nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;st
 .sub{display:grid;gap:2px;padding:2px 0 10px 12px}.gh[aria-expanded=false]+.sub{display:none}
 nav .ini{color:#fff;font-weight:700;margin-bottom:6px}nav .evt{margin:6px 0 0}
 @media(max-width:440px){.gh svg:first-child{display:none}}
-@media(max-width:860px){nav{grid-template-columns:48px repeat(var(--ng),minmax(0,1fr)) 48px!important}nav .ini{grid-row:1;flex-direction:row;justify-content:center;border:1px solid #ffffff30;min-height:40px;padding:6px 4px;margin:0}nav .ini svg{width:18px;height:18px}}
+@media(max-width:860px){nav{grid-template-columns:var(--gc,48px repeat(3,minmax(0,1fr)) 48px)!important}nav .ini{grid-row:1;flex-direction:row;justify-content:center;border:1px solid #ffffff30;min-height:40px;padding:6px 4px;margin:0}nav .ini svg{width:18px;height:18px}}
 main{padding:24px clamp(16px,2.5vw,36px) 90px}
 .top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}.top h1{margin-right:auto}
 @media(max-width:860px){.app{display:block}aside{padding:14px 12px 8px}aside>b{padding:0 6px 8px}nav{grid-template-columns:repeat(var(--ng),minmax(0,1fr));gap:6px;position:static}.grp{display:contents}.gh{grid-row:1;justify-content:center;border:1px solid #ffffff30;min-height:40px;padding:6px 4px;font-size:14px;gap:6px}.gh svg:first-child{width:16px;height:16px}.gh[aria-expanded=true]{background:#ffffff24}.gh .chev{display:none}.sub{grid-row:2;grid-column:1/-1;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:0}nav a{flex-direction:column;gap:3px;padding:7px 2px;font-size:13px}nav .lg{display:none}nav .ct{display:inline}main{padding-top:18px}h1{font-size:28px}}
@@ -58,31 +58,66 @@ nav .grip{color:#d4d4d8}.sub a .grip,.gh .grip{margin-left:auto}.org .grip{displ
 @media(max-width:860px){.org .gh{font-size:12px;gap:2px;padding:4px 2px}.org .gh .grip{margin-left:0}}
 @media(max-width:860px){aside{position:relative;height:auto;overflow:visible;display:block}.acoes{position:absolute;top:8px;right:12px;display:flex;gap:6px;margin:0;padding:0;border:0}.bk{width:auto;margin:0;min-height:36px;padding:4px 12px;font-size:13px;gap:6px;border:1px solid #ffffff30;color:#d4d4d8}.bk svg{width:16px;height:16px}.grip{width:22px;height:22px}.grip svg{width:15px;height:15px}}
 .kk{display:grid;gap:12px}.kk hr{width:100%;border:0;border-top:1px solid var(--line);margin:6px 0}
+/* acesso: cada pessoa vê só as áreas liberadas */
+.sem-car [data-ar=car],.sem-car .a-car,.sem-limp [data-ar=limp],.sem-limp .a-limp,.sem-des [data-ar=des],.sem-des .a-des,.sem-ev nav .evt,.nadm nav .usr,.nadm #bk{display:none!important}
+.ro-car :is(#nova,#npes,#canc button),.ro-limp :is(#ngr,#lconf),.nadm :is(#lev,#nev),.ro-des :is(#dmonta,#npub){display:none!important}
+.ro-des #pquad td[data-fq]{cursor:default}.ro-des #pquad td[data-fq]:hover{box-shadow:none}
+dialog.ro form>:not(.ac,.livre){pointer-events:none}dialog.ro form>:not(.ac,.livre) button{display:none!important}dialog.ro :is(.bad,[type=submit],#p-unir,#p-un,label:has(#p-un)){display:none!important}
+.rotag{grid-column:1/-1;background:var(--fill);border-radius:8px;padding:8px 12px;font-size:14px;color:var(--soft)}
+nav .usr{margin:2px 0 0}.nb{margin-left:auto;background:#dc2626;color:#fff;border-radius:99px;font-size:12px;line-height:1;padding:4px 7px;font-weight:700}
+@media(max-width:860px){nav .usr .nb{position:absolute;margin:-26px 0 0 22px;padding:3px 5px;font-size:10px}nav .usr{position:relative}}
+#sair img{width:22px;height:22px;border-radius:50%;flex:none;margin-left:-2px}#sair:has(img:not([hidden])) svg{display:none}
+#snome{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:860px){#snome{display:none}#sair{padding:4px 8px}}
+/* tela de entrada */
+#login{position:fixed;inset:0;z-index:20;background:var(--side);color:#fff;display:grid;place-items:center;padding:20px}
+#login .lc{width:min(400px,100%);text-align:center;display:grid;gap:16px;justify-items:center}
+#login .lc svg.lg0{width:72px;height:72px}#login h1{font-size:34px}#login p{color:#d4d4d8;font-size:17px}
+#login button{min-width:230px;gap:10px;font-size:17px}#login .gg{background:#fff;color:#1f1f23;border:0}#login .gg svg{width:20px;height:20px}
+#login .ln{background:none;border:0;color:#a1a1aa;font-weight:500;text-decoration:underline;min-height:36px}
+#login .le{color:#fca5a5}
+/* usuários */
+.uz{display:grid;gap:10px;margin-bottom:26px}
+.uc{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.uc img,.uc .av{width:42px;height:42px;border-radius:50%}.uc b{display:block}.uc small{color:var(--soft);display:block;overflow:hidden;text-overflow:ellipsis}
+.uc .ua{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.uc .ua>span{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px}.uc .ua>span>em{font-style:normal;min-width:86px}
+.uc .seg{display:inline-flex}.uc.nv{border-color:#dc2626;box-shadow:0 0 0 1px #dc2626}
+.uc .tg{font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;background:var(--fill);color:var(--soft)}.uc .tg.n{background:#dc2626;color:#fff}
+@media(max-width:600px){.uc .ua>span{flex-wrap:wrap}.uc .ua>span>em{min-width:100%}}
 </style>
+<div id="login" hidden><div class="lc">
+<svg class="lg0" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#2a2a30"/><path d="M17 50 32 13 47 50M22.500 37.500h19" fill="none" stroke="#f59e0b" stroke-width="7.500" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h1>Arranjos</h1><p id="lmsg">Carregando…</p>
+<button type="button" id="lent" class="gg" hidden><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.600 20.100H42V20H24v8h11.300C33.700 32.700 29.200 36 24 36c-6.600 0-12-5.400-12-12s5.400-12 12-12c3.100 0 5.800 1.200 7.900 3.100l5.700-5.700C34 6.100 29.300 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.300-.1-2.600-.4-3.900z"/><path fill="#FF3D00" d="M6.300 14.700l6.600 4.800C14.700 15.100 19 12 24 12c3.100 0 5.800 1.200 7.900 3.100l5.700-5.700C34 6.100 29.300 4 24 4 16.300 4 9.700 8.300 6.300 14.700z"/><path fill="#4CAF50" d="M24 44c5.200 0 9.900-2 13.400-5.200l-6.200-5.200C29.200 35.100 26.700 36 24 36c-5.200 0-9.600-3.300-11.300-8l-6.500 5C9.500 39.600 16.200 44 24 44z"/><path fill="#1976D2" d="M43.600 20.100H42V20H24v8h11.300c-.8 2.200-2.200 4.200-4.100 5.600l6.200 5.200C37 39.200 44 34 44 24c0-1.300-.1-2.600-.4-3.900z"/></svg>Entrar com Google</button>
+<button type="button" id="ldono" class="pri" hidden>Sou o responsável</button>
+<button type="button" id="lsai" class="ln" hidden>Entrar com outra conta</button>
+</div></div>
 <div class="app">
 <aside><b><a href="#inicio" class="tit">Arranjos</a></b>
 <nav aria-label="Menu" style="--ng:3" data-sort="menu" data-eixom="x">
 <a href="#inicio" class="ini" aria-label="Início"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.500V20h4.500v-6h3v6H18V9.500"/></svg><span class="lg">Início</span></a>
-<div class="grp"><button type="button" class="gh" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M6 2.500h12M6 2.500V18M18 2.500V18M6 10h12M6 17.500h12M8.500 5.500v4M11 5v5M13.500 5.500v4M8.500 13v4.500M11 13.500v4M13.500 13v4.500M15.500 13.500v4"/><circle cx="7.500" cy="20.500" r="1.300"/><circle cx="16.500" cy="20.500" r="1.300"/></svg>Carrinhos<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="grp" data-ar="car"><button type="button" class="gh" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M6 2.500h12M6 2.500V18M18 2.500V18M6 10h12M6 17.500h12M8.500 5.500v4M11 5v5M13.500 5.500v4M8.500 13v4.500M11 13.500v4M13.500 13v4.500M15.500 13.500v4"/><circle cx="7.500" cy="20.500" r="1.300"/><circle cx="16.500" cy="20.500" r="1.300"/></svg>Carrinhos<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
 <div class="sub" data-sort="sub" data-eixom="x">
 <a href="#agenda"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Agenda</a>
 <a href="#participantes"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.300.8 3.500 2.700 3.500 5.500"/></svg><span class="lg">Participantes</span><span class="ct">Pessoas</span></a>
 <a href="#resumo"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Resumo</a>
 </div></div>
-<div class="grp"><button type="button" class="gh" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M19 3l-6.500 8.500M9 11.500l5 3.500-2 6H4c1-3 2.500-6 5-9.500zM7.500 21l2-4M11 21l1.500-2.500"/></svg>Limpeza<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="grp" data-ar="limp"><button type="button" class="gh" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M19 3l-6.500 8.500M9 11.500l5 3.500-2 6H4c1-3 2.500-6 5-9.500zM7.500 21l2-4M11 21l1.500-2.500"/></svg>Limpeza<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
 <div class="sub" data-sort="sub" data-eixom="x">
 <a href="#limpeza"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 14h3M8 17h6"/></svg>Escala</a>
 <a href="#grupos"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.300.8 3.500 2.700 3.500 5.500"/></svg>Grupos</a>
 </div></div>
-<div class="grp"><button type="button" class="gh" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M9 3h6v3H9zM7 4.500H5V21h14V4.500h-2M8.500 11h7M8.500 15h7M8.500 19h4"/></svg>Designações<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="grp" data-ar="des"><button type="button" class="gh" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M9 3h6v3H9zM7 4.500H5V21h14V4.500h-2M8.500 11h7M8.500 15h7M8.500 19h4"/></svg>Designações<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
 <div class="sub" data-sort="sub" data-eixom="x">
 <a href="#designacoes"><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4zM4 10h16M10 10v10M15 10v10"/></svg>Escala</a>
 <a href="#publicadores"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.300.8 3.500 2.700 3.500 5.500"/></svg>Publicadores</a>
 </div></div>
 <a href="#eventos" class="ini evt"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span class="lg">Eventos</span></a>
+<a href="#usuarios" class="ini usr"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6 1.500 0 2.800.4 3.900 1M17.500 13.500v3l2 1.200M17.500 21a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg><span class="lg">Usuários</span><b class="nb" id="unb" hidden></b></a>
 </nav>
-<div class="acoes"><button type="button" id="tema" class="bk"><svg viewBox="0 0 24 24"><path id="tema-ic" d=""/></svg><span></span></button><button type="button" id="org" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><span>Organizar</span></button><button type="button" id="bk" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg>Backup</button></div>
-<p class="ver" title="Histórico em CHANGELOG.md">Versão 1.7.3</p>
+<div class="acoes"><button type="button" id="tema" class="bk"><svg viewBox="0 0 24 24"><path id="tema-ic" d=""/></svg><span></span></button><button type="button" id="org" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><span>Organizar</span></button><button type="button" id="bk" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg>Backup</button><button type="button" id="sair" class="bk" hidden><img id="sfoto" alt="" referrerpolicy="no-referrer" hidden><svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h11"/></svg><span id="snome">Sair</span></button></div>
+<p class="ver" title="Histórico em CHANGELOG.md">Versão 2.0.0</p>
 </aside>
 <main>
 <p id="aviso" role="alert" hidden></p>
@@ -277,6 +312,14 @@ button.cf{background:var(--warn);border-color:#e0a800;color:var(--ink)}
 <div id="pquad"></div>
 <div class="lp" id="pubs"></div>
 </section>
+
+<section id="t-usuarios" hidden>
+<div class="top"><h1>Usuários</h1></div>
+<p class="soft" style="margin-bottom:16px">Quem entra no site pela primeira vez aparece aqui como pedido. Escolha o que cada pessoa pode fazer em cada área: <b>Ver</b> é olhar e compartilhar as imagens; <b>Editar</b> é também mudar a escala e pôr ou tirar pessoas. Eventos e esta tela são só dos administradores.</p>
+<h2 id="uph">Pedidos de acesso</h2><div class="uz" id="uped"></div>
+<h2>Com acesso</h2><div class="uz" id="ulib"></div>
+<div id="urec"></div>
+</section>
 </main></div>
 
 <style>
@@ -314,7 +357,7 @@ label,.lb{font-weight:600;font-size:14px;display:block}label>input:not([type=che
 <label class="ck w"><input id="p-ativo" type="checkbox">Participante ativo</label>
 <p id="p-msg" class="msg e w" role="alert" hidden></p>
 <div class="ac w"><button id="p-del" class="bad" type="button">Excluir</button><button class="fe" type="button">Fechar</button><button class="pri" type="submit">Salvar</button></div>
-<div id="p-mais" class="w lk"><span class="lb">Horários fixos</span><div id="p-res"></div><div class="ac"><button id="p-cop" type="button">Copiar horários</button><a id="p-wa" class="bt" target="_blank" rel="noopener">Abrir no WhatsApp</a></div>
+<div id="p-mais" class="w lk livre"><span class="lb">Horários fixos</span><div id="p-res"></div><div class="ac"><button id="p-cop" type="button">Copiar horários</button><a id="p-wa" class="bt" target="_blank" rel="noopener">Abrir no WhatsApp</a></div>
 <label>Cadastro repetido? Unir com<select id="p-un"></select></label><button id="p-unir" type="button">Unir cadastros</button></div>
 </form></dialog>
 
@@ -373,7 +416,8 @@ label,.lb{font-weight:600;font-size:14px;display:block}label>input:not([type=che
 </form></dialog>
 <div id="toast" role="status" hidden><span id="tm"></span><button id="tu" type="button">Desfazer</button></div>
 
-<script src="db-local.js"></script>
+<script src="firebase-config.js"></script>
+<script src="nuvem.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),on=(i,e,f)=>$(i).addEventListener(e,f);
@@ -409,11 +453,44 @@ function ocor(s){
 }
 function toast(m,f){$("tm").textContent=m;desfaz=f||null;$("tu").hidden=!f;$("toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,f?9000:3500)}
 function msg(id,m,c="e"){const e=$(id);e.textContent=m||"";e.hidden=!m;e.className="msg w "+c}
-const ref=(c,i)=>db.doc(c+"/"+i),limpo=({id,data:dt,tipo,...r})=>dt===undefined?r:{...r,data:dt};
+/* acesso de quem entrou, por área: 0 = sem acesso, 1 = ver (e compartilhar imagens), 2 = editar.
+   Administradores veem e editam tudo e são os únicos que mexem em Eventos e Usuários.
+   As regras do banco (firestore.rules) aplicam o mesmo; aqui é só para a tela mostrar o que a pessoa pode fazer. */
+let PF={adm:false,dono:false,areas:{car:0,limp:0,des:0}},EU=null,U=[],DONO="",uIni=null;
+const AREA={reservas:"car",participantes:"car",equipamentos:"car",datas:"car",grupos:"limp",limpeza:"limp",publicadores:"des",designacoes:"des",eventos:"adm",usuarios:"adm"};
+const veA=a=>a==="adm"?PF.adm:PF.adm||PF.areas[a]>=1,edA=a=>a==="adm"?PF.adm:PF.adm||PF.areas[a]>=2;
+const veEv=()=>PF.adm||veA("limp")||veA("des");
+const leCol=c=>c==="limpeza"?veA("limp")||veA("des"):c==="eventos"?PF.adm||["car","limp","des"].some(veA):veA(AREA[c]);
+const semPerm=()=>{toast("Você só pode ver esta parte");return Promise.reject(new Error("sem permissão"))};
+const ref=(c,i)=>edA(AREA[c])?db.doc(c+"/"+i):{set:semPerm,delete:semPerm};
+const limpo=({id,data:dt,tipo,...r})=>dt===undefined?r:{...r,data:dt};
 async function copia(t,m){try{await navigator.clipboard.writeText(t);toast(m)}catch{toast("O navegador não deixou copiar")}}
+// no celular o menu é uma grade: uma coluna estreita para cada atalho e uma larga para cada área visível
+function gradeNav(){const n=document.querySelector("nav");if(!n)return;
+  const cs=[...n.children].filter(x=>getComputedStyle(x).display!=="none");
+  n.style.setProperty("--gc",cs.map(x=>x.classList.contains("grp")?"minmax(0,1fr)":"48px").join(" "))}
+function aplicaPF(){const r=document.documentElement.classList;
+  for(const a of ["car","limp","des"]){r.toggle("sem-"+a,!veA(a));r.toggle("ro-"+a,!edA(a))}
+  r.toggle("nadm",!PF.adm);r.toggle("sem-ev",!veEv());gradeNav()}
+aplicaPF();
+// janelas de edição abrem só para leitura quando a pessoa não pode editar aquela área
+const DLA={dr:"car",dp:"car",de:"car",dg:"limp",dc:"limp",dv:"adm",db:"des"};
+{const sm=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){
+  const a=DLA[this.id],ro=!!a&&!edA(a),f=this.querySelector("form");this.classList.toggle("ro",ro);
+  if(ro&&f){for(const x of f.querySelectorAll("input,select,textarea"))x.disabled=true;
+    if(!f.querySelector(".rotag"))f.prepend(Object.assign(document.createElement("p"),{className:"rotag",textContent:"Você só pode ver. Para mudar algo, fale com o responsável."}))}
+  return sm.call(this)}}
+// cliques que mudariam algo direto na tela (sem abrir janela)
+document.addEventListener("click",e=>{const t=e.target;
+  const car=!edA("car")&&(t.closest("#agenda .col")&&!t.closest("[data-o]")||t.closest("#livres [data-l]"));
+  const des=!edA("des")&&t.closest("#pquad td[data-fq],#psm [data-sm]");
+  if(car||des){e.preventDefault();e.stopPropagation();if(des)toast("Você só pode ver esta parte")}},true);
 
 function tela(){
-  const v=["inicio","agenda","participantes","resumo","limpeza","eventos","grupos","designacoes","publicadores"].find(x=>"#"+x===location.hash)||"inicio";
+  const TA={agenda:"car",participantes:"car",resumo:"car",limpeza:"limp",grupos:"limp",designacoes:"des",publicadores:"des",usuarios:"adm"};
+  let v=["inicio","agenda","participantes","resumo","limpeza","eventos","grupos","designacoes","publicadores","usuarios"].find(x=>"#"+x===location.hash)||"inicio";
+  if(TA[v]&&!veA(TA[v])||v==="eventos"&&!veEv())v="inicio";
+  if(v==="usuarios")usuarios();
   for(const a of document.querySelectorAll("nav a")){const s=a.hash.slice(1);$("t-"+s).hidden=s!==v;s===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")}
   // os menus só abrem quando a pessoa clica; voltar ao início fecha todos
   if(v==="inicio"){for(const b of document.querySelectorAll(".gh"))b.setAttribute("aria-expanded","false");inicio()}
@@ -457,7 +534,7 @@ function resumo(){
   const usa=(e,k,i)=>S.reservas.some(r=>r.equip===e.id&&r.dia===k&&tocados(r).includes(i)),nl=e=>PER.reduce((s,p,i)=>s+DIAS.slice(0,6).filter((d,k)=>!usa(e,k,i)).length,0);
   $("livres").innerHTML=eqs().map(e=>`<div class="cx" data-ord="${esc(e.id)}" style="--k:${cor(e.id)}"><h3>${GRIP}<i></i>${esc(e.nome)}</h3><p class="soft">${nl(e)} de 18 períodos livres</p><table class="mt" style="--k:${cor(e.id)}"><thead><tr><th></th>${DIAS.slice(0,6).map(d=>`<th>${d.slice(0,3)}</th>`).join("")}</tr></thead><tbody>${PER.map((p,i)=>`<tr><th>${p}</th>${DIAS.slice(0,6).map((d,k)=>`<td>${S.reservas.some(r=>r.equip===e.id&&r.dia===k&&tocados(r).includes(i))?"<span>Uso</span>":`<button type="button" data-l="${k},${i},${esc(e.id)}" aria-label="Reservar ${esc(e.nome)}, ${d}, ${p}">Livre</button>`}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`).join("");
 }
-function tudo(){if(!pronto())return;agenda();pessoas();resumo();limp();desig();pubs();inicio();if($("dr").open)chips()}
+function tudo(){if(!pronto())return;agenda();pessoas();resumo();limp();desig();pubs();usuarios();inicio();if($("dr").open)chips()}
 
 /* tema claro ou escuro: começa seguindo o aparelho; a escolha fica salva neste aparelho */
 const SOL="M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M12 7.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9z",LUA="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z";
@@ -475,7 +552,7 @@ const ordena=(box,ids)=>{if(!box||!Array.isArray(ids))return;const m=new Map([..
   const nav=document.querySelector("nav");
   document.querySelectorAll(".grp").forEach((g,i)=>{g.dataset.ord=["carrinhos","limpeza","designacoes"][i];g.querySelector(".gh").insertAdjacentHTML("beforeend",GRIP)});
   for(const a of nav.querySelectorAll(".sub a")){a.dataset.ord=a.hash.slice(1);a.insertAdjacentHTML("beforeend",GRIP)}
-  ordena(nav,ORD.menu);for(const s of nav.querySelectorAll(".sub"))ordena(s,ORD["sub-"+s.closest(".grp").dataset.ord]);nav.append(nav.querySelector(".evt"));
+  ordena(nav,ORD.menu);for(const s of nav.querySelectorAll(".sub"))ordena(s,ORD["sub-"+s.closest(".grp").dataset.ord]);nav.append(nav.querySelector(".evt"),nav.querySelector(".usr"));gradeNav();
   document.querySelectorAll(".dash>article").forEach((a,i)=>{a.dataset.ord=["car","limp","des","at"][i];(a.querySelector("header")||a).insertAdjacentHTML("afterbegin",GRIP)});
   ordena(document.querySelector(".dash"),ORD.inicio);
   // cada bloco do Início ocupa só a altura que precisa, sem deixar buraco embaixo do vizinho
@@ -509,7 +586,7 @@ document.addEventListener("click",e=>{if(e.target.closest(".grip")){e.preventDef
 function inicio(){
   if(!pronto())return;
   const hj=new Date(),dh=iso(hj),cm=ym(hj),nm=ymAdd(cm,1),at=[];
-  const vai=(t,href,sub,k,dt)=>at.push(`<a href="${href}" ${dt||""} ${k?`style="--k:${k}"`:""}><span>${esc(t)}${sub?`<small>${esc(sub)}</small>`:""}</span></a>`);
+  let ar="";const vai=(t,href,sub,k,dt)=>(!ar||edA(ar))&&at.push(`<a href="${href}" ${dt||""} ${k?`style="--k:${k}"`:""}><span>${esc(t)}${sub?`<small>${esc(sub)}</small>`:""}</span></a>`);
   const hr=hj.getHours(),agora=hr*60+hj.getMinutes();
   $("isau").textContent=hr<5?"Boa noite":hr<12?"Bom dia":hr<18?"Boa tarde":"Boa noite";
   $("idata").textContent=hj.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase());
@@ -518,7 +595,8 @@ function inicio(){
     return `<h3>${t} · ${DC[idx(d)]} ${br(dt)}</h3>`+(l.map(o=>{const hoje=dt===dh,ja=hoje&&min(o.fim)<=agora,ag=hoje&&!ja&&min(o.ini)<=agora;
       return `<div class="dl${ja?" pas":""}" style="--k:${cor(o.equip)}"><i></i><span>${esc(h(o.ini))} – ${esc(h(o.fim))}${ag?'<br><span class="agr">agora</span>':""}</span><span>${esc(nomes(o))}<small>${esc(nEq(o.equip))}${o.tipo==="data"?", só nesta data":""}</small></span></div>`}).join("")||'<p class="soft">Ninguém no carrinho.</p>')};
   $("icar").innerHTML=bloco("Hoje",hj)+bloco("Amanhã",mais(hj,1));
-  // limpeza: esta semana, próxima e próximo evento
+  // limpeza: esta semana e a próxima
+  ar="limp";
   if(tem.grupos&&tem.eventos&&tem.limpeza){
     const gs=grs(),c=cfgL();
     if(!gs.length){$("ilimp").innerHTML='<p class="soft">Nenhum grupo cadastrado.</p>';vai("Cadastre os grupos de limpeza","#grupos")}
@@ -531,6 +609,7 @@ function inicio(){
     }
   }
   // designações: próxima reunião
+  ar="des";
   if(tem.publicadores&&tem.designacoes&&tem.eventos&&tem.limpeza){
     let pr=null;
     for(const m of [cm,nm]){const doc=S.designacoes.find(x=>x.id===m),d=diasDe(m,doc).find(x=>x.data>=dh);if(d){pr={m,doc,...d};break}}
@@ -551,15 +630,58 @@ function inicio(){
     if(S.publicadores.length&&pf.length)vai(`Poucos publicadores para ${ej(pf.map(f=>FN[f][0].toLowerCase()))}`,"#publicadores",`Menos de 3 pessoas em ${ymN(nm)}`);
   }
   // carrinhos: avisos
+  ar="car";
   const ati=pess().filter(p=>p.ativo!==false),sh=ati.filter(p=>!dela(p.id).length),ob=ati.filter(p=>String(p.obs||"").trim());
   const mostra=l=>{const n=l.map(p=>p.nome);return n.length>6?n.slice(0,6).join(", ")+` e mais ${n.length-6}`:ej(n)};
   if(sh.length)vai(`${sh.length} ${sh.length===1?"participante sem horário":"participantes sem horário"} nos carrinhos`,"#participantes",mostra(sh),"",'data-f="s"');
   if(ob.length)vai(`${ob.length} ${ob.length===1?"participante com algo a conferir":"participantes com algo a conferir"}`,"#participantes",mostra(ob),"",'data-f="a"');
   const rv=[...S.reservas,...S.datas.filter(x=>!x.cancel&&x.data>=dh)].filter(r=>String(r.revisar||"").trim()).sort(por);
   for(const r of rv)vai(`Revisar: ${r.data?br(r.data):DIAS[r.dia]}, ${h(r.ini)} às ${h(r.fim)}, ${nEq(r.equip)}`,"#agenda",r.revisar,"#f59e0b");
+  // administrador: quem entrou e está esperando liberação aparece primeiro
+  ar="";const pa=at.length;for(const u of pedidos())vai(`Pedido de acesso: ${u.nome||u.email}`,"#usuarios",`${u.email}${u.criadoEm?`, entrou ${quando(u.criadoEm)}`:""}. Toque para liberar.`,"#dc2626");
+  at.unshift(...at.splice(pa));
   $("iat").innerHTML=at.join("")||'<p class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Nada pendente. Tudo em dia.</p>';
 }
 on("ides","click",e=>{const b=e.target.closest("[data-dw]");if(b)abreW(b.dataset.dw,"des")});
+
+/* usuários (só administradores) */
+const ARS=[["car","Carrinhos"],["limp","Limpeza"],["des","Designações"]];
+const temAc=u=>u.id===DONO||!!u.adm||ARS.some(([a])=>(+u.areas?.[a]||0)>0);
+const pedidos=()=>PF.adm?U.filter(u=>!temAc(u)&&!u.recusado).sort((a,b)=>(b.criadoEm||0)-(a.criadoEm||0)):[];
+const quando=t=>{const d=new Date(t),hj=iso(new Date()),o=iso(mais(new Date(),-1)),k=iso(d),hr=`${p2(d.getHours())}:${p2(d.getMinutes())}`;return (k===hj?"hoje":k===o?"ontem":"em "+br(k)+(d.getFullYear()!==new Date().getFullYear()?"/"+d.getFullYear():""))+" às "+hr};
+function avisoU(){const n=pedidos().length;$("unb").textContent=n;$("unb").hidden=!n}
+function usuarios(){
+  avisoU();if(!PF.adm)return;
+  const ini=u=>esc(String(u.nome||u.email||"?").split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase());
+  const card=(u,tipo)=>{const eu=u.id===EU?.uid,dn=u.id===DONO,ad=dn||u.adm,ar=u.areas||{};
+    const tg=dn?"Responsável":ad?"Administrador":tipo==="p"?"Pedido":tipo==="r"?"Recusado":"";
+    const sg=(a,n,t)=>`<button type="button" data-a="${a}" data-n="${n}" aria-pressed="${(+ar[a]||0)===n}">${t}</button>`;
+    const ctl=dn?`<span class="soft">O responsável sempre vê e edita tudo.</span>`
+      :eu?`<span class="soft">Este é você. Outro administrador pode mudar o seu acesso.</span>`
+      :tipo==="r"?`<button type="button" data-vol>Voltar para os pedidos</button><button type="button" class="bad" data-apaga>Apagar</button>`
+      :(ad?`<span class="soft">Administrador vê e edita tudo, cuida dos eventos e dos usuários.</span>`:ARS.map(([a,t])=>`<span><em>${t}</em><span class="seg" role="group" aria-label="${t}">${sg(a,0,"Nada")}${sg(a,1,"Ver")}${sg(a,2,"Editar")}</span></span>`).join(""))
+        +`<span><em>Administrador</em><span class="seg" role="group" aria-label="Administrador"><button type="button" data-adm="0" aria-pressed="${!ad}">Não</button><button type="button" data-adm="1" aria-pressed="${!!ad}">Sim</button></span></span>`
+        +(tipo==="p"?`<button type="button" class="bad" data-rec>Recusar</button>`:`<button type="button" class="bad" data-rec>Tirar acesso</button>`);
+    return `<div class="uc${tipo==="p"?" nv":""}" data-u="${esc(u.id)}">${u.foto?`<img src="${esc(u.foto)}" alt="" referrerpolicy="no-referrer">`:`<span class="av">${ini(u)}</span>`}
+      <span><b>${esc(u.nome||u.email)}</b><small>${esc(u.email||"")}</small><small>${u.criadoEm?`Entrou pela primeira vez ${quando(u.criadoEm)}`:""}${u.ultimo&&tipo!=="p"?` · último acesso ${quando(u.ultimo)}`:""}</small></span>
+      ${tg?`<span class="tg${tipo==="p"?" n":""}">${tg}</span>`:"<span></span>"}<div class="ua">${ctl}</div></div>`};
+  const pe=pedidos(),li=U.filter(temAc).sort((a,b)=>(b.id===DONO)-(a.id===DONO)||norm(a.nome).localeCompare(norm(b.nome))),re=U.filter(u=>!temAc(u)&&u.recusado);
+  $("uped").innerHTML=pe.map(u=>card(u,"p")).join("")||'<p class="soft">Nenhum pedido esperando.</p>';
+  $("ulib").innerHTML=li.map(u=>card(u,"l")).join("")||'<p class="soft">Ninguém ainda.</p>';
+  $("urec").innerHTML=re.length?`<h2>Recusados</h2><p class="soft" style="margin-bottom:10px">Não veem nada. Apagar faz a pessoa virar pedido de novo se entrar outra vez.</p><div class="uz">${re.map(u=>card(u,"r")).join("")}</div>`:"";
+}
+const salvaU=async(u,mud,m)=>{const {id,...r}=u;try{await ref("usuarios",id).set({...r,...mud});toast(m)}catch{toast("Não consegui salvar. Tente de novo.")}};
+on("t-usuarios","click",async e=>{const c=e.target.closest("[data-u]"),b=e.target.closest("button");if(!c||!b)return;
+  const u=U.find(x=>x.id===c.dataset.u);if(!u)return;const nm=u.nome||u.email;
+  if(b.dataset.a){const ar={car:0,limp:0,des:0,...u.areas,[b.dataset.a]:+b.dataset.n},alg=ARS.some(([a])=>ar[a]>0);
+    return salvaU(u,{areas:ar,recusado:false},alg?`${nm}: ${ARS.find(x=>x[0]===b.dataset.a)[1].toLowerCase()} ${["sem acesso","só ver","pode editar"][+b.dataset.n]}`:`${nm} ficou sem nenhuma área: voltou para os pedidos`)}
+  if(b.dataset.adm){const s=b.dataset.adm==="1";if(s===!!u.adm)return;
+    if(s&&!confirm(`Tornar ${nm} administrador? Vai poder ver e editar tudo, cadastrar eventos e liberar outras pessoas.`))return;
+    return salvaU(u,{adm:s,recusado:false},s?`${nm} agora é administrador`:`${nm} deixou de ser administrador`)}
+  if("rec" in b.dataset){if(!confirm(temAc(u)?`Tirar todo o acesso de ${nm}?`:`Recusar o pedido de ${nm}?`))return;
+    return salvaU(u,{areas:{car:0,limp:0,des:0},adm:false,recusado:true},temAc(u)?`${nm} ficou sem acesso`:`Pedido de ${nm} recusado`)}
+  if("vol" in b.dataset)return salvaU(u,{recusado:false},`${nm} voltou para os pedidos`);
+  if("apaga" in b.dataset){if(!confirm(`Apagar ${nm} da lista?`))return;try{await ref("usuarios",u.id).delete();toast(`${nm} apagado`)}catch{toast("Não consegui apagar")}}});
 on("ilimp","click",e=>{const b=e.target.closest("[data-lw]");if(b)abreW(b.dataset.lw)});
 on("t-inicio","click",e=>{const a=e.target.closest("a");if(!a)return;
   if(a.dataset.m){dmes=a.dataset.m;dok="";desig()}
@@ -1163,18 +1285,58 @@ hot?.snapshot?.(()=>({sem:iso(sem),modo,fora:[...fora],q:$("busca").value,s:$("f
 function inicia(s){if(s?.sem){sem=de(s.sem);modo=s.modo;fora=new Set(s.fora);$("busca").value=s.q;$("fsit").value=s.s;volta=s}tela();tudo()}
 hot?.ready?hot.ready(inicia):inicia(hot?.data);
 
-(async()=>{
-  const falha=()=>{if(pronto())return;$("aviso").textContent="Não consegui carregar os dados deste navegador. Recarregue a página. Se continuar, restaure um backup.";$("aviso").hidden=false;$("agenda").textContent=""};
-  const t=setTimeout(falha,10000);
+// carrega só as coleções que a pessoa pode ver
+async function carrega(fonte){
+  const falha=()=>{if(pronto())return;$("aviso").textContent="Não consegui carregar os dados. Confira a internet e recarregue a página.";$("aviso").hidden=false;$("agenda").textContent=""};
+  const t=setTimeout(falha,15000);
   try{
-    db=await window.claude?.use("db");if(!db)throw 0;
+    db=await fonte.use("db");if(!db)throw 0;
     for(const c of Object.keys(S)){
+      if(!leCol(c)){S[c]=[];tem[c]=1;continue}
       const q=db.collection(c).limit(1000);
       const poe=s=>{S[c]=s.docs.map(d=>({...d.data(),id:d.id}));tem[c]=1;if(pronto()){clearTimeout(t);$("aviso").hidden=true;tudo();const v=volta;volta=null;if(v?.r)abreR(v.r);if(v?.p)abreP(v.p);if(v?.e)abreE(v.e)}};
       q.onSnapshot(s=>{if(!s.docs.length&&s.metadata?.fromCache)q.get().then(g=>{if(!g.metadata?.fromCache)poe(g)}).catch(()=>{});else poe(s)},falha);
     }
+    if(pronto()){clearTimeout(t);tudo()}
+    if(PF.adm){
+      Promise.resolve(db.doc("config/dono").get?.()).then(d=>{DONO=d?.exists?d.data().uid:"";usuarios()}).catch(()=>{});
+      // pedidos de acesso: aviso na tela do administrador quando alguém novo entra
+      db.collection("usuarios").limit(1000).onSnapshot(s=>{U=s.docs.map(d=>({...d.data(),id:d.id}));
+        const ids=pedidos().map(u=>u.id);
+        if(uIni){const nv=pedidos().filter(u=>!uIni.has(u.id));if(nv.length)toast(nv.length===1?`${nv[0].nome||nv[0].email} pediu acesso ao Arranjos`:`${nv.length} pessoas pediram acesso`)}
+        uIni=new Set(ids);usuarios();if(pronto())inicio()},()=>{});
+    }
   }catch{clearTimeout(t);falha()}
-})();
+}
+
+// visualização local (localhost com banco de teste): sem login; o perfil de teste fica em "arranjo-preview-perfil"
+if(window.claude?.use&&!/[?&]nuvem\b/.test(location.search)){
+  PF={adm:true,dono:true,areas:{car:2,limp:2,des:2}};
+  try{const p=JSON.parse(localStorage.getItem("arranjo-preview-perfil"));if(p)PF={adm:!!p.adm,dono:false,areas:{car:0,limp:0,des:0,...p.areas}}}catch{}
+  aplicaPF();tela();carrega(window.claude);
+}else{
+  // site de verdade: entra com Google pelo Firebase
+  let pf0="";
+  const L=$("login"),mostra=(txt,{ent,dono,sai,erro}={})=>{L.hidden=false;$("lmsg").textContent=txt;$("lmsg").className=erro?"le":"";$("lent").hidden=!ent;$("ldono").hidden=!dono;$("lsai").hidden=!sai};
+  const nomeDe=u=>u?.displayName?.split(" ")[0]||u?.email||"";
+  const erroTx=e=>/configura/.test(e?.message)?"Falta configurar o Firebase neste site.":e?.code==="permission-denied"?"O banco recusou o acesso. Confira se as regras foram publicadas no Firebase.":e?.code==="auth/unauthorized-domain"?"Este endereço não está autorizado no Firebase (Authentication > Configurações > Domínios autorizados).":"Não consegui conectar. Confira a internet e tente de novo.";
+  NUVEM.iniciar(st=>{
+    if(pf0&&(st.fase!=="ok"||JSON.stringify(st.perfil)!==pf0))return location.reload();   // saiu ou o acesso mudou
+    if(st.fase==="carregando")return mostra("Carregando…");
+    if(st.fase==="saiu")return mostra("Entre com a sua conta Google para ver as escalas.",{ent:1});
+    if(st.fase==="primeiro")return mostra(`Olá, ${nomeDe(st.user)}. O sistema ainda não tem um responsável. Se é você quem cuida do Arranjos, toque abaixo para assumir como administrador.`,{dono:1,sai:1});
+    if(st.fase==="sem-acesso")return mostra(st.recusado?`Olá, ${nomeDe(st.user)}. Seu acesso não foi liberado. Fale com o responsável.`:`Olá, ${nomeDe(st.user)}. Seu pedido de acesso foi enviado ao responsável. Quando o acesso for liberado, esta tela abre sozinha.`,{sai:1});
+    if(st.fase==="erro")return mostra(erroTx(st.erro),{ent:!st.user,sai:!!st.user,erro:1});
+    pf0=JSON.stringify(st.perfil);PF=st.perfil;EU=st.user;L.hidden=true;
+    $("sair").hidden=false;$("snome").textContent=st.user.displayName||st.user.email;$("sair").title="Sair ("+st.user.email+")";
+    if(st.user.photoURL){$("sfoto").src=st.user.photoURL;$("sfoto").hidden=false}
+    aplicaPF();tela();carrega({use:async()=>NUVEM.db});
+  });
+  on("lent","click",()=>NUVEM.entrar().catch(e=>mostra(erroTx(e),{ent:1,erro:1})));
+  on("ldono","click",async()=>{$("ldono").disabled=true;try{await NUVEM.virarDono()}catch(e){mostra(e?.code==="permission-denied"?"Outra pessoa já assumiu como responsável. Recarregue a página.":erroTx(e),{sai:1,erro:1})}finally{$("ldono").disabled=false}});
+  on("lsai","click",()=>NUVEM.sair());
+  on("sair","click",()=>{if(confirm("Sair da sua conta neste aparelho?"))NUVEM.sair()});
+}
 }
 </script>
 </body>

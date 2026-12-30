@@ -7,6 +7,23 @@ O número segue o padrão `MAIOR.MENOR.CORREÇÃO`:
 - **MENOR** sobe quando entra uma tela ou função nova.
 - **CORREÇÃO** sobe quando só se corrige algo que já existia.
 
+## 2.0.0 (30/12/2026)
+
+### Mudou (importante)
+- **Os dados agora ficam na nuvem (Firebase), não mais no navegador.** Todos que entram veem as mesmas informações, em qualquer aparelho, e o que um muda aparece na hora para os outros. Não precisa mais passar backup do computador para o celular. Os dados antigos do navegador foram levados para a nuvem com Backup › Restaurar.
+
+### Novo
+- **Entrar com Google:** o site abre com uma tela de entrada. Quem entra pela primeira vez vira um pedido de acesso e vê só um aviso até ser liberado. O primeiro a entrar assume como responsável (administrador principal).
+- **Usuários (só administradores):** para cada pessoa e cada área (Carrinhos, Limpeza, Designações) dá para escolher Nada, Ver ou Editar. "Ver" é olhar e compartilhar as imagens; "Editar" é também mudar a escala e pôr ou tirar pessoas. Dá também para tornar alguém administrador, recusar um pedido ou tirar o acesso.
+- **Aviso de pedido de acesso:** quando alguém novo entra, o administrador vê uma bolinha vermelha no menu Usuários, um aviso no Início e uma mensagem na hora, se estiver com o site aberto.
+- **Botão da conta:** no pé da barra lateral, com a foto e o nome de quem entrou; serve para sair.
+
+### Como fica para cada pessoa
+- As áreas sem acesso somem do menu e do Início.
+- Nas áreas só para ver, os botões de criar e mudar somem e as janelas abrem só para leitura.
+- Eventos, Usuários e Backup ficam só com os administradores.
+- O banco também bloqueia (regras em `firestore.rules`), então ninguém consegue ver ou mudar o que não foi liberado, nem mexendo no código da página.
+
 ## 1.7.3 (29/12/2026)
 
 ### Mudou

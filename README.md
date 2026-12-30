@@ -9,14 +9,17 @@ Página única para organizar três escalas:
 
 ## Onde ficam os dados
 
-Os dados ficam **só no navegador** de quem usa (localStorage). Nada é enviado para servidor.
-Cada aparelho tem os seus dados. Para passar de um para outro, ou guardar uma cópia, use **Backup › Baixar backup** e depois **Backup › Restaurar backup** no outro aparelho.
+Os dados ficam no **Firebase** (Firestore), no projeto do responsável. Para usar, a pessoa entra com a conta Google; quem entra pela primeira vez vira um pedido de acesso, e um administrador libera cada área (Carrinhos, Limpeza, Designações) para **ver** ou **editar** na tela **Usuários**.
 
-Os arquivos de backup têm nomes de pessoas: não coloque no repositório.
+- `firebase-config.js`: configuração pública do projeto (não é segredo).
+- `firestore.rules`: regras de acesso. Ao mudar, cole o texto em Console do Firebase › Firestore › Regras › Publicar.
+- `nuvem.js`: login e ligação com o banco.
+
+O botão **Backup** (só administradores) baixa uma cópia de tudo em JSON e restaura de um arquivo. Os arquivos de backup têm nomes de pessoas: não coloque no repositório.
 
 ## Rodar localmente
 
-Abra o `index.html` no navegador, ou sirva a pasta com qualquer servidor estático, por exemplo:
+Sirva a pasta com qualquer servidor estático (o login com Google não funciona abrindo o arquivo direto), por exemplo:
 
 ```
 npx serve .

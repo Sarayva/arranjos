@@ -1,0 +1,67 @@
+rules_version = '2';
+// Regras de acesso do Arranjos. Cole este texto em:
+// Console do Firebase > Firestore Database > Regras > Publicar.
+//
+// Cada pessoa tem, por área, 0 = sem acesso, 1 = ver, 2 = editar:
+//   car  = Carrinhos   (reservas, participantes, equipamentos, datas)
+//   limp = Limpeza     (grupos, limpeza)
+//   des  = Designações (publicadores, designacoes)
+// Administradores veem e editam tudo, cuidam dos Eventos e dos Usuários.
+// O responsável (config/dono) é sempre administrador.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function logado() { return request.auth != null; }
+    function caminhoEu() { return /databases/$(database)/documents/usuarios/$(request.auth.uid); }
+    function caminhoDono() { return /databases/$(database)/documents/config/dono; }
+    function dono() { return logado() && exists(caminhoDono()) && get(caminhoDono()).data.uid == request.auth.uid; }
+    function eu() { return get(caminhoEu()).data; }
+    function cadastrado() { return logado() && exists(caminhoEu()); }
+    function adm() { return dono() || (cadastrado() && eu().get('adm', false) == true); }
+    function nivel(a) { return cadastrado() ? eu().get('areas', {}).get(a, 0) : 0; }
+    function ve(a) { return adm() || nivel(a) >= 1; }
+    function edita(a) { return adm() || nivel(a) >= 2; }
+
+    // Carrinhos
+    match /reservas/{id}     { allow read: if ve('car');  allow write: if edita('car'); }
+    match /participantes/{id}{ allow read: if ve('car');  allow write: if edita('car'); }
+    match /equipamentos/{id} { allow read: if ve('car');  allow write: if edita('car'); }
+    match /datas/{id}        { allow read: if ve('car');  allow write: if edita('car'); }
+
+    // Limpeza (os dias de reunião em limpeza/config também servem às designações)
+    match /grupos/{id}       { allow read: if ve('limp'); allow write: if edita('limp'); }
+    match /limpeza/{id}      { allow read: if ve('limp') || ve('des'); allow write: if edita('limp'); }
+
+    // Designações
+    match /publicadores/{id} { allow read: if ve('des');  allow write: if edita('des'); }
+    match /designacoes/{id}  { allow read: if ve('des');  allow write: if edita('des'); }
+
+    // Eventos: todos com alguma área veem; só administradores mexem
+    match /eventos/{id} {
+      allow read: if adm() || nivel('car') >= 1 || nivel('limp') >= 1 || nivel('des') >= 1;
+      allow write: if adm();
+    }
+
+    // Responsável: criado uma única vez, pelo primeiro que entrar
+    match /config/dono {
+      allow read: if logado();
+      allow create: if logado() && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.email == request.auth.token.email;
+      allow update, delete: if false;
+    }
+
+    // Usuários: cada um cria o próprio cadastro (vira pedido de acesso, sem nenhuma área);
+    // só administradores liberam áreas, dão administração ou removem.
+    match /usuarios/{uid} {
+      allow read: if adm() || (logado() && request.auth.uid == uid);
+      allow create: if logado() && request.auth.uid == uid
+                    && request.resource.data.keys().hasOnly(['nome', 'email', 'foto', 'criadoEm', 'ultimo'])
+                    && request.resource.data.email == request.auth.token.email;
+      allow update: if adm()
+                    || (logado() && request.auth.uid == uid
+                        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ultimo', 'nome', 'foto']));
+      allow delete: if adm();
+    }
+
+    match /{outro=**} { allow read, write: if false; }
+  }
+}
