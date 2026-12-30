@@ -7,6 +7,18 @@ O número segue o padrão `MAIOR.MENOR.CORREÇÃO`:
 - **MENOR** sobe quando entra uma tela ou função nova.
 - **CORREÇÃO** sobe quando só se corrige algo que já existia.
 
+## 2.3.2 (30/12/2026)
+
+### Mudou
+
+- Só o administrador monta ou refaz a escala de designações. Quem tem "Editar" continua podendo trocar designações no quadro.
+- A imagem e o PDF do mês saem com o nome do mês e do ano, por exemplo "Designações jan 27".
+- Celular: Designações tem um botão só, "Compartilhar mês", que abre o menu de compartilhar (WhatsApp e outros). O botão "Copiar imagem do mês" fica só no computador.
+
+### Corrigido
+
+- Botões de Designações: o texto "do mês" não fica mais separado do resto do nome, e no celular "Montar de novo" ocupa a linha toda.
+
 ## 2.3.1 (30/12/2026)
 
 ### Corrigido

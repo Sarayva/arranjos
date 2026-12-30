@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1f1f23">
-<meta name="version" content="2.3.1">
+<meta name="version" content="2.3.2">
 <meta name="claude:search" content="Sistema de agenda semanal para reservar carrinhos e display, com cadastro de participantes, equipamentos e resumo de participação. A pessoa navega pelas semanas, reserva escolhendo participantes da lista, muda uma data só e recebe aviso de conflito. Visual limpo com menu lateral e calendário por horário, parecido com o Google Agenda.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -45,7 +45,8 @@ nav .ini{color:#fff;font-weight:700;margin-bottom:6px}nav .evt{margin:6px 0 0}
 main{padding:24px clamp(16px,2.5vw,36px) 90px}
 .top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}.top h1{margin-right:auto}
 @media(max-width:860px){.app{display:block}aside{padding:14px 12px 8px}aside>b{padding:0 6px 8px}nav{grid-template-columns:repeat(var(--ng),minmax(0,1fr));gap:6px;position:static}.grp{display:contents}.gh{grid-row:1;justify-content:center;border:1px solid #ffffff30;min-height:40px;padding:6px 4px;font-size:14px;gap:6px}.gh svg:first-child{width:16px;height:16px}.gh[aria-expanded=true]{background:#ffffff24}.gh .chev{display:none}.sub{grid-row:2;grid-column:1/-1;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:0}nav a{flex-direction:column;gap:3px;padding:7px 2px;font-size:13px}nav .lg{display:none}nav .ct{display:inline}main{padding-top:18px}h1{font-size:28px}}
-@media(max-width:600px){#org span,#bk span{display:none}.mb>h1{flex:1 1 100%}.mb>button{flex:1 1 calc(50% - 6px);padding-inline:8px}.mb>.pri{flex-basis:100%}.mb .dm{display:none}}
+.cel{display:none}@media(max-width:860px){.pc{display:none}.cel{display:inline}#dcop{display:none!important}}
+@media(max-width:600px){#org span,#bk span{display:none}.tbd>h1{flex:1 1 100%}.tbd>button{flex:1 1 calc(50% - 6px);padding-inline:8px}.tbd>.pri{flex:1 1 100%}.tbd .dm{display:none}}
 @media(max-width:480px){nav{--ic:42px;gap:5px}.gh{font-size:13px;padding:6px 2px;gap:4px;letter-spacing:-.2px}}
 #aviso{color:var(--bad);font-weight:600;margin-bottom:14px}
 .bk{margin-top:22px;width:100%;justify-content:flex-start;gap:12px;background:none;border:0;border-radius:8px;color:#a1a1aa;font-weight:500;font-size:14px;min-height:38px;padding:6px 12px}.bk:hover{background:#ffffff14;color:#fff}
@@ -61,7 +62,7 @@ nav .grip{color:#d4d4d8}.sub a .grip,.gh .grip{margin-left:auto}.org .grip{displ
 @media(max-width:860px){aside{position:relative;height:auto;overflow:visible;display:block}.acoes{position:absolute;top:8px;right:12px;display:flex;gap:6px;margin:0;padding:0;border:0}.bk{width:auto;margin:0;min-height:36px;padding:4px 12px;font-size:13px;gap:6px;border:1px solid #ffffff30;color:#d4d4d8}.bk svg{width:16px;height:16px}.grip{width:22px;height:22px}.grip svg{width:15px;height:15px}}
 .kk{display:grid;gap:12px}.kk hr{width:100%;border:0;border-top:1px solid var(--line);margin:6px 0}
 /* acesso: cada pessoa vê só as áreas liberadas */
-.sem-car [data-ar=car],.sem-car .a-car,.sem-limp [data-ar=limp],.sem-limp .a-limp,.sem-des [data-ar=des],.sem-des .a-des,.sem-ev nav .evt,.nadm nav .usr,.nadm #bk,.nadm .a-at{display:none!important}
+.sem-car [data-ar=car],.sem-car .a-car,.sem-limp [data-ar=limp],.sem-limp .a-limp,.sem-des [data-ar=des],.sem-des .a-des,.sem-ev nav .evt,.nadm nav .usr,.nadm #bk,.nadm #dmonta,.nadm .a-at{display:none!important}
 .ro-car :is(#nova,#npes,#canc button),.ro-limp :is(#ngr,#lconf),.nadm :is(#lev,#nev),.ro-des :is(#dmonta,#npub){display:none!important}
 .ro-des #pquad td[data-fq]{cursor:default}.ro-des #pquad td[data-fq]:hover{box-shadow:none}
 dialog.ro form>:not(.ac,.livre){pointer-events:none}dialog.ro form>:not(.ac,.livre) button{display:none!important}dialog.ro :is(.bad,[type=submit],#p-unir,#p-un,label:has(#p-un)){display:none!important}
@@ -145,7 +146,7 @@ nav .usr{margin:2px 0 0}.nb{margin-left:auto;background:#dc2626;color:#fff;borde
 <a href="#usuarios" class="ini usr"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6 1.500 0 2.800.4 3.900 1M17.500 13.500v3l2 1.200M17.500 21a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg><span class="lg">Usuários</span><b class="nb" id="unb" hidden></b></a>
 </nav>
 <div class="acoes"><button type="button" id="tema" class="bk"><svg viewBox="0 0 24 24"><path id="tema-ic" d=""/></svg><span></span></button><button type="button" id="org" class="bk" title="Organizar"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><span>Organizar</span></button><button type="button" id="bk" class="bk" title="Backup"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg><span>Backup</span></button><button type="button" id="sair" class="bk" hidden><img id="sfoto" alt="" referrerpolicy="no-referrer" hidden><svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h11"/></svg><span id="snome">Sair</span></button></div>
-<p class="ver" title="Histórico em CHANGELOG.md">Versão 2.3.1</p>
+<p class="ver" title="Histórico em CHANGELOG.md">Versão 2.3.2</p>
 </aside>
 <main>
 <p id="aviso" role="alert" hidden></p>
@@ -326,7 +327,7 @@ button.cf{background:var(--warn);border-color:#e0a800;color:var(--ink)}
 .pes small.pd{color:var(--pri);font-weight:600}
 </style>
 <section id="t-designacoes" hidden>
-<div class="top mb"><h1>Designações</h1><button id="dsem" type="button">Imagem da reunião</button><button id="dcop" type="button">Copiar imagem<span class="dm"> do mês</span></button><button id="dexp" type="button">Exportar imagem<span class="dm"> do mês</span></button><button id="dpdf" type="button">Baixar PDF<span class="dm"> do mês</span></button><button id="dmonta" class="pri" type="button">Montar escala</button></div>
+<div class="top tbd"><h1>Designações</h1><button id="dsem" type="button">Imagem da reunião</button><button id="dcop" type="button"><span>Copiar imagem<span class="dm"> do mês</span></span></button><button id="dexp" type="button"><span class="pc">Exportar imagem<span class="dm"> do mês</span></span><span class="cel">Compartilhar mês</span></button><button id="dpdf" type="button"><span>Baixar PDF<span class="dm"> do mês</span></span></button><button id="dmonta" class="pri" type="button">Montar escala</button></div>
 <div class="sem"><button id="dant" type="button" aria-label="Mês anterior">‹</button><button id="dhoje" type="button">Este mês</button><button id="dprox" type="button" aria-label="Próximo mês">›</button><strong id="dmes"></strong></div>
 <div id="daviso"></div>
 <div id="desc"><p class="soft">Carregando…</p></div>
@@ -1105,7 +1106,7 @@ on("b-del","click",async()=>{const p=PB(eb);if(!p||!db)return;const cm=ym(new Da
   const usado=(p.versoes||[]).some(v=>v.de<=cm)||S.designacoes.some(d=>d.dias.some(x=>x.itens.some(i=>i.p===id)));
   if(!usado)return apaga("publicadores",id,"Publicador excluído","db","b-msg");
   try{await ref("publicadores",id).set({...o,saida:nm,alt:Date.now(),altDe:nm});$("db").close();toast(`${p.nome} sai da escala em ${ymN(nm)}`)}catch{msg("b-msg","Não consegui salvar. Tente de novo.")}});
-on("dmonta","click",async()=>{const m=dmes,doc=S.designacoes.find(x=>x.id===m);if(!db)return toast("Sem conexão com a agenda agora");
+on("dmonta","click",async()=>{if(!PF.adm)return toast("Só o administrador monta a escala");const m=dmes,doc=S.designacoes.find(x=>x.id===m);if(!db)return toast("Sem conexão com a agenda agora");
   if(doc&&dok!==m){dok=m;return desig()}dok="";
   if(!pubsDe(m).length)return toast("Cadastre os publicadores primeiro");if(!reunioes(m).length)return toast("Não há reuniões nesse mês");
   $("dmonta").disabled=true;$("dmonta").textContent="Montando…";await new Promise(r=>setTimeout(r,30));
@@ -1132,6 +1133,7 @@ on("psm","click",async e=>{const b=e.target.closest("[data-sm]");if(!b||!db||b.g
 $("b-fun").innerHTML=FO.map(f=>`<label class="ck"><input type="checkbox" value="${f}">${FN[f][0]}</label>`).join("");
 $("dleg").innerHTML=FO.map(f=>`<span><i style="--k:${FN[f][1]};color:${ftx(f)}">${sig(f)}</i>${FN[f][0]}</span>`).join("");
 // imagem em alta qualidade para o WhatsApp
+const nmArq=m=>`Designações ${mesN(m).slice(0,3).toLowerCase()} ${m.slice(2,4)}`;
 async function exporta(copiar){
   const m=dmes,doc=S.designacoes.find(x=>x.id===m);if(!doc)return;
   const ds=diasDe(m,doc),rows=linhas(m,ds);try{await document.fonts?.ready}catch{}
@@ -1146,9 +1148,9 @@ async function exporta(copiar){
   y+=dh;rows.forEach((p,r)=>{box(pad,y,nw,rh,r%2?"#f5f5f5":"#e8e8e8","#aaa");tx(PB(p)?.nome||"?",pad+12,y+rh/2+1,`700 15px ${F}`,"#222","left");
     ds.forEach((d,i)=>{const x=pad+nw+cw*i,f=d.itens?.find(it=>it.p===p)?.f;box(x,y,cw,rh,"#fff","#bbb");if(f){box(x+3,y+3,cw-6,rh-6,FN[f][1]);tx(sig(f),x+cw/2,y+rh/2+1,`700 14px ${F}`,ftx(f))}});y+=rh});
   y+=24;const lw=(W-pad*2)/FO.length;FO.forEach((f,i)=>{const x=pad+lw*i+lw/2;box(x-32,y,64,26,FN[f][1]);tx(sig(f),x,y+13,`700 13px ${F}`,ftx(f));const [l1,...l2]=FN[f][0].split(" ");tx(l1,x,y+43,`600 12px ${F}`,"#222");if(l2.length)tx(l2.join(" "),x,y+59,`600 12px ${F}`,"#222")});
-  if(copiar==="pdf")return salvaPdf(cv,`designacoes-${m}.pdf`,"Designações "+ymN(m));
+  if(copiar==="pdf")return salvaPdf(cv,`${nmArq(m)}.pdf`,"Designações "+ymN(m));
   if(copiar)return copiaImg(cv,"Exportar imagem");
-  await salvaImg(cv,`designacoes-${m}.png`,"Designações "+ymN(m));
+  await salvaImg(cv,`${nmArq(m)}.png`,"Designações "+ymN(m));
 }
 on("dsem","click",()=>{if(!tem.designacoes)return toast("As designações ainda não carregaram");const p=proxD();if(!p)return toast("Nenhuma reunião encontrada nos próximos dias");abreW(p,"des")});
 on("desc","click",e=>{const t=e.target.closest("[data-dw]");if(t)abreW(t.dataset.dw,"des")});
