@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1f1f23">
-<meta name="version" content="2.3.0">
+<meta name="version" content="2.3.1">
 <meta name="claude:search" content="Sistema de agenda semanal para reservar carrinhos e display, com cadastro de participantes, equipamentos e resumo de participação. A pessoa navega pelas semanas, reserva escolhendo participantes da lista, muda uma data só e recebe aviso de conflito. Visual limpo com menu lateral e calendário por horário, parecido com o Google Agenda.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -45,6 +45,8 @@ nav .ini{color:#fff;font-weight:700;margin-bottom:6px}nav .evt{margin:6px 0 0}
 main{padding:24px clamp(16px,2.5vw,36px) 90px}
 .top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}.top h1{margin-right:auto}
 @media(max-width:860px){.app{display:block}aside{padding:14px 12px 8px}aside>b{padding:0 6px 8px}nav{grid-template-columns:repeat(var(--ng),minmax(0,1fr));gap:6px;position:static}.grp{display:contents}.gh{grid-row:1;justify-content:center;border:1px solid #ffffff30;min-height:40px;padding:6px 4px;font-size:14px;gap:6px}.gh svg:first-child{width:16px;height:16px}.gh[aria-expanded=true]{background:#ffffff24}.gh .chev{display:none}.sub{grid-row:2;grid-column:1/-1;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:0}nav a{flex-direction:column;gap:3px;padding:7px 2px;font-size:13px}nav .lg{display:none}nav .ct{display:inline}main{padding-top:18px}h1{font-size:28px}}
+@media(max-width:600px){#org span,#bk span{display:none}.mb>h1{flex:1 1 100%}.mb>button{flex:1 1 calc(50% - 6px);padding-inline:8px}.mb>.pri{flex-basis:100%}.mb .dm{display:none}}
+@media(max-width:480px){nav{--ic:42px;gap:5px}.gh{font-size:13px;padding:6px 2px;gap:4px;letter-spacing:-.2px}}
 #aviso{color:var(--bad);font-weight:600;margin-bottom:14px}
 .bk{margin-top:22px;width:100%;justify-content:flex-start;gap:12px;background:none;border:0;border-radius:8px;color:#a1a1aa;font-weight:500;font-size:14px;min-height:38px;padding:6px 12px}.bk:hover{background:#ffffff14;color:#fff}
 .bk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -142,8 +144,8 @@ nav .usr{margin:2px 0 0}.nb{margin-left:auto;background:#dc2626;color:#fff;borde
 <a href="#eventos" class="ini evt"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span class="lg">Eventos</span></a>
 <a href="#usuarios" class="ini usr"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6 1.500 0 2.800.4 3.900 1M17.500 13.500v3l2 1.200M17.500 21a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg><span class="lg">Usuários</span><b class="nb" id="unb" hidden></b></a>
 </nav>
-<div class="acoes"><button type="button" id="tema" class="bk"><svg viewBox="0 0 24 24"><path id="tema-ic" d=""/></svg><span></span></button><button type="button" id="org" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><span>Organizar</span></button><button type="button" id="bk" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg>Backup</button><button type="button" id="sair" class="bk" hidden><img id="sfoto" alt="" referrerpolicy="no-referrer" hidden><svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h11"/></svg><span id="snome">Sair</span></button></div>
-<p class="ver" title="Histórico em CHANGELOG.md">Versão 2.3.0</p>
+<div class="acoes"><button type="button" id="tema" class="bk"><svg viewBox="0 0 24 24"><path id="tema-ic" d=""/></svg><span></span></button><button type="button" id="org" class="bk" title="Organizar"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><span>Organizar</span></button><button type="button" id="bk" class="bk" title="Backup"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg><span>Backup</span></button><button type="button" id="sair" class="bk" hidden><img id="sfoto" alt="" referrerpolicy="no-referrer" hidden><svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h11"/></svg><span id="snome">Sair</span></button></div>
+<p class="ver" title="Histórico em CHANGELOG.md">Versão 2.3.1</p>
 </aside>
 <main>
 <p id="aviso" role="alert" hidden></p>
@@ -324,7 +326,7 @@ button.cf{background:var(--warn);border-color:#e0a800;color:var(--ink)}
 .pes small.pd{color:var(--pri);font-weight:600}
 </style>
 <section id="t-designacoes" hidden>
-<div class="top"><h1>Designações</h1><button id="dsem" type="button">Imagem da reunião</button><button id="dcop" type="button">Copiar imagem do mês</button><button id="dexp" type="button">Exportar imagem do mês</button><button id="dpdf" type="button">Baixar PDF do mês</button><button id="dmonta" class="pri" type="button">Montar escala</button></div>
+<div class="top mb"><h1>Designações</h1><button id="dsem" type="button">Imagem da reunião</button><button id="dcop" type="button">Copiar imagem<span class="dm"> do mês</span></button><button id="dexp" type="button">Exportar imagem<span class="dm"> do mês</span></button><button id="dpdf" type="button">Baixar PDF<span class="dm"> do mês</span></button><button id="dmonta" class="pri" type="button">Montar escala</button></div>
 <div class="sem"><button id="dant" type="button" aria-label="Mês anterior">‹</button><button id="dhoje" type="button">Este mês</button><button id="dprox" type="button" aria-label="Próximo mês">›</button><strong id="dmes"></strong></div>
 <div id="daviso"></div>
 <div id="desc"><p class="soft">Carregando…</p></div>
@@ -503,7 +505,7 @@ async function copia(t,m){try{await navigator.clipboard.writeText(t);toast(m)}ca
 // no celular o menu é uma grade: uma coluna estreita para cada atalho e uma larga para cada área visível
 function gradeNav(){const n=document.querySelector("nav");if(!n)return;
   const cs=[...n.children].filter(x=>getComputedStyle(x).display!=="none");
-  n.style.setProperty("--gc",cs.map(x=>x.classList.contains("grp")?"minmax(0,1fr)":"48px").join(" "))}
+  n.style.setProperty("--gc",cs.map(x=>x.classList.contains("grp")?"minmax(0,1fr)":"var(--ic,48px)").join(" "))}
 function aplicaPF(){const r=document.documentElement.classList;
   for(const a of ["car","limp","des"]){r.toggle("sem-"+a,!veA(a));r.toggle("ro-"+a,!edA(a))}
   r.toggle("nadm",!PF.adm);r.toggle("sem-ev",!veEv());gradeNav()}

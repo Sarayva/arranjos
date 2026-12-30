@@ -7,6 +7,13 @@ O número segue o padrão `MAIOR.MENOR.CORREÇÃO`:
 - **MENOR** sobe quando entra uma tela ou função nova.
 - **CORREÇÃO** sobe quando só se corrige algo que já existia.
 
+## 2.3.1 (30/12/2026)
+
+### Corrigido
+
+- Celular: os botões de Designações ficam organizados em duas colunas, com nomes mais curtos.
+- Celular: "Designações" cabe inteiro no menu, e Organizar e Backup aparecem só com o ícone.
+
 ## 2.3.0 (30/12/2026)
 
 ### Novo
