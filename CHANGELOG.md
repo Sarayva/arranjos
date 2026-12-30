@@ -7,6 +7,12 @@ O número segue o padrão `MAIOR.MENOR.CORREÇÃO`:
 - **MENOR** sobe quando entra uma tela ou função nova.
 - **CORREÇÃO** sobe quando só se corrige algo que já existia.
 
+## 2.3.0 (30/12/2026)
+
+### Novo
+
+- Botão **Baixar PDF do mês** em Designações: gera a tabela completa do mês numa folha A4, pronta para imprimir. No celular, abre o menu de compartilhar.
+
 ## 2.2.0 (30/12/2026)
 
 ### Novo
