@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1f1f23">
-<meta name="version" content="2.0.1">
+<meta name="version" content="2.1.0">
 <meta name="claude:search" content="Sistema de agenda semanal para reservar carrinhos e display, com cadastro de participantes, equipamentos e resumo de participação. A pessoa navega pelas semanas, reserva escolhendo participantes da lista, muda uma data só e recebe aviso de conflito. Visual limpo com menu lateral e calendário por horário, parecido com o Google Agenda.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -59,10 +59,11 @@ nav .grip{color:#d4d4d8}.sub a .grip,.gh .grip{margin-left:auto}.org .grip{displ
 @media(max-width:860px){aside{position:relative;height:auto;overflow:visible;display:block}.acoes{position:absolute;top:8px;right:12px;display:flex;gap:6px;margin:0;padding:0;border:0}.bk{width:auto;margin:0;min-height:36px;padding:4px 12px;font-size:13px;gap:6px;border:1px solid #ffffff30;color:#d4d4d8}.bk svg{width:16px;height:16px}.grip{width:22px;height:22px}.grip svg{width:15px;height:15px}}
 .kk{display:grid;gap:12px}.kk hr{width:100%;border:0;border-top:1px solid var(--line);margin:6px 0}
 /* acesso: cada pessoa vê só as áreas liberadas */
-.sem-car [data-ar=car],.sem-car .a-car,.sem-limp [data-ar=limp],.sem-limp .a-limp,.sem-des [data-ar=des],.sem-des .a-des,.sem-ev nav .evt,.nadm nav .usr,.nadm #bk{display:none!important}
+.sem-car [data-ar=car],.sem-car .a-car,.sem-limp [data-ar=limp],.sem-limp .a-limp,.sem-des [data-ar=des],.sem-des .a-des,.sem-ev nav .evt,.nadm nav .usr,.nadm #bk,.nadm .a-at{display:none!important}
 .ro-car :is(#nova,#npes,#canc button),.ro-limp :is(#ngr,#lconf),.nadm :is(#lev,#nev),.ro-des :is(#dmonta,#npub){display:none!important}
 .ro-des #pquad td[data-fq]{cursor:default}.ro-des #pquad td[data-fq]:hover{box-shadow:none}
 dialog.ro form>:not(.ac,.livre){pointer-events:none}dialog.ro form>:not(.ac,.livre) button{display:none!important}dialog.ro :is(.bad,[type=submit],#p-unir,#p-un,label:has(#p-un)){display:none!important}
+.at .okb{margin-left:auto;align-self:center;flex:none;min-height:30px;padding:3px 11px;border-radius:99px;font-size:13px;font-weight:600;background:var(--card);border:1px solid color-mix(in srgb,var(--k,#e0a800) 45%,var(--line));color:var(--ink)}.at .okb:hover{background:var(--k,#e0a800);color:#18181b}.at a:has(.okb)::after{margin-left:6px}
 .rotag{grid-column:1/-1;background:var(--fill);border-radius:8px;padding:8px 12px;font-size:14px;color:var(--soft)}
 nav .usr{margin:2px 0 0}.nb{margin-left:auto;background:#dc2626;color:#fff;border-radius:99px;font-size:12px;line-height:1;padding:4px 7px;font-weight:700}
 @media(max-width:860px){nav .usr .nb{position:absolute;margin:-26px 0 0 22px;padding:3px 5px;font-size:10px}nav .usr{position:relative}}
@@ -142,7 +143,7 @@ nav .usr{margin:2px 0 0}.nb{margin-left:auto;background:#dc2626;color:#fff;borde
 <a href="#usuarios" class="ini usr"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6 1.500 0 2.800.4 3.900 1M17.500 13.500v3l2 1.200M17.500 21a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg><span class="lg">Usuários</span><b class="nb" id="unb" hidden></b></a>
 </nav>
 <div class="acoes"><button type="button" id="tema" class="bk"><svg viewBox="0 0 24 24"><path id="tema-ic" d=""/></svg><span></span></button><button type="button" id="org" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><span>Organizar</span></button><button type="button" id="bk" class="bk"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg>Backup</button><button type="button" id="sair" class="bk" hidden><img id="sfoto" alt="" referrerpolicy="no-referrer" hidden><svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h11"/></svg><span id="snome">Sair</span></button></div>
-<p class="ver" title="Histórico em CHANGELOG.md">Versão 2.0.1</p>
+<p class="ver" title="Histórico em CHANGELOG.md">Versão 2.1.0</p>
 </aside>
 <main>
 <p id="aviso" role="alert" hidden></p>
@@ -484,8 +485,17 @@ function msg(id,m,c="e"){const e=$(id);e.textContent=m||"";e.hidden=!m;e.classNa
 let PF={adm:false,dono:false,areas:{car:0,limp:0,des:0}},EU=null,U=[],DONO="",uIni=null;
 const AREA={reservas:"car",participantes:"car",equipamentos:"car",datas:"car",grupos:"limp",limpeza:"limp",publicadores:"des",designacoes:"des",eventos:"adm",usuarios:"adm"};
 const veA=a=>a==="adm"?PF.adm:PF.adm||PF.areas[a]>=1,edA=a=>a==="adm"?PF.adm:PF.adm||PF.areas[a]>=2;
-const veEv=()=>PF.adm||veA("limp")||veA("des");
+// a tela Eventos é só do administrador (os outros continuam lendo os eventos, porque eles mudam as escalas)
+const veEv=()=>PF.adm;
 const leCol=c=>c==="limpeza"?veA("limp")||veA("des"):c==="eventos"?PF.adm||["car","limp","des"].some(veA):veA(AREA[c]);
+// avisos do Início marcados como "Corrigido": cada aviso tem uma marca do que ele mostra (quem, qual reserva, qual texto);
+// se aparecer algo novo a marca muda e o aviso volta. Fica guardado na conta da pessoa (vale em todos os aparelhos).
+const hs=l=>{let x=5381;for(const c of l.join("|"))x=(x*33^c.charCodeAt(0))>>>0;return x.toString(36)};
+let OC=new Set();try{OC=new Set(JSON.parse(localStorage.getItem("arranjos-ocultos")||"[]"))}catch{}
+function escondeAv(k,volta){volta?OC.delete(k):OC.add(k);const l=[...OC].slice(-200);OC=new Set(l);
+  try{localStorage.setItem("arranjos-ocultos",JSON.stringify(l))}catch{}
+  if(EU&&window.NUVEM?.db)NUVEM.db.doc("usuarios/"+EU.uid).update({ocultos:l}).catch(()=>{});
+  inicio()}
 const semPerm=()=>{toast("Você só pode ver esta parte");return Promise.reject(new Error("sem permissão"))};
 const ref=(c,i)=>edA(AREA[c])?db.doc(c+"/"+i):{set:semPerm,delete:semPerm};
 const limpo=({id,data:dt,tipo,...r})=>dt===undefined?r:{...r,data:dt};
@@ -611,7 +621,7 @@ document.addEventListener("click",e=>{if(e.target.closest(".grip")){e.preventDef
 function inicio(){
   if(!pronto())return;
   const hj=new Date(),dh=iso(hj),cm=ym(hj),nm=ymAdd(cm,1),at=[];
-  let ar="";const vai=(t,href,sub,k,dt)=>(!ar||edA(ar))&&at.push(`<a href="${href}" ${dt||""} ${k?`style="--k:${k}"`:""}><span>${esc(t)}${sub?`<small>${esc(sub)}</small>`:""}</span></a>`);
+  let ar="";const vai=(t,href,sub,k,dt,ok)=>(!ar||edA(ar))&&!(ok&&OC.has(ok))&&at.push(`<a href="${href}" ${dt||""} ${k?`style="--k:${k}"`:""}><span>${esc(t)}${sub?`<small>${esc(sub)}</small>`:""}</span>${ok?`<button type="button" class="okb" data-ok="${esc(ok)}">Corrigido</button>`:""}</a>`);
   const hr=hj.getHours(),agora=hr*60+hj.getMinutes();
   $("isau").textContent=hr<5?"Boa noite":hr<12?"Bom dia":hr<18?"Boa tarde":"Boa noite";
   $("idata").textContent=hj.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase());
@@ -658,10 +668,10 @@ function inicio(){
   ar="car";
   const ati=pess().filter(p=>p.ativo!==false),sh=ati.filter(p=>!dela(p.id).length),ob=ati.filter(p=>String(p.obs||"").trim());
   const mostra=l=>{const n=l.map(p=>p.nome);return n.length>6?n.slice(0,6).join(", ")+` e mais ${n.length-6}`:ej(n)};
-  if(sh.length)vai(`${sh.length} ${sh.length===1?"participante sem horário":"participantes sem horário"} nos carrinhos`,"#participantes",mostra(sh),"",'data-f="s"');
-  if(ob.length)vai(`${ob.length} ${ob.length===1?"participante com algo a conferir":"participantes com algo a conferir"}`,"#participantes",mostra(ob),"",'data-f="a"');
+  if(sh.length)vai(`${sh.length} ${sh.length===1?"participante sem horário":"participantes sem horário"} nos carrinhos`,"#participantes",mostra(sh),"",'data-f="s"',"sh:"+hs(sh.map(p=>p.id).sort()));
+  if(ob.length)vai(`${ob.length} ${ob.length===1?"participante com algo a conferir":"participantes com algo a conferir"}`,"#participantes",mostra(ob),"",'data-f="a"',"ob:"+hs(ob.map(p=>p.id+"="+p.obs).sort()));
   const rv=[...S.reservas,...S.datas.filter(x=>!x.cancel&&x.data>=dh)].filter(r=>String(r.revisar||"").trim()).sort(por);
-  for(const r of rv)vai(`Revisar: ${r.data?br(r.data):DIAS[r.dia]}, ${h(r.ini)} às ${h(r.fim)}, ${nEq(r.equip)}`,"#agenda",r.revisar,"#f59e0b");
+  for(const r of rv)vai(`Revisar: ${r.data?br(r.data):DIAS[r.dia]}, ${h(r.ini)} às ${h(r.fim)}, ${nEq(r.equip)}`,"#agenda",r.revisar,"#f59e0b","","rv:"+r.id+":"+hs([r.revisar]));
   // administrador: quem entrou e está esperando liberação aparece primeiro
   ar="";const pa=at.length;for(const u of pedidos())vai(`Pedido de acesso: ${u.nome||u.email}`,"#usuarios",`${u.email}${u.criadoEm?`, entrou ${quando(u.criadoEm)}`:""}. Toque para liberar.`,"#dc2626");
   at.unshift(...at.splice(pa));
@@ -708,7 +718,9 @@ on("t-usuarios","click",async e=>{const c=e.target.closest("[data-u]"),b=e.targe
   if("vol" in b.dataset)return salvaU(u,{recusado:false},`${nm} voltou para os pedidos`);
   if("apaga" in b.dataset){if(!confirm(`Apagar ${nm} da lista?`))return;try{await ref("usuarios",u.id).delete();toast(`${nm} apagado`)}catch{toast("Não consegui apagar")}}});
 on("ilimp","click",e=>{const b=e.target.closest("[data-lw]");if(b)abreW(b.dataset.lw)});
-on("t-inicio","click",e=>{const a=e.target.closest("a");if(!a)return;
+on("t-inicio","click",e=>{
+  const ok=e.target.closest("[data-ok]");if(ok){e.preventDefault();e.stopPropagation();const k=ok.dataset.ok;escondeAv(k);toast("Aviso tirado da tela. Se aparecer algo novo, ele volta.",()=>escondeAv(k,1));return}
+  const a=e.target.closest("a");if(!a)return;
   if(a.dataset.m){dmes=a.dataset.m;dok="";desig()}
   if(a.dataset.f){$("fsit").value=a.dataset.f;$("busca").value="";pessoas()}});
 
@@ -1346,6 +1358,8 @@ if(window.claude?.use&&!/[?&]nuvem\b/.test(location.search)){
   const L=$("login"),mostra=(txt,{ent,dono,sai,erro}={})=>{L.hidden=false;$("lmsg").textContent=txt;$("lmsg").className=erro?"le":"";$("lent").hidden=!ent;$("ldono").hidden=!dono;$("lsai").hidden=!sai};
   const nomeDe=u=>u?.displayName?.split(" ")[0]||u?.email||"";
   const erroTx=e=>/configura/.test(e?.message)?"Falta configurar o Firebase neste site.":e?.code==="permission-denied"?"O banco recusou o acesso. Confira se as regras foram publicadas no Firebase.":e?.code==="auth/unauthorized-domain"?"Este endereço não está autorizado no Firebase (Authentication > Configurações > Domínios autorizados).":"Não consegui conectar. Confira a internet e tente de novo.";
+  // avisos escondidos guardados na conta: junta com os deste aparelho
+  NUVEM.meuDoc=d=>{const n=d?.ocultos;if(!Array.isArray(n))return;const a=OC.size;for(const k of n)OC.add(k);if(OC.size!==a){try{localStorage.setItem("arranjos-ocultos",JSON.stringify([...OC].slice(-200)))}catch{}if(pronto())inicio()}};
   NUVEM.iniciar(st=>{
     if(pf0&&(st.fase!=="ok"||JSON.stringify(st.perfil)!==pf0))return location.reload();   // saiu ou o acesso mudou
     if(st.fase==="carregando")return mostra("Carregando…");

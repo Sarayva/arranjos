@@ -7,6 +7,15 @@ O número segue o padrão `MAIOR.MENOR.CORREÇÃO`:
 - **MENOR** sobe quando entra uma tela ou função nova.
 - **CORREÇÃO** sobe quando só se corrige algo que já existia.
 
+## 2.1.0 (30/12/2026)
+
+### Novo
+- **Botão "Corrigido" nos avisos dos carrinhos** (participantes sem horário, participantes com algo a conferir, "Revisar"): tira o aviso da tela, com "Desfazer" por alguns segundos. Se aparecer algo novo (outra pessoa, outra observação, outro texto em "Revisar"), o aviso volta. Fica guardado na conta, então some também no celular.
+
+### Mudou
+- **Atenção e Eventos só para administradores:** quem não é administrador não vê o bloco Atenção no Início nem a tela Eventos. As escalas continuam levando os eventos em conta para todos.
+- **Regras do banco:** cada pessoa pode guardar na própria conta os avisos que marcou como corrigidos. É preciso publicar de novo o `firestore.rules` no console do Firebase.
+
 ## 2.0.1 (30/12/2026)
 
 ### Mudou

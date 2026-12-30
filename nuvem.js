@@ -40,6 +40,7 @@
         return;
       }
       const d = s.data(), p = perfilDe(d, ehDono);
+      try { window.NUVEM.meuDoc?.(d); } catch {}
       // marca o último acesso (uma vez por dia)
       const hoje = new Date().toDateString();
       if (ultimo !== hoje) { ultimo = hoje; eu.update({ ultimo: Date.now(), nome: u.displayName || d.nome, foto: u.photoURL || "" }).catch(() => {}); }
@@ -69,6 +70,7 @@
       const r = db.doc(p);
       return {
         set: (o) => r.set(cod(o, false)),
+        update: (o) => r.update(cod(o, false)),
         delete: () => r.delete(),
         get: async () => snapDoc(await r.get()),
       };
